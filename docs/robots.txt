@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ftuyama.github.io/flaky-rspec-reporter/sitemap.xml
