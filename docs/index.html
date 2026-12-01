@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b0d11" />
+    <meta name="theme-color" content="#07080b" />
     <title>Flaky RSpec Reporter — track flaky specs across branches</title>
 
     <meta
@@ -15,6 +15,8 @@
     <meta name="author" content="Felipe Tuyama" />
     <link rel="canonical" href="https://ftuyama.github.io/flaky-rspec-reporter/" />
     <link rel="author" href="https://ftuyama.github.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="og.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Flaky RSpec Reporter" />
@@ -25,14 +27,18 @@
     />
     <meta property="og:url" content="https://ftuyama.github.io/flaky-rspec-reporter/" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://ftuyama.github.io/flaky-rspec-reporter/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Flaky RSpec Reporter — know which specs are actually flaky" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Flaky RSpec Reporter — track flaky specs across branches" />
     <meta
       name="twitter:description"
       content="Detects flaky RSpec specs across branches in GitHub Actions and keeps a report issue up to date."
     />
-
+    <meta name="twitter:image" content="https://ftuyama.github.io/flaky-rspec-reporter/og.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -53,182 +59,1551 @@
       }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <noscript>
+      <style>
+        .reveal, .report { opacity: 1 !important; transform: none !important; }
+        .row__fill { width: var(--w) !important; }
+      </style>
+    </noscript>
+
     <style>
+      /* ---------------------------------------------------------------
+         Tokens
+      --------------------------------------------------------------- */
       :root {
-        --bg: #0b0d11;
-        --card: #12161d;
-        --line: #232a35;
-        --text: #e6e9ef;
-        --muted: #9aa4b2;
-        --accent: #55aaee;
-        --radius: 12px;
+        --bg: #07080b;
+        --bg-soft: #0b0d12;
+        --card: rgba(18, 21, 28, 0.72);
+        --card-solid: #10131a;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.14);
+        --text: #eef0f4;
+        --muted: #98a2b3;
+        --muted-dim: #6f7a8c;
+        --rose: #fb5a7d;
+        --rose-soft: rgba(251, 90, 125, 0.12);
+        --violet: #8b7bff;
+        --cyan: #4cd6f5;
+        --green: #3ddc97;
+        --amber: #ffc861;
+        --grad: linear-gradient(100deg, #ff6b8b 0%, #c084fc 52%, #56c8ff 100%);
+        --radius-sm: 10px;
+        --radius: 16px;
+        --radius-lg: 24px;
+        --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85);
+        --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --nav-h: 68px;
       }
+
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
       body {
         margin: 0;
         background: var(--bg);
         color: var(--text);
-        font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
       }
-      .wrap { width: min(100% - 40px, 760px); margin: 0 auto; }
-      header { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
-      .kicker {
-        margin: 0 0 12px;
-        color: var(--accent);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+      ::selection { background: rgba(251, 90, 125, 0.35); color: #fff; }
+      a { color: inherit; text-decoration: none; }
+      img, svg { display: block; }
+      h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; }
+      p { margin: 0; }
+
+      /* ---------------------------------------------------------------
+         Background scene
+      --------------------------------------------------------------- */
+      .scene {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background:
+          radial-gradient(900px 520px at 78% -8%, rgba(139, 123, 255, 0.20), transparent 70%),
+          radial-gradient(760px 460px at 8% 2%, rgba(251, 90, 125, 0.13), transparent 68%),
+          radial-gradient(900px 700px at 50% 108%, rgba(76, 214, 245, 0.07), transparent 70%),
+          var(--bg);
       }
-      h1 { margin: 0 0 16px; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; }
-      .tagline { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; max-width: 56ch; }
-      .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-      .button {
+      .scene::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 68px 68px;
+        mask-image: radial-gradient(1100px 640px at 50% -6%, #000 10%, transparent 78%);
+        -webkit-mask-image: radial-gradient(1100px 640px at 50% -6%, #000 10%, transparent 78%);
+      }
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      }
+
+      /* ---------------------------------------------------------------
+         Layout helpers
+      --------------------------------------------------------------- */
+      .shell { width: min(100% - 40px, 1160px); margin-inline: auto; }
+      .shell--narrow { width: min(100% - 40px, 780px); margin-inline: auto; }
+      section { position: relative; }
+      .eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 11px 18px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--text);
-        font-size: 0.9rem;
+        margin-bottom: 16px;
+        font-size: 0.74rem;
         font-weight: 600;
-        text-decoration: none;
-        transition: border-color 0.2s ease, background 0.2s ease;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--rose);
       }
-      .button:hover, .button:focus-visible { border-color: var(--accent); background: rgba(85, 170, 238, 0.08); }
-      .button--primary { border-color: var(--accent); background: rgba(85, 170, 238, 0.12); color: #fff; }
-      main { padding: 56px 0 72px; }
-      section + section { margin-top: 48px; }
-      h2 { margin: 0 0 14px; font-size: 1.35rem; letter-spacing: -0.01em; }
-      h3 { margin: 26px 0 10px; font-size: 1rem; color: var(--text); }
-      p { margin: 0 0 14px; color: var(--muted); }
-      p strong, li strong { color: var(--text); }
-      ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--muted); }
-      li + li { margin-top: 8px; }
-      a { color: var(--accent); }
-      code {
-        padding: 1px 5px;
-        border-radius: 5px;
-        background: rgba(255, 255, 255, 0.06);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.88em;
-        color: #dfe6f1;
+      .eyebrow::before {
+        content: '';
+        width: 22px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--rose), transparent);
       }
-      pre {
-        margin: 0 0 16px;
-        padding: 16px 18px;
-        overflow-x: auto;
+      .section-head { max-width: 640px; margin-bottom: 52px; }
+      .section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+      .section-head p { margin-top: 16px; color: var(--muted); font-size: 1.02rem; }
+
+      /* ---------------------------------------------------------------
+         Progress + nav
+      --------------------------------------------------------------- */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0;
+        z-index: 80;
+        background: var(--grad);
+        box-shadow: 0 0 18px rgba(251, 90, 125, 0.6);
+      }
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 70;
+        height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+        border-bottom: 1px solid transparent;
+      }
+      .nav.is-scrolled {
+        background: rgba(7, 8, 11, 0.72);
+        border-bottom-color: var(--line);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+      }
+      .nav__inner { display: flex; align-items: center; gap: 26px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; }
+      .brand__mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgba(251, 90, 125, 0.22), rgba(139, 123, 255, 0.16));
+        border: 1px solid rgba(251, 90, 125, 0.32);
+        color: var(--rose);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 24px -6px rgba(251, 90, 125, 0.6);
+      }
+      .brand__name { font-size: 0.95rem; }
+      .brand__name span { color: var(--muted); font-weight: 500; }
+      .nav__links { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+      .nav__link {
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--muted);
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .nav__link:hover, .nav__link:focus-visible { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+      .nav__end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+      .nav__toggle {
+        display: none;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .mobile-panel {
+        display: none;
+        position: fixed;
+        top: var(--nav-h);
+        left: 12px;
+        right: 12px;
+        z-index: 69;
+        padding: 14px;
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: var(--card);
+        background: rgba(12, 14, 19, 0.96);
+        backdrop-filter: blur(20px);
+        box-shadow: var(--shadow);
       }
-      pre code { padding: 0; background: none; font-size: 0.85rem; line-height: 1.6; }
-      .card {
+      .mobile-panel.is-open { display: grid; gap: 4px; }
+      .mobile-panel a { padding: 11px 12px; border-radius: 9px; color: var(--muted); font-weight: 500; }
+      .mobile-panel a:hover { background: rgba(255, 255, 255, 0.05); color: var(--text); }
+
+      /* ---------------------------------------------------------------
+         Buttons
+      --------------------------------------------------------------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.07); }
+      .btn:active { transform: translateY(0); }
+      .btn--primary {
+        border-color: transparent;
+        color: #15060b;
+        background: linear-gradient(100deg, #ff7d95, #f65a80 45%, #d96cf0);
+        box-shadow: 0 14px 34px -14px rgba(251, 90, 125, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .btn--primary:hover { box-shadow: 0 18px 44px -14px rgba(251, 90, 125, 1); background: linear-gradient(100deg, #ff8fa5, #fb6288 45%, #e07ef8); }
+      .btn--sm { padding: 8px 14px; font-size: 0.82rem; }
+      .btn--ghost { background: transparent; }
+      .btn svg { flex: none; }
+
+      /* ---------------------------------------------------------------
+         Hero
+      --------------------------------------------------------------- */
+      .hero { padding: calc(var(--nav-h) + 76px) 0 96px; }
+      .hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 14px 6px 8px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        font-size: 0.76rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.01em;
+      }
+      .badge b { color: var(--text); font-weight: 600; }
+      .badge__dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+      .badge__dot::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 1px solid rgba(61, 220, 151, 0.4);
+        animation: ping 2.6s ease-out infinite;
+      }
+      @keyframes ping {
+        0% { transform: scale(0.7); opacity: 0.9; }
+        80%, 100% { transform: scale(1.8); opacity: 0; }
+      }
+      .hero h1 {
+        margin: 26px 0 22px;
+        font-size: clamp(2.4rem, 5vw, 3.75rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.04;
+      }
+      .grad-text {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero__lead { max-width: 52ch; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.13rem); }
+      .hero__lead strong { color: var(--text); font-weight: 600; }
+      .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+      .hero__meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 38px; }
+      .stat { display: flex; flex-direction: column; gap: 2px; }
+      .stat__value { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+      .stat__value em { font-style: normal; color: var(--rose); }
+      .stat__label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--muted-dim); }
+      .stat + .stat { padding-left: 22px; border-left: 1px solid var(--line); }
+
+      /* Report mockup */
+      .report {
+        position: relative;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, rgba(22, 25, 33, 0.92), rgba(12, 14, 19, 0.94));
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+        transform: perspective(1400px) rotateY(-3deg) rotateX(1.5deg);
+        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .report:hover { transform: perspective(1400px) rotateY(0deg) rotateX(0deg); }
+      .report::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(140deg, rgba(251, 90, 125, 0.55), transparent 34%, transparent 66%, rgba(139, 123, 255, 0.45));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      .report__bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .report__bar span { width: 10px; height: 10px; border-radius: 50%; background: #2a303c; }
+      .report__bar span:nth-child(1) { background: #ff5f57; }
+      .report__bar span:nth-child(2) { background: #febc2e; }
+      .report__bar span:nth-child(3) { background: #28c840; }
+      .report__bar em {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-style: normal;
+        color: var(--muted-dim);
+        letter-spacing: 0.02em;
+      }
+      .report__head { padding: 20px 22px 16px; border-bottom: 1px solid var(--line); }
+      .report__title { display: flex; align-items: flex-start; gap: 12px; }
+      .report__icon {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(61, 220, 151, 0.12);
+        border: 1px solid rgba(61, 220, 151, 0.3);
+        color: var(--green);
+        flex: none;
+      }
+      .report__title h3 { font-size: 1rem; letter-spacing: -0.01em; }
+      .report__title p { margin-top: 3px; font-size: 0.76rem; color: var(--muted-dim); }
+      .report__title p b { color: var(--muted); font-weight: 600; }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border: 1px solid rgba(61, 220, 151, 0.3);
+        background: rgba(61, 220, 151, 0.1);
+        color: #84f2c2;
+      }
+      .report__meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-family: var(--mono); font-size: 0.68rem; color: var(--muted-dim); }
+      .report__meta b { color: var(--muted); font-weight: 500; }
+      .report__rows { padding: 6px 10px 12px; }
+      .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 14px;
+        padding: 11px 12px;
+        border-radius: 10px;
+        transition: background 0.2s ease;
+      }
+      .row:hover { background: rgba(255, 255, 255, 0.035); }
+      .row + .row { border-top: 1px solid rgba(255, 255, 255, 0.045); }
+      .row__file { grid-column: 1; grid-row: 1; font-family: var(--mono); font-size: 0.71rem; color: #c8d0df; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .row__file i { color: var(--rose); font-style: normal; }
+      .row__desc { grid-column: 1; grid-row: 2; font-size: 0.75rem; color: var(--muted-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .row__rate {
+        display: grid;
+        grid-template-columns: 46px 68px;
+        align-items: center;
+        gap: 9px;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+      }
+      .row__num { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-align: right; color: var(--amber); font-variant-numeric: tabular-nums; }
+      .row__track { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+      .row__fill {
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #ffc861, #fb5a7d);
+        transition: width 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .report.is-in .row__fill { width: var(--w); }
+      .report__foot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+        font-size: 0.7rem;
+        color: var(--muted-dim);
+      }
+      .report__foot svg { color: var(--muted); }
+      .report__glow {
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        right: -120px;
+        top: -140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 123, 255, 0.28), transparent 65%);
+        filter: blur(20px);
+        pointer-events: none;
+      }
+
+      /* ---------------------------------------------------------------
+         Marquee / compatibility strip
+      --------------------------------------------------------------- */
+      .strip { padding: 8px 0 0; }
+      .strip__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px 34px;
+        padding: 22px 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.018);
+      }
+      .strip__label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-dim); }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .chip svg { color: var(--rose); opacity: 0.9; }
+
+      /* ---------------------------------------------------------------
+         Sections
+      --------------------------------------------------------------- */
+      .section { padding: 110px 0 0; }
+      .section--tight { padding-top: 88px; }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
+      .step {
+        position: relative;
+        padding: 26px 24px 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(20, 23, 31, 0.6), rgba(12, 14, 19, 0.4));
+        transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      }
+      .step:hover { border-color: rgba(251, 90, 125, 0.32); transform: translateY(-3px); background: linear-gradient(180deg, rgba(24, 27, 36, 0.7), rgba(12, 14, 19, 0.5)); }
+      .step__icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 20px;
+        border-radius: 13px;
+        color: var(--rose);
+        background: var(--rose-soft);
+        border: 1px solid rgba(251, 90, 125, 0.24);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .step h3 { margin-bottom: 9px; font-size: 1.02rem; }
+      .step p { font-size: 0.9rem; color: var(--muted); }
+      .step__num {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--muted-dim);
+      }
+
+      /* Features */
+      .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .feature {
+        position: relative;
+        padding: 28px 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(14, 16, 22, 0.5);
+        overflow: hidden;
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+      .feature::after {
+        content: '';
+        position: absolute;
+        inset: auto -40% -70% auto;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, rgba(251, 90, 125, 0.16), transparent 68%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+      .feature:hover { border-color: rgba(255, 255, 255, 0.18); background: rgba(18, 21, 28, 0.72); }
+      .feature:hover::after { opacity: 1; }
+      .feature__icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 18px;
+        border-radius: 11px;
+        color: var(--violet);
+        background: rgba(139, 123, 255, 0.1);
+        border: 1px solid rgba(139, 123, 255, 0.22);
+      }
+      .feature:nth-child(2n) .feature__icon { color: var(--cyan); background: rgba(76, 214, 245, 0.09); border-color: rgba(76, 214, 245, 0.22); }
+      .feature:nth-child(3n) .feature__icon { color: var(--green); background: rgba(61, 220, 151, 0.09); border-color: rgba(61, 220, 151, 0.22); }
+      .feature h3 { margin-bottom: 8px; font-size: 0.98rem; }
+      .feature p { font-size: 0.88rem; color: var(--muted); }
+
+      /* Rule / comparison */
+      .rule {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 44px;
+        align-items: center;
+      }
+      .compare { display: grid; gap: 14px; }
+      .compare__card {
         padding: 22px 24px;
         border: 1px solid var(--line);
         border-radius: var(--radius);
-        background: var(--card);
+        background: rgba(14, 16, 22, 0.55);
       }
-      .card p:last-child { margin-bottom: 0; }
-      footer {
-        padding: 28px 0 48px;
-        border-top: 1px solid var(--line);
+      .compare__card--good { border-color: rgba(61, 220, 151, 0.28); background: linear-gradient(140deg, rgba(61, 220, 151, 0.07), rgba(14, 16, 22, 0.5) 55%); }
+      .compare__top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .compare__top svg { flex: none; }
+      .compare__top--bad { color: #ff8ba0; }
+      .compare__top--good { color: #6df0b6; }
+      .compare__top h3 { font-size: 0.88rem; letter-spacing: 0; font-weight: 600; }
+      .compare__card p { font-size: 0.88rem; color: var(--muted); }
+      .compare__tag {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 2px 8px;
+        border-radius: 99px;
+        border: 1px solid var(--line-strong);
+        color: var(--muted-dim);
+      }
+      .compare__flow { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-family: var(--mono); font-size: 0.7rem; color: var(--muted-dim); }
+      .compare__flow b { color: var(--text); font-weight: 600; }
+      .compare__arrow { color: var(--muted-dim); }
+
+      /* Install */
+      .install { display: grid; gap: 22px; }
+      .panel-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(13, 15, 21, 0.62);
+        overflow: hidden;
+      }
+      .panel-card__head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.018);
+      }
+      .panel-card__step {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--rose);
+        background: var(--rose-soft);
+        border: 1px solid rgba(251, 90, 125, 0.24);
+        flex: none;
+      }
+      .panel-card__head h3 { font-size: 0.96rem; letter-spacing: -0.01em; }
+      .panel-card__head p { font-size: 0.78rem; color: var(--muted-dim); margin-top: 2px; }
+      .panel-card__body { padding: 22px 24px 24px; }
+      .panel-card__body > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+      .panel-card__body > p:last-child { margin-bottom: 0; }
+      .panel-card code.inline {
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        font-family: var(--mono);
+        font-size: 0.79em;
+        color: #dbe2ee;
+      }
+      .filelist { display: grid; gap: 1px; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--line); }
+      .filelist div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #0c0e13;
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: #c6cede;
+      }
+      .filelist svg { color: var(--muted-dim); flex: none; }
+      .filelist span { margin-left: auto; font-family: var(--font); font-size: 0.72rem; color: var(--muted-dim); text-align: right; }
+
+      /* Code blocks */
+      .code {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: #0a0c10;
+        overflow: hidden;
+      }
+      .code__head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px 8px 14px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .code__name { font-family: var(--mono); font-size: 0.7rem; color: var(--muted-dim); }
+      .copy {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        padding: 4px 9px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.03);
         color: var(--muted);
-        font-size: 0.85rem;
+        font-family: var(--font);
+        font-size: 0.68rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       }
-      footer a { color: var(--muted); }
-      footer a:hover, footer a:focus-visible { color: var(--accent); }
+      .copy:hover { color: var(--text); border-color: var(--line-strong); background: rgba(255, 255, 255, 0.06); }
+      .copy.is-copied { color: var(--green); border-color: rgba(61, 220, 151, 0.4); background: rgba(61, 220, 151, 0.08); }
+      .code pre { margin: 0; padding: 16px 18px; overflow-x: auto; }
+      .code pre code { font-family: var(--mono); font-size: 0.78rem; line-height: 1.72; color: #c7d0e0; }
+      .tok-c { color: #5f6b7f; }
+      .tok-k { color: #ff8ba0; }
+      .tok-s { color: #8fe3a8; }
+      .tok-f { color: #8fc7ff; }
+      .tok-v { color: #ffcf8b; }
+      .code + .code { margin-top: 12px; }
+
+      /* Tabs */
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+      .tab {
+        padding: 6px 12px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted-dim);
+        font-family: var(--mono);
+        font-size: 0.71rem;
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+      .tab:hover { color: var(--text); }
+      .tab.is-active { color: var(--text); background: rgba(255, 255, 255, 0.05); border-color: var(--line); }
+      .panel { display: none; }
+      .panel.is-active { display: block; }
+
+      /* FAQ */
+      .faq { display: grid; gap: 10px; }
+      .faq details {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: rgba(14, 16, 22, 0.5);
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+      .faq details[open] { border-color: rgba(251, 90, 125, 0.26); background: rgba(18, 20, 27, 0.62); }
+      .faq summary {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 20px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 0.93rem;
+        font-weight: 500;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: '';
+        width: 9px;
+        height: 9px;
+        margin-left: auto;
+        border-right: 1.5px solid var(--muted);
+        border-bottom: 1.5px solid var(--muted);
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.25s ease;
+        flex: none;
+      }
+      .faq details[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+      .faq .faq__body { padding: 0 20px 20px; font-size: 0.9rem; color: var(--muted); }
+      .faq .faq__body code { font-family: var(--mono); font-size: 0.82em; color: #dbe2ee; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 4px; }
+      .faq summary:hover { color: #fff; }
+
+      /* CTA */
+      .cta {
+        position: relative;
+        margin-top: 110px;
+        padding: 64px 40px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        text-align: center;
+        overflow: hidden;
+        background:
+          radial-gradient(600px 260px at 50% -40%, rgba(251, 90, 125, 0.22), transparent 70%),
+          radial-gradient(500px 300px at 100% 120%, rgba(139, 123, 255, 0.16), transparent 70%),
+          rgba(13, 15, 21, 0.7);
+      }
+      .cta h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -0.03em; }
+      .cta p { max-width: 52ch; margin: 14px auto 0; color: var(--muted); }
+      .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+
+      /* Footer */
+      footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 40px 0 56px; }
+      .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+      .footer__brand { display: flex; align-items: center; gap: 12px; }
+      .footer__brand p { font-size: 0.8rem; color: var(--muted-dim); }
+      .footer__links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 0.82rem; color: var(--muted); }
+      .footer__links a { transition: color 0.2s ease; }
+      .footer__links a:hover { color: var(--rose); }
+
+      /* Reveal animation */
+      .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+      .reveal.is-in { opacity: 1; transform: none; }
+      .reveal[data-delay='1'] { transition-delay: 0.08s; }
+      .reveal[data-delay='2'] { transition-delay: 0.16s; }
+      .reveal[data-delay='3'] { transition-delay: 0.24s; }
+
+      :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -80px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 9px;
+        background: var(--rose);
+        color: #15060b;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus { top: 14px; }
+
+      /* ---------------------------------------------------------------
+         Responsive
+      --------------------------------------------------------------- */
+      @media (max-width: 1000px) {
+        .hero__grid { grid-template-columns: 1fr; gap: 52px; }
+        .report { transform: none; max-width: 620px; }
+        .report:hover { transform: none; }
+        .rule { grid-template-columns: 1fr; gap: 32px; }
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .steps { grid-template-columns: 1fr; }
+        .nav__links { display: none; }
+        .nav__toggle { display: grid; }
+      }
+      @media (max-width: 720px) {
+        .hero { padding-top: calc(var(--nav-h) + 52px); padding-bottom: 64px; }
+        .section { padding-top: 80px; }
+        .features { grid-template-columns: 1fr; }
+        .nav__end > .btn { display: none; }
+        .hero__meta {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 22px 16px;
+        }
+        .stat + .stat { padding-left: 0; border-left: 0; }
+        .cta { padding: 48px 22px; margin-top: 84px; }
+        .strip__inner { gap: 14px 22px; }
+        .footer__inner { flex-direction: column; align-items: flex-start; }
+        .report__rows { padding-inline: 6px; }
+        .row__desc { white-space: normal; }
+        .row { grid-template-columns: 1fr; }
+        .row__rate { grid-row: auto; grid-template-columns: 46px 1fr; width: 100%; }
+        .panel-card__body { padding: 18px; }
+        .panel-card__head { padding: 16px 18px; }
+        .filelist div { flex-wrap: wrap; }
+        .filelist span { width: 100%; margin-left: 24px; text-align: left; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        .reveal { opacity: 1; transform: none; }
+      }
     </style>
   </head>
+
   <body>
-    <header>
-      <div class="wrap">
-        <p class="kicker">GitHub Actions · RSpec</p>
-        <h1>Flaky RSpec Reporter</h1>
-        <p class="tagline">
-          A spec is only flaky if it failed in <strong>two different branches</strong>. This reporter compares
-          failures across workflow runs and keeps a single GitHub issue with the result.
-        </p>
-        <div class="actions">
-          <a class="button button--primary" href="https://github.com/ftuyama/flaky-rspec-reporter">View on GitHub</a>
-          <a class="button" href="#install">How to install</a>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <div class="scene" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <!-- ================= NAV ================= -->
+    <header class="nav" id="nav">
+      <div class="shell nav__inner">
+        <a class="brand" href="#top" aria-label="Flaky RSpec Reporter home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6" />
+              <path d="M10 3v6.5L4.5 19a1.7 1.7 0 0 0 1.5 2.5h12a1.7 1.7 0 0 0 1.5-2.5L14 9.5V3" />
+              <path d="M7 15h10" />
+            </svg>
+          </span>
+          <span class="brand__name">Flaky <span>RSpec</span> Reporter</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="#how">How it works</a>
+          <a class="nav__link" href="#features">Features</a>
+          <a class="nav__link" href="#install">Install</a>
+          <a class="nav__link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav__end">
+          <a class="btn btn--sm btn--ghost" href="https://github.com/ftuyama/flaky-rspec-reporter" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.73.5.9 5.48.9 11.79c0 5.02 3.29 9.27 7.86 10.76.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.7 1.27 3.36.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.44-2.29 1.17-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.8 10.8 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.62 1.59.23 2.76.11 3.05.73.81 1.17 1.84 1.17 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55a11.3 11.3 0 0 0 7.85-10.76C23.1 5.48 18.27.5 12 .5Z" />
+            </svg>
+            GitHub
+          </a>
+          <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <main>
-      <div class="wrap">
-        <section>
-          <h2>Why it exists</h2>
-          <p>
-            Most flaky-test detectors guess: a spec failed once, so it must be flaky. That produces noise, and
-            noise gets ignored. Reporting only specs that fail on more than one branch filters out the failure
-            you just introduced, and leaves the tests that fail on their own.
-          </p>
-          <div class="card">
-            <p>
-              <strong>How it works.</strong> An RSpec formatter writes one JSON file per run. A reporter job then
-              fetches the artifacts from the last 5 runs of your test workflow, aggregates failures by branch,
-              and creates or updates the <em>Flaky Specs Report</em> issue.
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/ftuyama/flaky-rspec-reporter" target="_blank" rel="noopener">View on GitHub ↗</a>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero__grid">
+          <div>
+            <span class="badge">
+              <span class="badge__dot" aria-hidden="true"></span>
+              Open source <b>·</b> MIT licensed <b>·</b> Built for RSpec
+            </span>
+
+            <h1>
+              Know which specs<br />
+              <span class="grad-text">are actually flaky.</span>
+            </h1>
+
+            <p class="hero__lead">
+              A spec is only flaky if it failed on <strong>two different branches</strong>. This reporter compares
+              failures across GitHub Actions runs and keeps a single, always-current issue — so you never chase the
+              failure you just introduced.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#install">
+                Get started
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn" href="https://github.com/ftuyama/flaky-rspec-reporter" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.73.5.9 5.48.9 11.79c0 5.02 3.29 9.27 7.86 10.76.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.7 1.27 3.36.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.44-2.29 1.17-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.8 10.8 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.62 1.59.23 2.76.11 3.05.73.81 1.17 1.84 1.17 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55a11.3 11.3 0 0 0 7.85-10.76C23.1 5.48 18.27.5 12 .5Z" />
+                </svg>
+                View source
+              </a>
+            </div>
+
+            <div class="hero__meta">
+              <div class="stat"><span class="stat__value">5</span><span class="stat__label">Runs scanned</span></div>
+              <div class="stat"><span class="stat__value"><em>2+</em></span><span class="stat__label">Branches to qualify</span></div>
+              <div class="stat"><span class="stat__value">1</span><span class="stat__label">Issue, always current</span></div>
+            </div>
+          </div>
+
+          <!-- Report mockup -->
+          <div class="report" id="report" aria-label="Example Flaky Specs Report issue">
+            <div class="report__glow" aria-hidden="true"></div>
+            <div class="report__bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>flaky-specs-report.md</em>
+            </div>
+            <div class="report__head">
+              <div class="report__title">
+                <span class="report__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Flaky Specs Report <span style="color: var(--muted-dim); font-weight: 500">#42</span></h3>
+                  <p><b>ftuyama</b> updated this issue · just now</p>
+                </div>
+                <span class="pill" style="margin-left: auto">open</span>
+              </div>
+              <div class="report__meta">
+                <span>runs <b>5</b></span>
+                <span>branches <b>main, develop, feature/checkout</b></span>
+                <span>generated <b>02:00 UTC</b></span>
+              </div>
+            </div>
+
+            <div class="report__rows">
+              <div class="row">
+                <span class="row__file">spec/models/user_spec.rb:<i>42</i></span>
+                <span class="row__desc">validates email uniqueness under concurrency</span>
+                <span class="row__rate" aria-label="60% flaky, 3 of 5 runs failed">
+                  <span class="row__num">60.0%</span>
+                  <span class="row__track"><span class="row__fill" style="--w: 60%"></span></span>
+                </span>
+              </div>
+              <div class="row">
+                <span class="row__file">spec/services/checkout_spec.rb:<i>118</i></span>
+                <span class="row__desc">completes payment when the webhook is delayed</span>
+                <span class="row__rate" aria-label="40% flaky, 2 of 5 runs failed">
+                  <span class="row__num">40.0%</span>
+                  <span class="row__track"><span class="row__fill" style="--w: 40%"></span></span>
+                </span>
+              </div>
+              <div class="row">
+                <span class="row__file">spec/requests/signup_spec.rb:<i>27</i></span>
+                <span class="row__desc">returns 201 with a normalized phone number</span>
+                <span class="row__rate" aria-label="40% flaky, 2 of 5 runs failed">
+                  <span class="row__num">40.0%</span>
+                  <span class="row__track"><span class="row__fill" style="--w: 40%"></span></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="report__foot">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+              </svg>
+              Rebuilt on every merge — no dashboards to babysit.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= COMPAT STRIP ================= -->
+      <div class="strip">
+        <div class="shell">
+          <div class="strip__inner reveal">
+            <span class="strip__label">Works with</span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5.5 8.5 12 3l6.5 5.5" /></svg>
+              RSpec 3
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></svg>
+              Ruby 3.4
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+              GitHub Actions
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5M12 22V12" /></svg>
+              No database
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="section" id="how">
+        <div class="shell">
+          <div class="section-head reveal">
+            <span class="eyebrow">How it works</span>
+            <h2>Three moves. Zero maintenance.</h2>
+            <p>Your existing test runs do the work. The reporter only reads artifacts — it never touches your code or your database.</p>
+          </div>
+
+          <div class="steps">
+            <article class="step reveal" data-delay="1">
+              <span class="step__num">01</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18M5 8l7-5 7 5" /><circle cx="12" cy="12" r="2" />
+                </svg>
+              </span>
+              <h3>Run specs as usual</h3>
+              <p>An RSpec formatter writes one JSON file per run. Add the flag and upload it as an artifact — nothing else changes.</p>
+            </article>
+
+            <article class="step reveal" data-delay="2">
+              <span class="step__num">02</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7c0 1.7 4 3 9 3s9-1.3 9-3-4-3-9-3-9 1.3-9 3Z" /><path d="M3 7v5c0 1.7 4 3 9 3s9-1.3 9-3V7" /><path d="M3 12v5c0 1.7 4 3 9 3s9-1.3 9-3v-5" />
+                </svg>
+              </span>
+              <h3>Collect the last runs</h3>
+              <p>The reporter job downloads artifacts from recent workflow runs and groups every failure by its branch.</p>
+            </article>
+
+            <article class="step reveal" data-delay="3">
+              <span class="step__num">03</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M9 15h6M9 18h4" />
+                </svg>
+              </span>
+              <h3>Update one issue</h3>
+              <p>Specs that failed on two or more branches land in a single <em>Flaky Specs Report</em> issue, rewritten every time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURES ================= -->
+      <section class="section" id="features">
+        <div class="shell">
+          <div class="section-head reveal">
+            <span class="eyebrow">Features</span>
+            <h2>Signal, not noise.</h2>
+            <p>Everything you need to keep flaky specs visible — and nothing that adds another tool to manage.</p>
+          </div>
+
+          <div class="features">
+            <article class="feature reveal" data-delay="1">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M18 6a9 9 0 0 0-9 9M6 9v6" /></svg>
+              </span>
+              <h3>Cross-branch detection</h3>
+              <p>A spec must fail on at least two different branches to be reported. Your own broken change stays out of the list.</p>
+            </article>
+
+            <article class="feature reveal" data-delay="2">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4" /></svg>
+              </span>
+              <h3>Ranked by flakiness</h3>
+              <p>Each spec is sorted by failure rate with a failures/total count, so the worst offenders surface first.</p>
+            </article>
+
+            <article class="feature reveal" data-delay="3">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>
+              </span>
+              <h3>One issue, always fresh</h3>
+              <p>No duplicates, no stale threads. The same report issue is found and rewritten on every run.</p>
+            </article>
+
+            <article class="feature reveal" data-delay="1">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z" /><path d="m2 17 10 5 10-5M2 12l10 5 10-5" /></svg>
+              </span>
+              <h3>Artifact-native</h3>
+              <p>Reads the JSON your workflow already uploads. No service, no database, no extra infrastructure.</p>
+            </article>
+
+            <article class="feature reveal" data-delay="2">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" /><path d="M1 14h6M9 8h6M17 16h6" /></svg>
+              </span>
+              <h3>Configurable window</h3>
+              <p>Choose which workflow file to read and how many recent runs to aggregate. Defaults are sensible.</p>
+            </article>
+
+            <article class="feature reveal" data-delay="3">
+              <span class="feature__icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 6 6-6 6" /><path d="M2 12h12" /></svg>
+              </span>
+              <h3>Run it anywhere</h3>
+              <p>Scheduled, on demand, or locally with a token. The same script powers CI and your terminal.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= THE RULE ================= -->
+      <section class="section">
+        <div class="shell rule">
+          <div class="reveal">
+            <span class="eyebrow">The rule</span>
+            <h2 style="font-size: clamp(1.7rem, 3.4vw, 2.4rem)">Why two branches?</h2>
+            <p style="margin-top: 18px; color: var(--muted)">
+              Most flaky-test detectors guess. A spec failed once, so it must be flaky — and the report fills with noise
+              that everyone learns to ignore.
+            </p>
+            <p style="margin-top: 14px; color: var(--muted)">
+              Requiring a failure on more than one branch filters out the regression you just introduced and leaves the
+              tests that fail on their own.
             </p>
           </div>
-        </section>
 
-        <section id="install">
-          <h2>Install in your repository</h2>
+          <div class="compare reveal" data-delay="2">
+            <div class="compare__card">
+              <div class="compare__top compare__top--bad">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15 9-6 6M9 9l6 6" /></svg>
+                <h3>Naive detector</h3>
+                <span class="compare__tag">noisy</span>
+              </div>
+              <p>One red run on your feature branch is enough to be called flaky.</p>
+              <div class="compare__flow"><b>1 failure</b><span class="compare__arrow">→</span> reported</div>
+            </div>
 
-          <h3>1. Copy the code</h3>
-          <p>Add these to your repo, keeping the same layout:</p>
-          <ul>
-            <li><code>lib/rspec/flaky/formatter.rb</code> — RSpec formatter that writes JSON per run</li>
-            <li><code>scripts/generate_report.rb</code> — entrypoint for the report job</li>
-            <li><code>scripts/report_builder.rb</code> — aggregates runs and builds markdown</li>
-            <li><code>scripts/github_integration.rb</code> — fetches artifacts and creates or updates the issue</li>
-          </ul>
+            <div class="compare__card compare__card--good">
+              <div class="compare__top compare__top--good">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <h3>Flaky RSpec Reporter</h3>
+                <span class="compare__tag">trusted</span>
+              </div>
+              <p>Failures must repeat across branches before they qualify as flaky.</p>
+              <div class="compare__flow"><b>2+ branches</b><span class="compare__arrow">→</span> reported</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <h3>2. Load the formatter</h3>
-          <p>In <code>spec/spec_helper.rb</code> (or equivalent):</p>
-          <pre><code>require_relative '../lib/rspec/flaky/formatter'</code></pre>
+      <!-- ================= INSTALL ================= -->
+      <section class="section" id="install">
+        <div class="shell shell--narrow" style="width: min(100% - 40px, 860px)">
+          <div class="section-head reveal">
+            <span class="eyebrow">Install</span>
+            <h2>Up and running in minutes.</h2>
+            <p>Four small files, one require, one artifact upload. It slots into the workflow you already have.</p>
+          </div>
 
-          <h3>3. Add the workflows</h3>
-          <p>
-            In your test workflow, output the formatter JSON and upload it as an artifact whose name starts with
-            <code>rspec-results</code>:
-          </p>
-          <pre><code>- run: |
-    bundle exec rspec --format RSpec::Flaky::Formatter --out artifacts/flaky-rspec-${{ matrix.run }}.json
-  continue-on-error: true</code></pre>
-          <p>
-            Then set <code>GITHUB_WORKFLOW_FILE</code> in the reporter workflow to the filename of that test
-            workflow, for example <code>tests.yml</code>.
-          </p>
-        </section>
+          <div class="install">
+            <!-- Step 1 -->
+            <article class="panel-card reveal">
+              <div class="panel-card__head">
+                <span class="panel-card__step">1</span>
+                <div>
+                  <h3>Copy the reporter into your repo</h3>
+                  <p>Keep the same layout so the requires resolve.</p>
+                </div>
+              </div>
+              <div class="panel-card__body">
+                <div class="filelist">
+                  <div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
+                    lib/rspec/flaky/formatter.rb <span>RSpec formatter · writes JSON per run</span>
+                  </div>
+                  <div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
+                    scripts/generate_report.rb <span>Entrypoint for the report job</span>
+                  </div>
+                  <div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
+                    scripts/report_builder.rb <span>Aggregates runs, builds the markdown</span>
+                  </div>
+                  <div>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
+                    scripts/github_integration.rb <span>Fetches artifacts, updates the issue</span>
+                  </div>
+                </div>
+              </div>
+            </article>
 
-        <section>
-          <h2>Running it manually</h2>
-          <ol>
-            <li>In your repository, open <strong>Actions</strong> and select <strong>Flaky Specs Reporter</strong>.</li>
-            <li>Click <strong>Run workflow</strong> on the default branch, or pick another branch.</li>
-            <li>The job aggregates the last 5 runs and updates the <strong>Flaky Specs Report</strong> issue.</li>
-          </ol>
-          <p>You can also run the script locally with a token that has <code>actions: read</code> and <code>issues: write</code>:</p>
-          <pre><code>GITHUB_TOKEN=ghp_xxx GITHUB_REPO_NAME=owner/repo GITHUB_WORKFLOW_FILE=tests.yml ruby scripts/generate_report.rb</code></pre>
-        </section>
+            <!-- Step 2 -->
+            <article class="panel-card reveal">
+              <div class="panel-card__head">
+                <span class="panel-card__step">2</span>
+                <div>
+                  <h3>Load the formatter</h3>
+                  <p>In <code class="inline">spec/spec_helper.rb</code> or an equivalent support file.</p>
+                </div>
+              </div>
+              <div class="panel-card__body">
+                <div class="code">
+                  <div class="code__head">
+                    <span class="code__name">spec/spec_helper.rb</span>
+                    <button class="copy" data-copy="code-require" type="button" aria-label="Copy require line">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <pre><code id="code-require"><span class="tok-k">require_relative</span> <span class="tok-s">'../lib/rspec/flaky/formatter'</span></code></pre>
+                </div>
+              </div>
+            </article>
 
-        <section>
-          <h2>License</h2>
-          <p>MIT. Use it, fork it, and open an issue if something breaks.</p>
+            <!-- Step 3 -->
+            <article class="panel-card reveal">
+              <div class="panel-card__head">
+                <span class="panel-card__step">3</span>
+                <div>
+                  <h3>Wire up the workflows</h3>
+                  <p>Write the JSON, upload it, then point the reporter at your test workflow.</p>
+                </div>
+              </div>
+              <div class="panel-card__body">
+                <div class="tabs" role="tablist" aria-label="Workflow snippets">
+                  <button class="tab is-active" role="tab" aria-selected="true" data-panel="panel-test" type="button">tests.yml</button>
+                  <button class="tab" role="tab" aria-selected="false" data-panel="panel-reporter" type="button">flaky-specs-reporter.yml</button>
+                </div>
+
+                <div class="panel is-active" id="panel-test" role="tabpanel">
+                  <div class="code">
+                    <div class="code__head">
+                      <span class="code__name">.github/workflows/tests.yml</span>
+                      <button class="copy" data-copy="code-test" type="button" aria-label="Copy workflow snippet">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                        <span>Copy</span>
+                      </button>
+                    </div>
+                    <pre><code id="code-test"><span class="tok-k">- name:</span> Run RSpec with Flaky Reporter
+  <span class="tok-k">run:</span> |
+    bundle exec rspec \
+      --format RSpec::Flaky::Formatter \
+      --out artifacts/flaky-rspec-<span class="tok-v">${{ matrix.run }}</span>.json
+  <span class="tok-k">continue-on-error:</span> <span class="tok-s">true</span>
+
+<span class="tok-k">- name:</span> Upload test artifacts
+  <span class="tok-k">uses:</span> actions/upload-artifact@v4
+  <span class="tok-k">with:</span>
+    <span class="tok-k">name:</span> rspec-results-<span class="tok-v">${{ matrix.run }}</span>
+    <span class="tok-k">path:</span> artifacts/</code></pre>
+                  </div>
+                </div>
+
+                <div class="panel" id="panel-reporter" role="tabpanel">
+                  <div class="code">
+                    <div class="code__head">
+                      <span class="code__name">.github/workflows/flaky-specs-reporter.yml</span>
+                      <button class="copy" data-copy="code-reporter" type="button" aria-label="Copy reporter snippet">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                        <span>Copy</span>
+                      </button>
+                    </div>
+                    <pre><code id="code-reporter"><span class="tok-k">permissions:</span>
+  <span class="tok-k">actions:</span> read
+  <span class="tok-k">issues:</span> write
+  <span class="tok-k">contents:</span> read
+
+<span class="tok-c"># ... after checkout and ruby/setup-ruby ...</span>
+<span class="tok-k">- name:</span> Run Flaky Consolidation
+  <span class="tok-k">run:</span> ruby ./scripts/run.rb
+  <span class="tok-k">env:</span>
+    <span class="tok-k">GITHUB_TOKEN:</span> <span class="tok-v">${{ secrets.GITHUB_TOKEN }}</span>
+    <span class="tok-k">GITHUB_REPO_NAME:</span> <span class="tok-v">${{ github.repository }}</span>
+    <span class="tok-k">GITHUB_WORKFLOW_FILE:</span> <span class="tok-s">'tests.yml'</span></code></pre>
+                  </div>
+                </div>
+
+                <p style="margin-top: 16px">
+                  <code class="inline">GITHUB_WORKFLOW_FILE</code> must be the <strong>filename</strong> of the workflow
+                  that uploads the <code class="inline">rspec-results-*</code> artifacts.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 4 -->
+            <article class="panel-card reveal">
+              <div class="panel-card__head">
+                <span class="panel-card__step">4</span>
+                <div>
+                  <h3>Run it</h3>
+                  <p>Trigger the reporter from Actions, or run it locally.</p>
+                </div>
+              </div>
+              <div class="panel-card__body">
+                <p>
+                  In GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> →
+                  <strong>Run workflow</strong>. The job aggregates the last 5 runs and updates the
+                  <em>Flaky Specs Report</em> issue.
+                </p>
+                <div class="code">
+                  <div class="code__head">
+                    <span class="code__name">terminal</span>
+                    <button class="copy" data-copy="code-local" type="button" aria-label="Copy local command">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <pre><code id="code-local"><span class="tok-f">GITHUB_TOKEN</span>=ghp_xxx \
+<span class="tok-f">GITHUB_REPO_NAME</span>=owner/repo \
+<span class="tok-f">GITHUB_WORKFLOW_FILE</span>=tests.yml \
+ruby scripts/generate_report.rb</code></pre>
+                </div>
+                <p style="margin-top: 12px">
+                  The token needs <code class="inline">actions: read</code> and <code class="inline">issues: write</code>.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="section" id="faq">
+        <div class="shell shell--narrow">
+          <div class="section-head reveal">
+            <span class="eyebrow">FAQ</span>
+            <h2>Good questions.</h2>
+          </div>
+
+          <div class="faq reveal">
+            <details open>
+              <summary>What exactly counts as flaky?</summary>
+              <div class="faq__body">
+                A spec that failed in workflow runs from at least <strong>two different branches</strong>. A single failure,
+                or repeated failures on one branch, is treated as a real regression — not flakiness.
+              </div>
+            </details>
+
+            <details>
+              <summary>Does it need a database or external service?</summary>
+              <div class="faq__body">
+                No. It reads JSON artifacts from your GitHub Actions runs and writes to a GitHub issue. Nothing to host,
+                nothing to migrate.
+              </div>
+            </details>
+
+            <details>
+              <summary>How many runs does it look at?</summary>
+              <div class="faq__body">
+                By default, the last 5 runs of the workflow named in <code>GITHUB_WORKFLOW_FILE</code>. Each spec's
+                failure rate is computed across everything it was seen in.
+              </div>
+            </details>
+
+            <details>
+              <summary>Will it create duplicate issues?</summary>
+              <div class="faq__body">
+                Never. It looks for an open issue titled <em>Flaky Specs Report</em> and updates it in place, creating it
+                only the first time.
+              </div>
+            </details>
+
+            <details>
+              <summary>Does my test job fail if specs are flaky?</summary>
+              <div class="faq__body">
+                No. The RSpec step uses <code>continue-on-error: true</code>, so flaky failures are recorded without
+                failing the build. The report is where they surface.
+              </div>
+            </details>
+
+            <details>
+              <summary>Can I run it on a schedule?</summary>
+              <div class="faq__body">
+                Yes. Uncomment the <code>schedule</code> block in the reporter workflow to run a cron job, for example
+                every night.
+              </div>
+            </details>
+
+            <details>
+              <summary>What's the license?</summary>
+              <div class="faq__body">
+                MIT. Use it, fork it, and open an issue if something breaks.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA ================= -->
+      <div class="shell">
+        <section class="cta reveal">
+          <h2>Stop guessing. Start catching.</h2>
+          <p>Add one formatter, upload one artifact, and let the reporter keep a trusted flaky-spec list for your team.</p>
+          <div class="cta__actions">
+            <a class="btn btn--primary" href="#install">
+              Install the reporter
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="btn" href="https://github.com/ftuyama/flaky-rspec-reporter" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.48.9 11.79c0 5.02 3.29 9.27 7.86 10.76.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.7 1.27 3.36.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.44-2.29 1.17-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.8 10.8 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.62 1.59.23 2.76.11 3.05.73.81 1.17 1.84 1.17 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55a11.3 11.3 0 0 0 7.85-10.76C23.1 5.48 18.27.5 12 .5Z" /></svg>
+              Browse the source
+            </a>
+          </div>
         </section>
       </div>
     </main>
 
+    <!-- ================= FOOTER ================= -->
     <footer>
-      <div class="wrap">
-        Built by <a href="https://ftuyama.github.io/">Felipe Tuyama</a> ·
-        <a href="https://github.com/ftuyama/flaky-rspec-reporter">Source</a> ·
-        <a href="https://github.com/ftuyama/flaky-rspec-reporter/issues">Issues</a>
+      <div class="shell footer__inner">
+        <div class="footer__brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6" /><path d="M10 3v6.5L4.5 19a1.7 1.7 0 0 0 1.5 2.5h12a1.7 1.7 0 0 0 1.5-2.5L14 9.5V3" /><path d="M7 15h10" /></svg>
+          </span>
+          <p>Built by <a href="https://ftuyama.github.io/" style="color: var(--muted)">Felipe Tuyama</a> · MIT licensed</p>
+        </div>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="https://github.com/ftuyama/flaky-rspec-reporter" target="_blank" rel="noopener">Source</a>
+          <a href="https://github.com/ftuyama/flaky-rspec-reporter/issues" target="_blank" rel="noopener">Issues</a>
+          <a href="https://github.com/ftuyama/flaky-rspec-reporter/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+          <a href="#top">Back to top ↑</a>
+        </nav>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* Nav + progress */
+        var nav = document.getElementById('nav');
+        var progress = document.getElementById('progress');
+
+        function onScroll() {
+          var y = window.scrollY || document.documentElement.scrollTop;
+          nav.classList.toggle('is-scrolled', y > 12);
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        /* Mobile menu */
+        var toggle = document.getElementById('navToggle');
+        var panel = document.getElementById('mobilePanel');
+        if (toggle && panel) {
+          toggle.addEventListener('click', function () {
+            var open = panel.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          });
+          panel.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+              panel.classList.remove('is-open');
+              toggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        /* Reveal on scroll */
+        var revealables = document.querySelectorAll('.reveal, .report');
+        if ('IntersectionObserver' in window && !reduceMotion) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          revealables.forEach(function (el) { observer.observe(el); });
+        } else {
+          revealables.forEach(function (el) { el.classList.add('is-in'); });
+        }
+
+        /* Tabs */
+        document.querySelectorAll('.tabs').forEach(function (tabs) {
+          var buttons = tabs.querySelectorAll('.tab');
+          buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+              buttons.forEach(function (b) {
+                var active = b === button;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', String(active));
+              });
+              var container = tabs.parentElement;
+              container.querySelectorAll('.panel').forEach(function (p) {
+                p.classList.toggle('is-active', p.id === button.dataset.panel);
+              });
+            });
+          });
+        });
+
+        /* Copy buttons */
+        function legacyCopy(text) {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(area);
+        }
+
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var target = document.getElementById(button.dataset.copy);
+            if (!target) return;
+            var text = target.innerText;
+            var label = button.querySelector('span');
+            var original = label ? label.textContent : '';
+
+            function done() {
+              button.classList.add('is-copied');
+              if (label) label.textContent = 'Copied';
+              setTimeout(function () {
+                button.classList.remove('is-copied');
+                if (label) label.textContent = original;
+              }, 1600);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+            } else {
+              legacyCopy(text);
+              done();
+            }
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
