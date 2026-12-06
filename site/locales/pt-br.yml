@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — detecte specs flaky entre branches
+meta.description: |-
+  O Flaky RSpec Reporter detecta specs RSpec flaky comparando falhas entre branches no GitHub Actions e mantém uma única issue de relatório sempre atualizada. Gratuito e open source, licença MIT.
+meta.og_description: |-
+  Detecta specs RSpec flaky comparando falhas entre branches no GitHub Actions e mantém uma única issue de relatório sempre atualizada.
+meta.twitter_description: |-
+  Detecta specs RSpec flaky entre branches no GitHub Actions e mantém uma issue de relatório atualizada.
+meta.image_alt: |-
+  Flaky RSpec Reporter — saiba quais specs são realmente flaky
+meta.jsonld_description: |-
+  Relatório para GitHub Actions que detecta specs RSpec flaky comparando falhas entre branches e mantém uma issue de relatório sempre atualizada.
+nav.skip: |-
+  Pular para o conteúdo
+nav.home_aria: |-
+  Página inicial do Flaky RSpec Reporter
+nav.primary: |-
+  Principal
+nav.how: |-
+  Como funciona
+nav.features: |-
+  Recursos
+nav.install: |-
+  Instalação
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  Ver no GitHub ↗
+nav.open_menu: |-
+  Abrir menu
+nav.close_menu: |-
+  Fechar menu
+nav.language: |-
+  Idioma
+hero.badge: |-
+  Open source <b>·</b> licença MIT <b>·</b> feito para RSpec
+hero.title_line1: |-
+  Saiba quais specs
+hero.title_line2: |-
+  são realmente flaky.
+hero.lead: |-
+  Um spec só é flaky se falhou em <strong>duas branches diferentes</strong>. Este reporter compara falhas entre execuções do GitHub Actions e mantém uma única issue sempre atualizada — assim você nunca corre atrás da falha que acabou de introduzir.
+hero.get_started: |-
+  Começar
+hero.view_source: |-
+  Ver código
+hero.stat_runs: |-
+  Execuções analisadas
+hero.stat_branches: |-
+  Branches para qualificar
+hero.stat_issue: |-
+  Uma issue, sempre atual
+report.aria: |-
+  Exemplo de issue do Flaky Specs Report
+report.updated: |-
+  atualizou esta issue · agora mesmo
+report.open: |-
+  aberta
+report.runs: |-
+  execuções
+report.branches: |-
+  branches
+report.generated: |-
+  gerado
+report.row1: |-
+  valida unicidade de e-mail sob concorrência
+report.row1_aria: |-
+  60% flaky, 3 de 5 execuções falharam
+report.row2: |-
+  conclui o pagamento quando o webhook atrasa
+report.row2_aria: |-
+  40% flaky, 2 de 5 execuções falharam
+report.row3: |-
+  retorna 201 com telefone normalizado
+report.row3_aria: |-
+  40% flaky, 2 de 5 execuções falharam
+report.foot: |-
+  Recriado a cada merge — sem dashboards para cuidar.
+strip.works_with: |-
+  Funciona com
+strip.no_database: |-
+  Sem banco de dados
+how.title: |-
+  Três passos. Zero manutenção.
+how.desc: |-
+  Suas execuções de teste já fazem o trabalho. O reporter apenas lê artifacts — nunca toca no seu código nem no seu banco de dados.
+how.step1_title: |-
+  Rode os specs como sempre
+how.step1_desc: |-
+  Um formatter do RSpec grava um arquivo JSON por execução. Adicione a flag e envie como artifact — nada mais muda.
+how.step2_title: |-
+  Colete as últimas execuções
+how.step2_desc: |-
+  O job do reporter baixa artifacts das execuções recentes do workflow e agrupa cada falha pela sua branch.
+how.step3_title: |-
+  Atualize uma issue
+how.step3_desc: |-
+  Specs que falharam em duas ou mais branches entram em uma única issue <em>Flaky Specs Report</em>, reescrita a cada execução.
+features.title: |-
+  Sinal, não ruído.
+features.desc: |-
+  Tudo o que você precisa para manter specs flaky visíveis — e nada que adicione mais uma ferramenta para gerenciar.
+features.f1_title: |-
+  Detecção entre branches
+features.f1_desc: |-
+  Um spec precisa falhar em pelo menos duas branches diferentes para ser reportado. A sua própria mudança quebrada fica fora da lista.
+features.f2_title: |-
+  Classificado por flakiness
+features.f2_desc: |-
+  Cada spec é ordenado pela taxa de falha, com contagem de falhas/total, para que os piores casos apareçam primeiro.
+features.f3_title: |-
+  Uma issue, sempre fresca
+features.f3_desc: |-
+  Sem duplicatas, sem threads obsoletas. A mesma issue de relatório é encontrada e reescrita a cada execução.
+features.f4_title: |-
+  Nativo de artifacts
+features.f4_desc: |-
+  Lê o JSON que seu workflow já envia. Sem serviço, sem banco de dados, sem infraestrutura extra.
+features.f5_title: |-
+  Janela configurável
+features.f5_desc: |-
+  Escolha qual arquivo de workflow ler e quantas execuções recentes agregar. Os padrões fazem sentido.
+features.f6_title: |-
+  Rode em qualquer lugar
+features.f6_desc: |-
+  Agendado, sob demanda ou localmente com um token. O mesmo script alimenta o CI e o seu terminal.
+rule.eyebrow: |-
+  A regra
+rule.title: |-
+  Por que duas branches?
+rule.p1: |-
+  A maioria dos detectores de teste flaky chuta. Um spec falhou uma vez, então deve ser flaky — e o relatório se enche de ruído que todo mundo aprende a ignorar.
+rule.p2: |-
+  Exigir falha em mais de uma branch filtra a regressão que você acabou de introduzir e deixa apenas os testes que falham sozinhos.
+rule.naive_title: |-
+  Detector ingênuo
+rule.naive_tag: |-
+  ruidoso
+rule.naive_desc: |-
+  Uma execução vermelha na sua branch de feature já basta para ser chamado de flaky.
+rule.naive_flow: |-
+  <b>1 falha</b><span class="compare__arrow">→</span> reportado
+rule.good_tag: |-
+  confiável
+rule.good_desc: |-
+  As falhas precisam se repetir entre branches antes de serem qualificadas como flaky.
+rule.good_flow: |-
+  <b>2+ branches</b><span class="compare__arrow">→</span> reportado
+install.title: |-
+  Funcionando em minutos.
+install.desc: |-
+  Quatro arquivos pequenos, um require, um upload de artifact. Ele se encaixa no workflow que você já tem.
+install.step1_title: |-
+  Copie o reporter para o seu repositório
+install.step1_desc: |-
+  Mantenha o mesmo layout para que os requires funcionem.
+install.file_formatter: |-
+  Formatter do RSpec · grava JSON por execução
+install.file_generate: |-
+  Ponto de entrada do job de relatório
+install.file_builder: |-
+  Agrega execuções, monta o markdown
+install.file_github: |-
+  Busca artifacts, atualiza a issue
+install.step2_title: |-
+  Carregue o formatter
+install.step2_desc: |-
+  Em <code class="inline">spec/spec_helper.rb</code> ou um arquivo de suporte equivalente.
+install.copy_require_aria: |-
+  Copiar linha do require
+install.step3_title: |-
+  Configure os workflows
+install.step3_desc: |-
+  Grave o JSON, envie como artifact e aponte o reporter para o seu workflow de testes.
+install.tabs_aria: |-
+  Trechos de workflow
+install.copy_workflow_aria: |-
+  Copiar trecho do workflow
+install.copy_reporter_aria: |-
+  Copiar trecho do reporter
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> deve ser o <strong>nome do arquivo</strong> do workflow que envia os artifacts <code class="inline">rspec-results-*</code>.
+install.step4_title: |-
+  Execute
+install.step4_desc: |-
+  Dispare o reporter em Actions ou rode localmente.
+install.run_instructions: |-
+  No GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. O job agrega as últimas 5 execuções e atualiza a issue <em>Flaky Specs Report</em>.
+install.copy_local_aria: |-
+  Copiar comando local
+install.token_note: |-
+  O token precisa de <code class="inline">actions: read</code> e <code class="inline">issues: write</code>.
+copy.label: |-
+  Copiar
+copy.copied: |-
+  Copiado
+faq.title: |-
+  Boas perguntas.
+faq.q1: |-
+  O que exatamente conta como flaky?
+faq.a1: |-
+  Um spec que falhou em execuções de pelo menos <strong>duas branches diferentes</strong>. Uma falha isolada, ou falhas repetidas em uma única branch, é tratada como regressão real — não flakiness.
+faq.q2: |-
+  Precisa de banco de dados ou serviço externo?
+faq.a2: |-
+  Não. Ele lê artifacts JSON das suas execuções do GitHub Actions e escreve em uma issue do GitHub. Nada para hospedar, nada para migrar.
+faq.q3: |-
+  Quantas execuções ele analisa?
+faq.a3: |-
+  Por padrão, as últimas 5 execuções do workflow indicado em <code>GITHUB_WORKFLOW_FILE</code>. A taxa de falha de cada spec é calculada sobre todas as execuções em que ele apareceu.
+faq.q4: |-
+  Ele vai criar issues duplicadas?
+faq.a4: |-
+  Nunca. Ele procura uma issue aberta com o título <em>Flaky Specs Report</em> e a atualiza no lugar, criando apenas na primeira vez.
+faq.q5: |-
+  Meu job de testes falha se os specs estiverem flaky?
+faq.a5: |-
+  Não. O passo do RSpec usa <code>continue-on-error: true</code>, então falhas flaky são registradas sem quebrar o build. O relatório é onde elas aparecem.
+faq.q6: |-
+  Posso rodar em um agendamento?
+faq.a6: |-
+  Sim. Descomente o bloco <code>schedule</code> no workflow do reporter para rodar um cron job, por exemplo toda noite.
+faq.q7: |-
+  Qual é a licença?
+faq.a7: |-
+  MIT. Use, faça fork e abra uma issue se algo quebrar.
+cta.title: |-
+  Pare de adivinhar. Comece a capturar.
+cta.desc: |-
+  Adicione um formatter, envie um artifact e deixe o reporter manter uma lista confiável de specs flaky para o seu time.
+cta.install: |-
+  Instalar o reporter
+cta.browse: |-
+  Explorar o código
+footer.built_by: |-
+  Criado por
+footer.license: |-
+  licença MIT
+footer.source: |-
+  Código
+footer.issues: |-
+  Issues
+footer.license_link: |-
+  Licença
+footer.back_to_top: |-
+  Voltar ao topo ↑
+footer.aria: |-
+  Rodapé

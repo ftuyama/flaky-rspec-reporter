@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — suivez les specs instables entre les branches
+meta.description: |-
+  Flaky RSpec Reporter détecte les specs RSpec instables en comparant les échecs entre branches dans GitHub Actions et maintient une seule issue de rapport à jour. Gratuit et open source, sous licence MIT.
+meta.og_description: |-
+  Détecte les specs RSpec instables en comparant les échecs entre branches dans GitHub Actions et maintient une seule issue de rapport à jour.
+meta.twitter_description: |-
+  Détecte les specs RSpec instables entre branches dans GitHub Actions et maintient une issue de rapport à jour.
+meta.image_alt: |-
+  Flaky RSpec Reporter — sachez quels specs sont vraiment instables
+meta.jsonld_description: |-
+  Rapporteur GitHub Actions qui détecte les specs RSpec instables en comparant les échecs entre branches et maintient une issue de rapport à jour.
+nav.skip: |-
+  Aller au contenu
+nav.home_aria: |-
+  Accueil de Flaky RSpec Reporter
+nav.primary: |-
+  Navigation principale
+nav.how: |-
+  Fonctionnement
+nav.features: |-
+  Fonctionnalités
+nav.install: |-
+  Installation
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  Voir sur GitHub ↗
+nav.open_menu: |-
+  Ouvrir le menu
+nav.close_menu: |-
+  Fermer le menu
+nav.language: |-
+  Langue
+hero.badge: |-
+  Open source <b>·</b> licence MIT <b>·</b> conçu pour RSpec
+hero.title_line1: |-
+  Sachez quels specs
+hero.title_line2: |-
+  sont vraiment instables.
+hero.lead: |-
+  Un spec n'est instable que s'il a échoué sur <strong>deux branches différentes</strong>. Ce rapporteur compare les échecs entre les exécutions GitHub Actions et maintient une issue unique, toujours à jour — vous ne courez plus après l'échec que vous venez d'introduire.
+hero.get_started: |-
+  Commencer
+hero.view_source: |-
+  Voir le code
+hero.stat_runs: |-
+  Exécutions analysées
+hero.stat_branches: |-
+  Branches pour qualifier
+hero.stat_issue: |-
+  Une issue, toujours à jour
+report.aria: |-
+  Exemple d'issue Flaky Specs Report
+report.updated: |-
+  a mis à jour cette issue · à l'instant
+report.open: |-
+  ouverte
+report.runs: |-
+  exécutions
+report.branches: |-
+  branches
+report.generated: |-
+  généré
+report.row1: |-
+  valide l'unicité de l'e-mail en concurrence
+report.row1_aria: |-
+  60 % instable, 3 exécutions sur 5 ont échoué
+report.row2: |-
+  finalise le paiement lorsque le webhook est retardé
+report.row2_aria: |-
+  40 % instable, 2 exécutions sur 5 ont échoué
+report.row3: |-
+  renvoie 201 avec un numéro de téléphone normalisé
+report.row3_aria: |-
+  40 % instable, 2 exécutions sur 5 ont échoué
+report.foot: |-
+  Reconstruit à chaque merge — aucun dashboard à surveiller.
+strip.works_with: |-
+  Compatible avec
+strip.no_database: |-
+  Sans base de données
+how.title: |-
+  Trois étapes. Zéro maintenance.
+how.desc: |-
+  Vos exécutions de tests existantes font le travail. Le rapporteur ne fait que lire les artefacts — il ne touche jamais à votre code ni à votre base de données.
+how.step1_title: |-
+  Lancez les specs comme d'habitude
+how.step1_desc: |-
+  Un formateur RSpec écrit un fichier JSON par exécution. Ajoutez l'option et envoyez-le comme artefact — rien d'autre ne change.
+how.step2_title: |-
+  Collectez les dernières exécutions
+how.step2_desc: |-
+  Le job du rapporteur télécharge les artefacts des exécutions récentes du workflow et regroupe chaque échec par branche.
+how.step3_title: |-
+  Mettez à jour une issue
+how.step3_desc: |-
+  Les specs qui ont échoué sur au moins deux branches arrivent dans une seule issue <em>Flaky Specs Report</em>, réécrite à chaque fois.
+features.title: |-
+  Du signal, pas du bruit.
+features.desc: |-
+  Tout ce qu'il faut pour garder les specs instables visibles — et rien qui ajoute un outil de plus à gérer.
+features.f1_title: |-
+  Détection entre branches
+features.f1_desc: |-
+  Un spec doit échouer sur au moins deux branches différentes pour être signalé. Votre propre changement cassé reste hors de la liste.
+features.f2_title: |-
+  Classé par instabilité
+features.f2_desc: |-
+  Chaque spec est trié par taux d'échec avec un compteur échecs/total, pour que les pires cas apparaissent en premier.
+features.f3_title: |-
+  Une issue, toujours fraîche
+features.f3_desc: |-
+  Pas de doublons, pas de fils obsolètes. La même issue de rapport est retrouvée et réécrite à chaque exécution.
+features.f4_title: |-
+  Natif des artefacts
+features.f4_desc: |-
+  Lit le JSON que votre workflow envoie déjà. Pas de service, pas de base de données, pas d'infrastructure supplémentaire.
+features.f5_title: |-
+  Fenêtre configurable
+features.f5_desc: |-
+  Choisissez le fichier de workflow à lire et le nombre d'exécutions récentes à agréger. Les valeurs par défaut sont raisonnables.
+features.f6_title: |-
+  Lancez-le n'importe où
+features.f6_desc: |-
+  Planifié, à la demande ou en local avec un token. Le même script alimente la CI et votre terminal.
+rule.eyebrow: |-
+  La règle
+rule.title: |-
+  Pourquoi deux branches ?
+rule.p1: |-
+  La plupart des détecteurs de tests instables devinent. Un spec a échoué une fois, donc il doit être instable — et le rapport se remplit de bruit que tout le monde apprend à ignorer.
+rule.p2: |-
+  Exiger un échec sur plus d'une branche élimine la régression que vous venez d'introduire et ne garde que les tests qui échouent tout seuls.
+rule.naive_title: |-
+  Détecteur naïf
+rule.naive_tag: |-
+  bruyant
+rule.naive_desc: |-
+  Une seule exécution rouge sur votre branche de fonctionnalité suffit pour être qualifié d'instable.
+rule.naive_flow: |-
+  <b>1 échec</b><span class="compare__arrow">→</span> signalé
+rule.good_tag: |-
+  fiable
+rule.good_desc: |-
+  Les échecs doivent se répéter entre branches avant d'être qualifiés d'instables.
+rule.good_flow: |-
+  <b>2+ branches</b><span class="compare__arrow">→</span> signalé
+install.title: |-
+  Opérationnel en quelques minutes.
+install.desc: |-
+  Quatre petits fichiers, un require, un envoi d'artefact. Il s'intègre au workflow que vous avez déjà.
+install.step1_title: |-
+  Copiez le rapporteur dans votre dépôt
+install.step1_desc: |-
+  Gardez la même arborescence pour que les require fonctionnent.
+install.file_formatter: |-
+  Formateur RSpec · écrit du JSON par exécution
+install.file_generate: |-
+  Point d'entrée du job de rapport
+install.file_builder: |-
+  Agrège les exécutions, construit le markdown
+install.file_github: |-
+  Récupère les artefacts, met à jour l'issue
+install.step2_title: |-
+  Chargez le formateur
+install.step2_desc: |-
+  Dans <code class="inline">spec/spec_helper.rb</code> ou un fichier de support équivalent.
+install.copy_require_aria: |-
+  Copier la ligne require
+install.step3_title: |-
+  Configurez les workflows
+install.step3_desc: |-
+  Écrivez le JSON, envoyez-le, puis pointez le rapporteur vers votre workflow de tests.
+install.tabs_aria: |-
+  Extraits de workflow
+install.copy_workflow_aria: |-
+  Copier l'extrait du workflow
+install.copy_reporter_aria: |-
+  Copier l'extrait du rapporteur
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> doit être le <strong>nom du fichier</strong> du workflow qui envoie les artefacts <code class="inline">rspec-results-*</code>.
+install.step4_title: |-
+  Lancez-le
+install.step4_desc: |-
+  Déclenchez le rapporteur depuis Actions, ou lancez-le en local.
+install.run_instructions: |-
+  Dans GitHub : <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Le job agrège les 5 dernières exécutions et met à jour l'issue <em>Flaky Specs Report</em>.
+install.copy_local_aria: |-
+  Copier la commande locale
+install.token_note: |-
+  Le token nécessite <code class="inline">actions: read</code> et <code class="inline">issues: write</code>.
+copy.label: |-
+  Copier
+copy.copied: |-
+  Copié
+faq.title: |-
+  Bonnes questions.
+faq.q1: |-
+  Qu'est-ce qui compte exactement comme instable ?
+faq.a1: |-
+  Un spec qui a échoué dans des exécutions de workflow sur au moins <strong>deux branches différentes</strong>. Un échec isolé, ou des échecs répétés sur une seule branche, est traité comme une vraie régression — pas comme de l'instabilité.
+faq.q2: |-
+  A-t-il besoin d'une base de données ou d'un service externe ?
+faq.a2: |-
+  Non. Il lit les artefacts JSON de vos exécutions GitHub Actions et écrit dans une issue GitHub. Rien à héberger, rien à migrer.
+faq.q3: |-
+  Combien d'exécutions consulte-t-il ?
+faq.a3: |-
+  Par défaut, les 5 dernières exécutions du workflow indiqué dans <code>GITHUB_WORKFLOW_FILE</code>. Le taux d'échec de chaque spec est calculé sur toutes les exécutions où il est apparu.
+faq.q4: |-
+  Va-t-il créer des issues en double ?
+faq.a4: |-
+  Jamais. Il cherche une issue ouverte intitulée <em>Flaky Specs Report</em> et la met à jour sur place, en la créant seulement la première fois.
+faq.q5: |-
+  Mon job de test échoue-t-il si des specs sont instables ?
+faq.a5: |-
+  Non. L'étape RSpec utilise <code>continue-on-error: true</code>, donc les échecs instables sont enregistrés sans faire échouer le build. C'est dans le rapport qu'ils apparaissent.
+faq.q6: |-
+  Puis-je le lancer sur une planification ?
+faq.a6: |-
+  Oui. Décommentez le bloc <code>schedule</code> dans le workflow du rapporteur pour lancer un cron job, par exemple chaque nuit.
+faq.q7: |-
+  Quelle est la licence ?
+faq.a7: |-
+  MIT. Utilisez-le, forkez-le et ouvrez une issue si quelque chose casse.
+cta.title: |-
+  Arrêtez de deviner. Commencez à détecter.
+cta.desc: |-
+  Ajoutez un formateur, envoyez un artefact et laissez le rapporteur tenir une liste fiable de specs instables pour votre équipe.
+cta.install: |-
+  Installer le rapporteur
+cta.browse: |-
+  Parcourir le code
+footer.built_by: |-
+  Créé par
+footer.license: |-
+  licence MIT
+footer.source: |-
+  Code
+footer.issues: |-
+  Issues
+footer.license_link: |-
+  Licence
+footer.back_to_top: |-
+  Retour en haut ↑
+footer.aria: |-
+  Pied de page

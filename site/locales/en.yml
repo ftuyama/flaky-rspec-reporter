@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — track flaky specs across branches
+meta.description: |-
+  Flaky RSpec Reporter detects flaky RSpec specs by comparing failures across branches in GitHub Actions and keeps a single report issue up to date. Free and open source, MIT licensed.
+meta.og_description: |-
+  Detects flaky RSpec specs by comparing failures across branches in GitHub Actions and keeps a single report issue up to date.
+meta.twitter_description: |-
+  Detects flaky RSpec specs across branches in GitHub Actions and keeps a report issue up to date.
+meta.image_alt: |-
+  Flaky RSpec Reporter — know which specs are actually flaky
+meta.jsonld_description: |-
+  GitHub Actions reporter that detects flaky RSpec specs by comparing failures across branches and keeps a report issue up to date.
+nav.skip: |-
+  Skip to content
+nav.home_aria: |-
+  Flaky RSpec Reporter home
+nav.primary: |-
+  Primary
+nav.how: |-
+  How it works
+nav.features: |-
+  Features
+nav.install: |-
+  Install
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  View on GitHub ↗
+nav.open_menu: |-
+  Open menu
+nav.close_menu: |-
+  Close menu
+nav.language: |-
+  Language
+hero.badge: |-
+  Open source <b>·</b> MIT licensed <b>·</b> Built for RSpec
+hero.title_line1: |-
+  Know which specs
+hero.title_line2: |-
+  are actually flaky.
+hero.lead: |-
+  A spec is only flaky if it failed on <strong>two different branches</strong>. This reporter compares failures across GitHub Actions runs and keeps a single, always-current issue — so you never chase the failure you just introduced.
+hero.get_started: |-
+  Get started
+hero.view_source: |-
+  View source
+hero.stat_runs: |-
+  Runs scanned
+hero.stat_branches: |-
+  Branches to qualify
+hero.stat_issue: |-
+  Issue, always current
+report.aria: |-
+  Example Flaky Specs Report issue
+report.updated: |-
+  updated this issue · just now
+report.open: |-
+  open
+report.runs: |-
+  runs
+report.branches: |-
+  branches
+report.generated: |-
+  generated
+report.row1: |-
+  validates email uniqueness under concurrency
+report.row1_aria: |-
+  60% flaky, 3 of 5 runs failed
+report.row2: |-
+  completes payment when the webhook is delayed
+report.row2_aria: |-
+  40% flaky, 2 of 5 runs failed
+report.row3: |-
+  returns 201 with a normalized phone number
+report.row3_aria: |-
+  40% flaky, 2 of 5 runs failed
+report.foot: |-
+  Rebuilt on every merge — no dashboards to babysit.
+strip.works_with: |-
+  Works with
+strip.no_database: |-
+  No database
+how.title: |-
+  Three moves. Zero maintenance.
+how.desc: |-
+  Your existing test runs do the work. The reporter only reads artifacts — it never touches your code or your database.
+how.step1_title: |-
+  Run specs as usual
+how.step1_desc: |-
+  An RSpec formatter writes one JSON file per run. Add the flag and upload it as an artifact — nothing else changes.
+how.step2_title: |-
+  Collect the last runs
+how.step2_desc: |-
+  The reporter job downloads artifacts from recent workflow runs and groups every failure by its branch.
+how.step3_title: |-
+  Update one issue
+how.step3_desc: |-
+  Specs that failed on two or more branches land in a single <em>Flaky Specs Report</em> issue, rewritten every time.
+features.title: |-
+  Signal, not noise.
+features.desc: |-
+  Everything you need to keep flaky specs visible — and nothing that adds another tool to manage.
+features.f1_title: |-
+  Cross-branch detection
+features.f1_desc: |-
+  A spec must fail on at least two different branches to be reported. Your own broken change stays out of the list.
+features.f2_title: |-
+  Ranked by flakiness
+features.f2_desc: |-
+  Each spec is sorted by failure rate with a failures/total count, so the worst offenders surface first.
+features.f3_title: |-
+  One issue, always fresh
+features.f3_desc: |-
+  No duplicates, no stale threads. The same report issue is found and rewritten on every run.
+features.f4_title: |-
+  Artifact-native
+features.f4_desc: |-
+  Reads the JSON your workflow already uploads. No service, no database, no extra infrastructure.
+features.f5_title: |-
+  Configurable window
+features.f5_desc: |-
+  Choose which workflow file to read and how many recent runs to aggregate. Defaults are sensible.
+features.f6_title: |-
+  Run it anywhere
+features.f6_desc: |-
+  Scheduled, on demand, or locally with a token. The same script powers CI and your terminal.
+rule.eyebrow: |-
+  The rule
+rule.title: |-
+  Why two branches?
+rule.p1: |-
+  Most flaky-test detectors guess. A spec failed once, so it must be flaky — and the report fills with noise that everyone learns to ignore.
+rule.p2: |-
+  Requiring a failure on more than one branch filters out the regression you just introduced and leaves the tests that fail on their own.
+rule.naive_title: |-
+  Naive detector
+rule.naive_tag: |-
+  noisy
+rule.naive_desc: |-
+  One red run on your feature branch is enough to be called flaky.
+rule.naive_flow: |-
+  <b>1 failure</b><span class="compare__arrow">→</span> reported
+rule.good_tag: |-
+  trusted
+rule.good_desc: |-
+  Failures must repeat across branches before they qualify as flaky.
+rule.good_flow: |-
+  <b>2+ branches</b><span class="compare__arrow">→</span> reported
+install.title: |-
+  Up and running in minutes.
+install.desc: |-
+  Four small files, one require, one artifact upload. It slots into the workflow you already have.
+install.step1_title: |-
+  Copy the reporter into your repo
+install.step1_desc: |-
+  Keep the same layout so the requires resolve.
+install.file_formatter: |-
+  RSpec formatter · writes JSON per run
+install.file_generate: |-
+  Entrypoint for the report job
+install.file_builder: |-
+  Aggregates runs, builds the markdown
+install.file_github: |-
+  Fetches artifacts, updates the issue
+install.step2_title: |-
+  Load the formatter
+install.step2_desc: |-
+  In <code class="inline">spec/spec_helper.rb</code> or an equivalent support file.
+install.copy_require_aria: |-
+  Copy require line
+install.step3_title: |-
+  Wire up the workflows
+install.step3_desc: |-
+  Write the JSON, upload it, then point the reporter at your test workflow.
+install.tabs_aria: |-
+  Workflow snippets
+install.copy_workflow_aria: |-
+  Copy workflow snippet
+install.copy_reporter_aria: |-
+  Copy reporter snippet
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> must be the <strong>filename</strong> of the workflow that uploads the <code class="inline">rspec-results-*</code> artifacts.
+install.step4_title: |-
+  Run it
+install.step4_desc: |-
+  Trigger the reporter from Actions, or run it locally.
+install.run_instructions: |-
+  In GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. The job aggregates the last 5 runs and updates the <em>Flaky Specs Report</em> issue.
+install.copy_local_aria: |-
+  Copy local command
+install.token_note: |-
+  The token needs <code class="inline">actions: read</code> and <code class="inline">issues: write</code>.
+copy.label: |-
+  Copy
+copy.copied: |-
+  Copied
+faq.title: |-
+  Good questions.
+faq.q1: |-
+  What exactly counts as flaky?
+faq.a1: |-
+  A spec that failed in workflow runs from at least <strong>two different branches</strong>. A single failure, or repeated failures on one branch, is treated as a real regression — not flakiness.
+faq.q2: |-
+  Does it need a database or external service?
+faq.a2: |-
+  No. It reads JSON artifacts from your GitHub Actions runs and writes to a GitHub issue. Nothing to host, nothing to migrate.
+faq.q3: |-
+  How many runs does it look at?
+faq.a3: |-
+  By default, the last 5 runs of the workflow named in <code>GITHUB_WORKFLOW_FILE</code>. Each spec's failure rate is computed across everything it was seen in.
+faq.q4: |-
+  Will it create duplicate issues?
+faq.a4: |-
+  Never. It looks for an open issue titled <em>Flaky Specs Report</em> and updates it in place, creating it only the first time.
+faq.q5: |-
+  Does my test job fail if specs are flaky?
+faq.a5: |-
+  No. The RSpec step uses <code>continue-on-error: true</code>, so flaky failures are recorded without failing the build. The report is where they surface.
+faq.q6: |-
+  Can I run it on a schedule?
+faq.a6: |-
+  Yes. Uncomment the <code>schedule</code> block in the reporter workflow to run a cron job, for example every night.
+faq.q7: |-
+  What's the license?
+faq.a7: |-
+  MIT. Use it, fork it, and open an issue if something breaks.
+cta.title: |-
+  Stop guessing. Start catching.
+cta.desc: |-
+  Add one formatter, upload one artifact, and let the reporter keep a trusted flaky-spec list for your team.
+cta.install: |-
+  Install the reporter
+cta.browse: |-
+  Browse the source
+footer.built_by: |-
+  Built by
+footer.license: |-
+  MIT licensed
+footer.source: |-
+  Source
+footer.issues: |-
+  Issues
+footer.license_link: |-
+  License
+footer.back_to_top: |-
+  Back to top ↑
+footer.aria: |-
+  Footer

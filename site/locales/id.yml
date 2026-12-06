@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — lacak spec flaky lintas branch
+meta.description: |-
+  Flaky RSpec Reporter mendeteksi spec RSpec flaky dengan membandingkan kegagalan antar branch di GitHub Actions dan menjaga satu issue laporan tetap terbaru. Gratis dan open source, lisensi MIT.
+meta.og_description: |-
+  Mendeteksi spec RSpec flaky dengan membandingkan kegagalan antar branch di GitHub Actions dan menjaga satu issue laporan tetap terbaru.
+meta.twitter_description: |-
+  Mendeteksi spec RSpec flaky antar branch di GitHub Actions dan menjaga issue laporan tetap terbaru.
+meta.image_alt: |-
+  Flaky RSpec Reporter — ketahui spec mana yang benar-benar flaky
+meta.jsonld_description: |-
+  Reporter GitHub Actions yang mendeteksi spec RSpec flaky dengan membandingkan kegagalan antar branch dan menjaga issue laporan tetap terbaru.
+nav.skip: |-
+  Lewati ke konten
+nav.home_aria: |-
+  Beranda Flaky RSpec Reporter
+nav.primary: |-
+  Navigasi utama
+nav.how: |-
+  Cara kerja
+nav.features: |-
+  Fitur
+nav.install: |-
+  Instalasi
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  Lihat di GitHub ↗
+nav.open_menu: |-
+  Buka menu
+nav.close_menu: |-
+  Tutup menu
+nav.language: |-
+  Bahasa
+hero.badge: |-
+  Open source <b>·</b> lisensi MIT <b>·</b> dibuat untuk RSpec
+hero.title_line1: |-
+  Ketahui spec mana
+hero.title_line2: |-
+  yang benar-benar flaky.
+hero.lead: |-
+  Sebuah spec hanya flaky jika gagal di <strong>dua branch berbeda</strong>. Reporter ini membandingkan kegagalan antar run GitHub Actions dan menjaga satu issue yang selalu terbaru — jadi Anda tidak perlu mengejar kegagalan yang baru saja Anda perkenalkan.
+hero.get_started: |-
+  Mulai
+hero.view_source: |-
+  Lihat sumber
+hero.stat_runs: |-
+  Run dipindai
+hero.stat_branches: |-
+  Branch untuk memenuhi syarat
+hero.stat_issue: |-
+  Satu issue, selalu terbaru
+report.aria: |-
+  Contoh issue Flaky Specs Report
+report.updated: |-
+  memperbarui issue ini · barusan
+report.open: |-
+  terbuka
+report.runs: |-
+  run
+report.branches: |-
+  branch
+report.generated: |-
+  dibuat
+report.row1: |-
+  memvalidasi keunikan email saat konkurensi
+report.row1_aria: |-
+  60% flaky, 3 dari 5 run gagal
+report.row2: |-
+  menyelesaikan pembayaran saat webhook tertunda
+report.row2_aria: |-
+  40% flaky, 2 dari 5 run gagal
+report.row3: |-
+  mengembalikan 201 dengan nomor telepon yang dinormalisasi
+report.row3_aria: |-
+  40% flaky, 2 dari 5 run gagal
+report.foot: |-
+  Dibangun ulang pada setiap merge — tanpa dashboard untuk dipantau.
+strip.works_with: |-
+  Bekerja dengan
+strip.no_database: |-
+  Tanpa database
+how.title: |-
+  Tiga langkah. Tanpa perawatan.
+how.desc: |-
+  Run tes Anda yang sudah ada melakukan pekerjaannya. Reporter hanya membaca artefak — tidak pernah menyentuh kode atau database Anda.
+how.step1_title: |-
+  Jalankan spec seperti biasa
+how.step1_desc: |-
+  Formatter RSpec menulis satu file JSON per run. Tambahkan flag dan unggah sebagai artefak — tidak ada lagi yang berubah.
+how.step2_title: |-
+  Kumpulkan run terakhir
+how.step2_desc: |-
+  Job reporter mengunduh artefak dari run workflow terbaru dan mengelompokkan setiap kegagalan berdasarkan branch-nya.
+how.step3_title: |-
+  Perbarui satu issue
+how.step3_desc: |-
+  Spec yang gagal di dua branch atau lebih masuk ke satu issue <em>Flaky Specs Report</em>, ditulis ulang setiap kali.
+features.title: |-
+  Sinyal, bukan kebisingan.
+features.desc: |-
+  Semua yang Anda butuhkan agar spec flaky tetap terlihat — dan tidak ada yang menambah alat lain untuk dikelola.
+features.f1_title: |-
+  Deteksi lintas branch
+features.f1_desc: |-
+  Sebuah spec harus gagal di setidaknya dua branch berbeda untuk dilaporkan. Perubahan rusak Anda sendiri tetap di luar daftar.
+features.f2_title: |-
+  Diurutkan berdasarkan flakiness
+features.f2_desc: |-
+  Setiap spec diurutkan berdasarkan tingkat kegagalan dengan jumlah gagal/total, sehingga kasus terburuk muncul lebih dulu.
+features.f3_title: |-
+  Satu issue, selalu segar
+features.f3_desc: |-
+  Tanpa duplikat, tanpa utas basi. Issue laporan yang sama ditemukan dan ditulis ulang pada setiap run.
+features.f4_title: |-
+  Native artefak
+features.f4_desc: |-
+  Membaca JSON yang sudah diunggah workflow Anda. Tanpa layanan, tanpa database, tanpa infrastruktur tambahan.
+features.f5_title: |-
+  Jendela yang dapat dikonfigurasi
+features.f5_desc: |-
+  Pilih file workflow mana yang dibaca dan berapa banyak run terbaru yang digabungkan. Nilai default-nya masuk akal.
+features.f6_title: |-
+  Jalankan di mana saja
+features.f6_desc: |-
+  Terjadwal, sesuai permintaan, atau lokal dengan token. Skrip yang sama menggerakkan CI dan terminal Anda.
+rule.eyebrow: |-
+  Aturannya
+rule.title: |-
+  Mengapa dua branch?
+rule.p1: |-
+  Sebagian besar pendeteksi tes flaky menebak. Sebuah spec gagal sekali, jadi pasti flaky — dan laporan penuh dengan kebisingan yang semua orang belajar untuk abaikan.
+rule.p2: |-
+  Mewajibkan kegagalan di lebih dari satu branch menyaring regresi yang baru saja Anda perkenalkan dan menyisakan tes yang gagal dengan sendirinya.
+rule.naive_title: |-
+  Pendeteksi naif
+rule.naive_tag: |-
+  berisik
+rule.naive_desc: |-
+  Satu run merah di branch fitur Anda sudah cukup untuk disebut flaky.
+rule.naive_flow: |-
+  <b>1 kegagalan</b><span class="compare__arrow">→</span> dilaporkan
+rule.good_tag: |-
+  terpercaya
+rule.good_desc: |-
+  Kegagalan harus berulang antar branch sebelum memenuhi syarat sebagai flaky.
+rule.good_flow: |-
+  <b>2+ branch</b><span class="compare__arrow">→</span> dilaporkan
+install.title: |-
+  Siap dalam hitungan menit.
+install.desc: |-
+  Empat file kecil, satu require, satu unggahan artefak. Cocok dengan workflow yang sudah Anda miliki.
+install.step1_title: |-
+  Salin reporter ke repo Anda
+install.step1_desc: |-
+  Pertahankan tata letak yang sama agar require berjalan.
+install.file_formatter: |-
+  Formatter RSpec · menulis JSON per run
+install.file_generate: |-
+  Titik masuk untuk job laporan
+install.file_builder: |-
+  Menggabungkan run, membangun markdown
+install.file_github: |-
+  Mengambil artefak, memperbarui issue
+install.step2_title: |-
+  Muat formatter
+install.step2_desc: |-
+  Di <code class="inline">spec/spec_helper.rb</code> atau file support yang setara.
+install.copy_require_aria: |-
+  Salin baris require
+install.step3_title: |-
+  Rangkai workflow
+install.step3_desc: |-
+  Tulis JSON, unggah, lalu arahkan reporter ke workflow tes Anda.
+install.tabs_aria: |-
+  Cuplikan workflow
+install.copy_workflow_aria: |-
+  Salin cuplikan workflow
+install.copy_reporter_aria: |-
+  Salin cuplikan reporter
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> harus berupa <strong>nama file</strong> workflow yang mengunggah artefak <code class="inline">rspec-results-*</code>.
+install.step4_title: |-
+  Jalankan
+install.step4_desc: |-
+  Picu reporter dari Actions, atau jalankan secara lokal.
+install.run_instructions: |-
+  Di GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Job menggabungkan 5 run terakhir dan memperbarui issue <em>Flaky Specs Report</em>.
+install.copy_local_aria: |-
+  Salin perintah lokal
+install.token_note: |-
+  Token membutuhkan <code class="inline">actions: read</code> dan <code class="inline">issues: write</code>.
+copy.label: |-
+  Salin
+copy.copied: |-
+  Tersalin
+faq.title: |-
+  Pertanyaan bagus.
+faq.q1: |-
+  Apa yang tepatnya dianggap flaky?
+faq.a1: |-
+  Sebuah spec yang gagal dalam run workflow di setidaknya <strong>dua branch berbeda</strong>. Kegagalan tunggal, atau kegagalan berulang di satu branch, dianggap regresi nyata — bukan flakiness.
+faq.q2: |-
+  Apakah perlu database atau layanan eksternal?
+faq.a2: |-
+  Tidak. Ia membaca artefak JSON dari run GitHub Actions Anda dan menulis ke issue GitHub. Tidak ada yang di-host, tidak ada yang dimigrasi.
+faq.q3: |-
+  Berapa banyak run yang dilihatnya?
+faq.a3: |-
+  Secara default, 5 run terakhir dari workflow yang disebut di <code>GITHUB_WORKFLOW_FILE</code>. Tingkat kegagalan setiap spec dihitung dari semua run tempat ia muncul.
+faq.q4: |-
+  Apakah akan membuat issue duplikat?
+faq.a4: |-
+  Tidak pernah. Ia mencari issue terbuka berjudul <em>Flaky Specs Report</em> dan memperbaruinya di tempat, membuatnya hanya saat pertama kali.
+faq.q5: |-
+  Apakah job tes saya gagal jika ada spec flaky?
+faq.a5: |-
+  Tidak. Langkah RSpec menggunakan <code>continue-on-error: true</code>, jadi kegagalan flaky tercatat tanpa menggagalkan build. Semuanya muncul di laporan.
+faq.q6: |-
+  Bisakah saya menjalankannya sesuai jadwal?
+faq.a6: |-
+  Ya. Hapus komentar pada blok <code>schedule</code> di workflow reporter untuk menjalankan cron job, misalnya setiap malam.
+faq.q7: |-
+  Apa lisensinya?
+faq.a7: |-
+  MIT. Gunakan, fork, dan buka issue jika ada yang rusak.
+cta.title: |-
+  Berhenti menebak. Mulai menangkap.
+cta.desc: |-
+  Tambahkan satu formatter, unggah satu artefak, dan biarkan reporter menjaga daftar spec flaky yang terpercaya untuk tim Anda.
+cta.install: |-
+  Instal reporter
+cta.browse: |-
+  Jelajahi sumber
+footer.built_by: |-
+  Dibuat oleh
+footer.license: |-
+  lisensi MIT
+footer.source: |-
+  Sumber
+footer.issues: |-
+  Issue
+footer.license_link: |-
+  Lisensi
+footer.back_to_top: |-
+  Kembali ke atas ↑
+footer.aria: |-
+  Footer

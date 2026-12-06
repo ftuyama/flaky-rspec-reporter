@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — 跨分支追踪 flaky 测试
+meta.description: |-
+  Flaky RSpec Reporter 通过在 GitHub Actions 中比较不同分支的失败来检测 flaky 的 RSpec 测试，并持续维护单个报告 issue。免费开源，MIT 许可。
+meta.og_description: |-
+  通过在 GitHub Actions 中比较不同分支的失败来检测 flaky 的 RSpec 测试，并持续维护单个报告 issue。
+meta.twitter_description: |-
+  在 GitHub Actions 中跨分支检测 flaky 的 RSpec 测试，并持续更新报告 issue。
+meta.image_alt: |-
+  Flaky RSpec Reporter — 了解哪些测试才是真正 flaky 的
+meta.jsonld_description: |-
+  在 GitHub Actions 中比较不同分支的失败、检测 flaky RSpec 测试并持续维护报告 issue 的报告工具。
+nav.skip: |-
+  跳到正文
+nav.home_aria: |-
+  Flaky RSpec Reporter 首页
+nav.primary: |-
+  主导航
+nav.how: |-
+  工作原理
+nav.features: |-
+  功能
+nav.install: |-
+  安装
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  在 GitHub 查看 ↗
+nav.open_menu: |-
+  打开菜单
+nav.close_menu: |-
+  关闭菜单
+nav.language: |-
+  语言
+hero.badge: |-
+  开源 <b>·</b> MIT 许可 <b>·</b> 专为 RSpec 打造
+hero.title_line1: |-
+  知道哪些测试
+hero.title_line2: |-
+  才是真正 flaky 的。
+hero.lead: |-
+  只有当一个测试在<strong>两个不同分支</strong>上都失败时，才算是 flaky。这个报告工具会比较 GitHub Actions 各次运行中的失败，并持续维护一个始终最新的 issue，让你不再追逐刚刚引入的失败。
+hero.get_started: |-
+  开始使用
+hero.view_source: |-
+  查看源码
+hero.stat_runs: |-
+  扫描的运行次数
+hero.stat_branches: |-
+  判定所需分支
+hero.stat_issue: |-
+  一个 issue，始终最新
+report.aria: |-
+  Flaky Specs Report issue 示例
+report.updated: |-
+  更新了此 issue · 刚刚
+report.open: |-
+  打开
+report.runs: |-
+  运行
+report.branches: |-
+  分支
+report.generated: |-
+  生成于
+report.row1: |-
+  在并发下验证邮箱唯一性
+report.row1_aria: |-
+  60% flaky，5 次运行中 3 次失败
+report.row2: |-
+  webhook 延迟时完成支付
+report.row2_aria: |-
+  40% flaky，5 次运行中 2 次失败
+report.row3: |-
+  返回 201 并规范化电话号码
+report.row3_aria: |-
+  40% flaky，5 次运行中 2 次失败
+report.foot: |-
+  每次合并都会重建 — 无需照看仪表盘。
+strip.works_with: |-
+  兼容
+strip.no_database: |-
+  无需数据库
+how.title: |-
+  三步搞定，零维护。
+how.desc: |-
+  你现有的测试运行会完成工作。报告工具只读取 artifact，绝不触碰你的代码或数据库。
+how.step1_title: |-
+  照常运行测试
+how.step1_desc: |-
+  RSpec formatter 会为每次运行写一个 JSON 文件。加上参数并作为 artifact 上传即可，其他都不用改。
+how.step2_title: |-
+  收集最近的运行
+how.step2_desc: |-
+  报告任务的 job 会下载近期 workflow 运行的 artifact，并按分支对每个失败进行分组。
+how.step3_title: |-
+  更新一个 issue
+how.step3_desc: |-
+  在两个或更多分支上失败的测试会进入单个 <em>Flaky Specs Report</em> issue，并在每次运行时重写。
+features.title: |-
+  是信号，不是噪音。
+features.desc: |-
+  让 flaky 测试保持可见所需的一切，不会再多一个需要管理的工具。
+features.f1_title: |-
+  跨分支检测
+features.f1_desc: |-
+  测试必须至少在两个不同分支上失败才会被报告。你自己引入的破坏不会进入列表。
+features.f2_title: |-
+  按 flaky 程度排序
+features.f2_desc: |-
+  每个测试按失败率排序，并附带失败数/总数，最严重的问题会最先出现。
+features.f3_title: |-
+  一个 issue，始终新鲜
+features.f3_desc: |-
+  没有重复，没有过期的讨论。每次运行都会找到并重写同一个报告 issue。
+features.f4_title: |-
+  原生支持 artifact
+features.f4_desc: |-
+  读取 workflow 已经上传的 JSON。无需服务、无需数据库、无需额外基础设施。
+features.f5_title: |-
+  可配置窗口
+features.f5_desc: |-
+  选择读取哪个 workflow 文件，以及聚合多少次最近的运行。默认值很合理。
+features.f6_title: |-
+  随处运行
+features.f6_desc: |-
+  定时、按需，或在本地用 token 运行。同一个脚本同时驱动 CI 和你的终端。
+rule.eyebrow: |-
+  规则
+rule.title: |-
+  为什么要求两个分支？
+rule.p1: |-
+  大多数 flaky 测试检测器都在猜。测试失败了一次，就认定它是 flaky，于是报告里塞满了大家学会忽略的噪音。
+rule.p2: |-
+  要求故障出现在多个分支上，可以过滤掉你刚刚引入的回归，只留下那些自己就会失败的测试。
+rule.naive_title: |-
+  朴素检测器
+rule.naive_tag: |-
+  噪音多
+rule.naive_desc: |-
+  功能分支上只要有一次红色运行，就会被叫作 flaky。
+rule.naive_flow: |-
+  <b>1 次失败</b><span class="compare__arrow">→</span> 报告
+rule.good_tag: |-
+  可信
+rule.good_desc: |-
+  失败必须在多个分支上重复出现，才能被判定为 flaky。
+rule.good_flow: |-
+  <b>2+ 分支</b><span class="compare__arrow">→</span> 报告
+install.title: |-
+  几分钟即可运行。
+install.desc: |-
+  四个小文件、一行 require、一次 artifact 上传，就能接入你现有的 workflow。
+install.step1_title: |-
+  把报告工具复制到你的仓库
+install.step1_desc: |-
+  保持相同的目录结构，让 require 能正确解析。
+install.file_formatter: |-
+  RSpec formatter · 每次运行写入 JSON
+install.file_generate: |-
+  报告任务的入口
+install.file_builder: |-
+  聚合运行并生成 markdown
+install.file_github: |-
+  获取 artifact 并更新 issue
+install.step2_title: |-
+  加载 formatter
+install.step2_desc: |-
+  在 <code class="inline">spec/spec_helper.rb</code> 或等效的 support 文件中。
+install.copy_require_aria: |-
+  复制 require 行
+install.step3_title: |-
+  配置 workflow
+install.step3_desc: |-
+  写入 JSON、上传 artifact，然后让报告工具指向你的测试 workflow。
+install.tabs_aria: |-
+  workflow 代码片段
+install.copy_workflow_aria: |-
+  复制 workflow 片段
+install.copy_reporter_aria: |-
+  复制报告工具片段
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> 必须是上传 <code class="inline">rspec-results-*</code> artifact 的 workflow 的<strong>文件名</strong>。
+install.step4_title: |-
+  运行
+install.step4_desc: |-
+  从 Actions 触发报告工具，或在本地运行。
+install.run_instructions: |-
+  在 GitHub 中：<strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>。job 会聚合最近 5 次运行并更新 <em>Flaky Specs Report</em> issue。
+install.copy_local_aria: |-
+  复制本地命令
+install.token_note: |-
+  token 需要 <code class="inline">actions: read</code> 和 <code class="inline">issues: write</code>。
+copy.label: |-
+  复制
+copy.copied: |-
+  已复制
+faq.title: |-
+  常见问题。
+faq.q1: |-
+  什么才算 flaky？
+faq.a1: |-
+  在至少<strong>两个不同分支</strong>的 workflow 运行中失败过的测试。单次失败，或同一分支上的重复失败，会被视为真正的回归，而不是 flakiness。
+faq.q2: |-
+  需要数据库或外部服务吗？
+faq.a2: |-
+  不需要。它读取 GitHub Actions 运行产生的 JSON artifact，并写入 GitHub issue。无需托管，无需迁移。
+faq.q3: |-
+  它会查看多少次运行？
+faq.a3: |-
+  默认查看 <code>GITHUB_WORKFLOW_FILE</code> 指定的 workflow 最近 5 次运行。每个测试的失败率会根据它出现过的所有运行来计算。
+faq.q4: |-
+  会创建重复的 issue 吗？
+faq.a4: |-
+  永远不会。它会寻找标题为 <em>Flaky Specs Report</em> 的打开 issue 并就地更新，只在第一次时创建。
+faq.q5: |-
+  测试 flaky 会让我测试 job 失败吗？
+faq.a5: |-
+  不会。RSpec 步骤使用 <code>continue-on-error: true</code>，因此 flaky 失败会被记录，但不会让构建失败。它们会出现在报告里。
+faq.q6: |-
+  可以定时运行吗？
+faq.a6: |-
+  可以。取消报告 workflow 中 <code>schedule</code> 块的注释，即可运行 cron 任务，例如每晚一次。
+faq.q7: |-
+  许可证是什么？
+faq.a7: |-
+  MIT。随意使用、fork，如果有问题就开 issue。
+cta.title: |-
+  别再猜了，开始捕获。
+cta.desc: |-
+  添加一个 formatter、上传一个 artifact，让报告工具为你的团队维护一份可信的 flaky 测试清单。
+cta.install: |-
+  安装报告工具
+cta.browse: |-
+  浏览源码
+footer.built_by: |-
+  作者
+footer.license: |-
+  MIT 许可
+footer.source: |-
+  源码
+footer.issues: |-
+  Issues
+footer.license_link: |-
+  许可
+footer.back_to_top: |-
+  返回顶部 ↑
+footer.aria: |-
+  页脚

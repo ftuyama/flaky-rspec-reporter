@@ -55,6 +55,16 @@ You can also run the script locally (requires a GitHub token with `actions: read
 GITHUB_TOKEN=ghp_xxx GITHUB_REPO_NAME=owner/repo GITHUB_WORKFLOW_FILE=tests.yml ruby scripts/generate_report.rb
 ```
 
+## Landing page
+
+The static landing page served from `docs/` is generated for fifteen locales (en, pt-BR, es, fr, de, it, nl, ru, tr, ar, hi, id, ja, ko, zh-CN). Arabic renders right-to-left.
+
+- Markup: `site/template.html.erb`
+- Copy: `site/locales/<locale>.yml`
+- Build: `ruby scripts/build_site.rb`
+
+Edit the template or a locale file, rebuild, and commit the regenerated `docs/` pages and sitemap. To add a locale, add an entry to `LOCALES` in the build script and a matching YAML file.
+
 ---
 
 ## License

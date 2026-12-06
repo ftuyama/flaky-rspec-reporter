@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — ブランチをまたいで flaky な spec を追跡
+meta.description: |-
+  Flaky RSpec Reporter は、GitHub Actions 上でブランチ間の失敗を比較して flaky な RSpec スペックを検出し、単一のレポート issue を常に最新に保ちます。無料のオープンソース、MIT ライセンス。
+meta.og_description: |-
+  GitHub Actions 上でブランチ間の失敗を比較して flaky な RSpec スペックを検出し、単一のレポート issue を常に最新に保ちます。
+meta.twitter_description: |-
+  GitHub Actions 上でブランチをまたいで flaky な RSpec スペックを検出し、レポート issue を最新に保ちます。
+meta.image_alt: |-
+  Flaky RSpec Reporter — どのスペックが本当に flaky かが分かる
+meta.jsonld_description: |-
+  ブランチ間の失敗を比較して flaky な RSpec スペックを検出し、レポート issue を常に最新に保つ GitHub Actions レポーター。
+nav.skip: |-
+  本文へスキップ
+nav.home_aria: |-
+  Flaky RSpec Reporter ホーム
+nav.primary: |-
+  メイン
+nav.how: |-
+  仕組み
+nav.features: |-
+  機能
+nav.install: |-
+  導入
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  GitHub で見る ↗
+nav.open_menu: |-
+  メニューを開く
+nav.close_menu: |-
+  メニューを閉じる
+nav.language: |-
+  言語
+hero.badge: |-
+  オープンソース <b>·</b> MIT ライセンス <b>·</b> RSpec 向け
+hero.title_line1: |-
+  どのスペックが
+hero.title_line2: |-
+  本当に flaky なのか。
+hero.lead: |-
+  スペックが flaky と言えるのは、<strong>2つの異なるブランチ</strong>で失敗した場合だけです。このレポーターは GitHub Actions の実行間で失敗を比較し、常に最新の単一 issue を保ちます。直前に混入した失敗を追いかける必要はもうありません。
+hero.get_started: |-
+  はじめる
+hero.view_source: |-
+  ソースを見る
+hero.stat_runs: |-
+  スキャンした実行数
+hero.stat_branches: |-
+  判定に必要なブランチ
+hero.stat_issue: |-
+  常に最新の1つの issue
+report.aria: |-
+  Flaky Specs Report issue の例
+report.updated: |-
+  がこの issue を更新しました · たった今
+report.open: |-
+  オープン
+report.runs: |-
+  実行
+report.branches: |-
+  ブランチ
+report.generated: |-
+  生成
+report.row1: |-
+  同時実行下でメールの一意性を検証する
+report.row1_aria: |-
+  60% flaky、5回中3回失敗
+report.row2: |-
+  webhook が遅延したときに支払いを完了する
+report.row2_aria: |-
+  40% flaky、5回中2回失敗
+report.row3: |-
+  正規化された電話番号で 201 を返す
+report.row3_aria: |-
+  40% flaky、5回中2回失敗
+report.foot: |-
+  マージのたびに再生成 — 面倒を見るダッシュボードはありません。
+strip.works_with: |-
+  対応
+strip.no_database: |-
+  データベース不要
+how.title: |-
+  3つのステップ。メンテナンスはゼロ。
+how.desc: |-
+  既存のテスト実行がそのまま働きます。レポーターは artifact を読むだけで、コードやデータベースには一切触れません。
+how.step1_title: |-
+  いつも通りスペックを実行
+how.step1_desc: |-
+  RSpec フォーマッターが実行ごとに JSON ファイルを書き出します。フラグを追加して artifact としてアップロードするだけです。
+how.step2_title: |-
+  直近の実行を収集
+how.step2_desc: |-
+  レポーターのジョブが最近の workflow 実行から artifact をダウンロードし、すべての失敗をブランチごとにまとめます。
+how.step3_title: |-
+  1つの issue を更新
+how.step3_desc: |-
+  2つ以上のブランチで失敗したスペックが、単一の <em>Flaky Specs Report</em> issue にまとめられ、毎回書き換えられます。
+features.title: |-
+  ノイズではなく、シグナル。
+features.desc: |-
+  flaky なスペックを見える状態に保つために必要なすべて。管理するツールが増えることはありません。
+features.f1_title: |-
+  ブランチ横断の検出
+features.f1_desc: |-
+  レポートされるには、2つ以上の異なるブランチで失敗している必要があります。自分で壊した変更はリストに入りません。
+features.f2_title: |-
+  flaky 度でランキング
+features.f2_desc: |-
+  各スペックは失敗率と失敗数/合計で並び替えられ、最も問題の大きいものが先に表示されます。
+features.f3_title: |-
+  常に新鮮な1つの issue
+features.f3_desc: |-
+  重複も古いスレッドもありません。同じレポート issue を毎回見つけて書き換えます。
+features.f4_title: |-
+  artifact ネイティブ
+features.f4_desc: |-
+  workflow がすでにアップロードしている JSON を読みます。サービスもデータベースも追加インフラも不要です。
+features.f5_title: |-
+  設定可能なウィンドウ
+features.f5_desc: |-
+  読み込む workflow ファイルと、集計する直近の実行数を選べます。デフォルトは妥当です。
+features.f6_title: |-
+  どこでも実行
+features.f6_desc: |-
+  スケジュール、オンデマンド、またはトークンを使ってローカルで。同じスクリプトが CI とターミナルを動かします。
+rule.eyebrow: |-
+  ルール
+rule.title: |-
+  なぜ2つのブランチ？
+rule.p1: |-
+  多くの flaky テスト検出器は推測します。一度失敗したから flaky だと決めつけ、レポートは誰もが無視するノイズで埋まります。
+rule.p2: |-
+  複数のブランチでの失敗を条件にすることで、たった今混入したリグレッションを除外し、単独で失敗するテストだけを残せます。
+rule.naive_title: |-
+  素朴な検出器
+rule.naive_tag: |-
+  ノイズが多い
+rule.naive_desc: |-
+  フィーチャーブランチでの1回の赤い実行だけで flaky と判定されます。
+rule.naive_flow: |-
+  <b>1回の失敗</b><span class="compare__arrow">→</span> レポート
+rule.good_tag: |-
+  信頼できる
+rule.good_desc: |-
+  flaky と判定する前に、ブランチをまたいで失敗が繰り返される必要があります。
+rule.good_flow: |-
+  <b>2+ ブランチ</b><span class="compare__arrow">→</span> レポート
+install.title: |-
+  数分で稼働。
+install.desc: |-
+  小さなファイル4つ、require 1行、artifact のアップロード1つ。既存の workflow にそのまま組み込めます。
+install.step1_title: |-
+  レポーターをリポジトリにコピー
+install.step1_desc: |-
+  require が解決するように同じレイアウトを保ちます。
+install.file_formatter: |-
+  RSpec フォーマッター · 実行ごとに JSON を書き出す
+install.file_generate: |-
+  レポートジョブのエントリーポイント
+install.file_builder: |-
+  実行を集計し、markdown を組み立てる
+install.file_github: |-
+  artifact を取得し、issue を更新する
+install.step2_title: |-
+  フォーマッターを読み込む
+install.step2_desc: |-
+  <code class="inline">spec/spec_helper.rb</code> または同等のサポートファイル内で。
+install.copy_require_aria: |-
+  require 行をコピー
+install.step3_title: |-
+  workflow を設定
+install.step3_desc: |-
+  JSON を書き出してアップロードし、レポーターをテスト workflow に向けます。
+install.tabs_aria: |-
+  workflow スニペット
+install.copy_workflow_aria: |-
+  workflow スニペットをコピー
+install.copy_reporter_aria: |-
+  レポータースニペットをコピー
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> は、<code class="inline">rspec-results-*</code> artifact をアップロードする workflow の<strong>ファイル名</strong>である必要があります。
+install.step4_title: |-
+  実行する
+install.step4_desc: |-
+  Actions からレポーターを起動するか、ローカルで実行します。
+install.run_instructions: |-
+  GitHub で: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>。ジョブは直近5回の実行を集計し、<em>Flaky Specs Report</em> issue を更新します。
+install.copy_local_aria: |-
+  ローカルコマンドをコピー
+install.token_note: |-
+  トークンには <code class="inline">actions: read</code> と <code class="inline">issues: write</code> が必要です。
+copy.label: |-
+  コピー
+copy.copied: |-
+  コピーしました
+faq.title: |-
+  よくある質問。
+faq.q1: |-
+  flaky の定義は何ですか？
+faq.a1: |-
+  <strong>2つ以上の異なるブランチ</strong>の workflow 実行で失敗したスペックです。単発の失敗や、1つのブランチでの繰り返し失敗は、flakiness ではなく実際のリグレッションとして扱われます。
+faq.q2: |-
+  データベースや外部サービスは必要ですか？
+faq.a2: |-
+  いいえ。GitHub Actions の実行から JSON artifact を読み、GitHub issue に書き込むだけです。ホストするものも、移行するものもありません。
+faq.q3: |-
+  いくつの実行を参照しますか？
+faq.a3: |-
+  デフォルトでは、<code>GITHUB_WORKFLOW_FILE</code> で指定した workflow の直近5回の実行です。各スペックの失敗率は、それが現れたすべての実行を基に計算されます。
+faq.q4: |-
+  重複した issue が作られませんか？
+faq.a4: |-
+  決して作りません。<em>Flaky Specs Report</em> というタイトルのオープンな issue を探してその場で更新し、作成するのは最初の1回だけです。
+faq.q5: |-
+  スペックが flaky だとテストジョブは失敗しますか？
+faq.a5: |-
+  いいえ。RSpec のステップは <code>continue-on-error: true</code> を使うため、flaky な失敗はビルドを壊さずに記録されます。表面化するのはレポートです。
+faq.q6: |-
+  スケジュール実行できますか？
+faq.a6: |-
+  はい。レポーター workflow の <code>schedule</code> ブロックをコメント解除すれば、たとえば毎晩の cron ジョブとして実行できます。
+faq.q7: |-
+  ライセンスは何ですか？
+faq.a7: |-
+  MIT です。自由に使ってフォークし、問題があれば issue を開いてください。
+cta.title: |-
+  推測をやめて、捕まえよう。
+cta.desc: |-
+  フォーマッターを1つ追加し、artifact を1つアップロードするだけで、チームのための信頼できる flaky スペックリストをレポーターが保ちます。
+cta.install: |-
+  レポーターを導入
+cta.browse: |-
+  ソースを見る
+footer.built_by: |-
+  制作:
+footer.license: |-
+  MIT ライセンス
+footer.source: |-
+  ソース
+footer.issues: |-
+  Issues
+footer.license_link: |-
+  ライセンス
+footer.back_to_top: |-
+  トップへ戻る ↑
+footer.aria: |-
+  フッター

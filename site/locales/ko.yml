@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — 브랜치 전반의 flaky spec 추적
+meta.description: |-
+  Flaky RSpec Reporter는 GitHub Actions에서 브랜치 간 실패를 비교해 flaky RSpec spec을 감지하고 하나의 리포트 이슈를 최신 상태로 유지합니다. 무료 오픈 소스, MIT 라이선스.
+meta.og_description: |-
+  GitHub Actions에서 브랜치 간 실패를 비교해 flaky RSpec spec을 감지하고 하나의 리포트 이슈를 최신 상태로 유지합니다.
+meta.twitter_description: |-
+  GitHub Actions에서 브랜치 전반의 flaky RSpec spec을 감지하고 리포트 이슈를 최신 상태로 유지합니다.
+meta.image_alt: |-
+  Flaky RSpec Reporter — 어떤 spec이 실제로 flaky인지 확인하세요
+meta.jsonld_description: |-
+  브랜치 간 실패를 비교해 flaky RSpec spec을 감지하고 리포트 이슈를 최신 상태로 유지하는 GitHub Actions 리포터.
+nav.skip: |-
+  콘텐츠로 이동
+nav.home_aria: |-
+  Flaky RSpec Reporter 홈
+nav.primary: |-
+  기본 내비게이션
+nav.how: |-
+  작동 방식
+nav.features: |-
+  기능
+nav.install: |-
+  설치
+nav.faq: |-
+  FAQ
+nav.view_github: |-
+  GitHub에서 보기 ↗
+nav.open_menu: |-
+  메뉴 열기
+nav.close_menu: |-
+  메뉴 닫기
+nav.language: |-
+  언어
+hero.badge: |-
+  오픈 소스 <b>·</b> MIT 라이선스 <b>·</b> RSpec을 위해 제작
+hero.title_line1: |-
+  어떤 spec이
+hero.title_line2: |-
+  실제로 flaky인지 아세요.
+hero.lead: |-
+  spec은 <strong>서로 다른 두 브랜치</strong>에서 실패했을 때만 flaky입니다. 이 리포터는 GitHub Actions 실행 간 실패를 비교하고 항상 최신인 이슈 하나를 유지합니다 — 방금 도입한 실패를 쫓아다닐 필요가 없습니다.
+hero.get_started: |-
+  시작하기
+hero.view_source: |-
+  소스 보기
+hero.stat_runs: |-
+  스캔한 실행
+hero.stat_branches: |-
+  자격을 위한 브랜치
+hero.stat_issue: |-
+  이슈 하나, 항상 최신
+report.aria: |-
+  Flaky Specs Report 이슈 예시
+report.updated: |-
+  이 이슈를 업데이트함 · 방금
+report.open: |-
+  열림
+report.runs: |-
+  실행
+report.branches: |-
+  브랜치
+report.generated: |-
+  생성됨
+report.row1: |-
+  동시성 상황에서 이메일 고유성을 검증
+report.row1_aria: |-
+  60% flaky, 5회 중 3회 실패
+report.row2: |-
+  webhook이 지연될 때 결제를 완료
+report.row2_aria: |-
+  40% flaky, 5회 중 2회 실패
+report.row3: |-
+  정규화된 전화번호로 201 반환
+report.row3_aria: |-
+  40% flaky, 5회 중 2회 실패
+report.foot: |-
+  매 merge마다 다시 생성 — 관리할 대시보드 없음.
+strip.works_with: |-
+  함께 작동
+strip.no_database: |-
+  데이터베이스 없음
+how.title: |-
+  세 단계. 유지보수 없음.
+how.desc: |-
+  기존 테스트 실행이 일을 합니다. 리포터는 아티팩트만 읽으며 코드나 데이터베이스를 절대 건드리지 않습니다.
+how.step1_title: |-
+  평소처럼 spec 실행
+how.step1_desc: |-
+  RSpec 포매터가 실행마다 JSON 파일 하나를 씁니다. 플래그를 추가하고 아티팩트로 업로드하면 — 다른 것은 바뀌지 않습니다.
+how.step2_title: |-
+  최근 실행 수집
+how.step2_desc: |-
+  리포터 job이 최근 workflow 실행에서 아티팩트를 내려받아 모든 실패를 브랜치별로 묶습니다.
+how.step3_title: |-
+  이슈 하나 업데이트
+how.step3_desc: |-
+  두 개 이상의 브랜치에서 실패한 spec은 하나의 <em>Flaky Specs Report</em> 이슈에 모이며, 매번 다시 작성됩니다.
+features.title: |-
+  신호이지 잡음이 아닙니다.
+features.desc: |-
+  flaky spec을 계속 보이게 하는 데 필요한 모든 것 — 그리고 관리할 도구를 하나 더 늘리지 않는 것.
+features.f1_title: |-
+  브랜치 간 감지
+features.f1_desc: |-
+  보고되려면 spec이 최소 두 개의 서로 다른 브랜치에서 실패해야 합니다. 직접 만든 깨진 변경은 목록에서 제외됩니다.
+features.f2_title: |-
+  flakiness 순 정렬
+features.f2_desc: |-
+  각 spec은 실패/전체 횟수와 함께 실패율로 정렬되어 최악의 경우가 먼저 나타납니다.
+features.f3_title: |-
+  이슈 하나, 항상 새로움
+features.f3_desc: |-
+  중복도, 오래된 스레드도 없습니다. 같은 리포트 이슈를 매 실행마다 찾아 다시 작성합니다.
+features.f4_title: |-
+  아티팩트 네이티브
+features.f4_desc: |-
+  workflow가 이미 업로드하는 JSON을 읽습니다. 서비스도, 데이터베이스도, 추가 인프라도 없습니다.
+features.f5_title: |-
+  설정 가능한 범위
+features.f5_desc: |-
+  어떤 workflow 파일을 읽을지, 최근 실행을 몇 개 집계할지 선택하세요. 기본값은 합리적입니다.
+features.f6_title: |-
+  어디서나 실행
+features.f6_desc: |-
+  예약, 요청 시 또는 토큰으로 로컬에서. 같은 스크립트가 CI와 터미널을 모두 구동합니다.
+rule.eyebrow: |-
+  규칙
+rule.title: |-
+  왜 두 브랜치인가요?
+rule.p1: |-
+  대부분의 flaky 테스트 탐지기는 추측합니다. spec이 한 번 실패했으니 flaky일 것이다 — 그러면 리포트가 모두가 무시하는 법을 배우는 잡음으로 채워집니다.
+rule.p2: |-
+  하나 이상의 브랜치에서 실패를 요구하면 방금 도입한 회귀를 걸러내고 스스로 실패하는 테스트만 남깁니다.
+rule.naive_title: |-
+  순진한 탐지기
+rule.naive_tag: |-
+  시끄러움
+rule.naive_desc: |-
+  기능 브랜치에서 한 번의 빨간 실행이면 flaky로 불리기에 충분합니다.
+rule.naive_flow: |-
+  <b>실패 1회</b><span class="compare__arrow">→</span> 보고됨
+rule.good_tag: |-
+  신뢰할 수 있음
+rule.good_desc: |-
+  flaky로 인정되려면 실패가 브랜치 전반에서 반복되어야 합니다.
+rule.good_flow: |-
+  <b>2개 이상 브랜치</b><span class="compare__arrow">→</span> 보고됨
+install.title: |-
+  몇 분 만에 준비 완료.
+install.desc: |-
+  작은 파일 네 개, require 하나, 아티팩트 업로드 하나. 이미 가진 workflow에 들어맞습니다.
+install.step1_title: |-
+  리포터를 저장소에 복사
+install.step1_desc: |-
+  require가 동작하도록 같은 구조를 유지하세요.
+install.file_formatter: |-
+  RSpec 포매터 · 실행마다 JSON 작성
+install.file_generate: |-
+  리포트 job의 진입점
+install.file_builder: |-
+  실행을 집계하고 markdown 생성
+install.file_github: |-
+  아티팩트를 가져오고 이슈를 업데이트
+install.step2_title: |-
+  포매터 로드
+install.step2_desc: |-
+  <code class="inline">spec/spec_helper.rb</code> 또는 동등한 지원 파일에서.
+install.copy_require_aria: |-
+  require 줄 복사
+install.step3_title: |-
+  workflow 연결
+install.step3_desc: |-
+  JSON을 쓰고 업로드한 다음, 리포터를 테스트 workflow로 지정하세요.
+install.tabs_aria: |-
+  workflow 스니펫
+install.copy_workflow_aria: |-
+  workflow 스니펫 복사
+install.copy_reporter_aria: |-
+  리포터 스니펫 복사
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code>은 <code class="inline">rspec-results-*</code> 아티팩트를 업로드하는 workflow의 <strong>파일명</strong>이어야 합니다.
+install.step4_title: |-
+  실행
+install.step4_desc: |-
+  Actions에서 리포터를 트리거하거나 로컬에서 실행하세요.
+install.run_instructions: |-
+  GitHub에서: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. job이 최근 5회 실행을 집계하고 <em>Flaky Specs Report</em> 이슈를 업데이트합니다.
+install.copy_local_aria: |-
+  로컬 명령 복사
+install.token_note: |-
+  토큰에는 <code class="inline">actions: read</code>와 <code class="inline">issues: write</code>가 필요합니다.
+copy.label: |-
+  복사
+copy.copied: |-
+  복사됨
+faq.title: |-
+  좋은 질문들.
+faq.q1: |-
+  정확히 무엇이 flaky인가요?
+faq.a1: |-
+  최소 <strong>두 개의 서로 다른 브랜치</strong>에서 workflow 실행 중 실패한 spec입니다. 단일 실패 또는 한 브랜치에서 반복된 실패는 실제 회귀로 취급됩니다 — flakiness가 아닙니다.
+faq.q2: |-
+  데이터베이스나 외부 서비스가 필요한가요?
+faq.a2: |-
+  아니요. GitHub Actions 실행의 JSON 아티팩트를 읽고 GitHub 이슈에 씁니다. 호스팅할 것도, 마이그레이션할 것도 없습니다.
+faq.q3: |-
+  몇 회 실행을 보나요?
+faq.a3: |-
+  기본적으로 <code>GITHUB_WORKFLOW_FILE</code>에 지정된 workflow의 최근 5회 실행입니다. 각 spec의 실패율은 그것이 등장한 모든 실행을 기준으로 계산됩니다.
+faq.q4: |-
+  중복 이슈를 만들나요?
+faq.a4: |-
+  절대 아닙니다. <em>Flaky Specs Report</em> 제목의 열린 이슈를 찾아 제자리에서 업데이트하며, 처음 한 번만 생성합니다.
+faq.q5: |-
+  spec이 flaky면 테스트 job이 실패하나요?
+faq.a5: |-
+  아니요. RSpec 단계는 <code>continue-on-error: true</code>를 사용하므로 flaky 실패는 빌드를 실패시키지 않고 기록됩니다. 리포트에서 드러납니다.
+faq.q6: |-
+  일정에 따라 실행할 수 있나요?
+faq.a6: |-
+  예. 리포터 workflow의 <code>schedule</code> 블록 주석을 해제해 cron job을 실행하세요. 예를 들어 매일 밤.
+faq.q7: |-
+  라이선스는 무엇인가요?
+faq.a7: |-
+  MIT. 사용하고 fork하고, 문제가 생기면 이슈를 여세요.
+cta.title: |-
+  추측을 멈추고 포착을 시작하세요.
+cta.desc: |-
+  포매터 하나를 추가하고 아티팩트 하나를 업로드하면, 리포터가 팀을 위한 신뢰할 수 있는 flaky spec 목록을 유지합니다.
+cta.install: |-
+  리포터 설치
+cta.browse: |-
+  소스 둘러보기
+footer.built_by: |-
+  만든 사람
+footer.license: |-
+  MIT 라이선스
+footer.source: |-
+  소스
+footer.issues: |-
+  이슈
+footer.license_link: |-
+  라이선스
+footer.back_to_top: |-
+  맨 위로 ↑
+footer.aria: |-
+  푸터

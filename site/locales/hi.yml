@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — शाखाओं में flaky spec ट्रैक करें
+meta.description: |-
+  Flaky RSpec Reporter GitHub Actions में शाखाओं के बीच विफलताओं की तुलना करके flaky RSpec spec पहचानता है और एक ही रिपोर्ट issue को अपडेट रखता है। मुफ़्त और ओपन सोर्स, MIT लाइसेंस।
+meta.og_description: |-
+  GitHub Actions में शाखाओं के बीच विफलताओं की तुलना करके flaky RSpec spec पहचानता है और एक ही रिपोर्ट issue अपडेट रखता है।
+meta.twitter_description: |-
+  GitHub Actions में शाखाओं के बीच flaky RSpec spec पहचानता है और एक रिपोर्ट issue अपडेट रखता है।
+meta.image_alt: |-
+  Flaky RSpec Reporter — जानें कौन से spec वास्तव में flaky हैं
+meta.jsonld_description: |-
+  GitHub Actions रिपोर्टर जो शाखाओं के बीच विफलताओं की तुलना करके flaky RSpec spec पहचानता है और एक रिपोर्ट issue अपडेट रखता है।
+nav.skip: |-
+  सामग्री पर जाएँ
+nav.home_aria: |-
+  Flaky RSpec Reporter होम
+nav.primary: |-
+  मुख्य नेविगेशन
+nav.how: |-
+  यह कैसे काम करता है
+nav.features: |-
+  विशेषताएँ
+nav.install: |-
+  इंस्टॉल
+nav.faq: |-
+  सामान्य प्रश्न
+nav.view_github: |-
+  GitHub पर देखें ↗
+nav.open_menu: |-
+  मेन्यू खोलें
+nav.close_menu: |-
+  मेन्यू बंद करें
+nav.language: |-
+  भाषा
+hero.badge: |-
+  ओपन सोर्स <b>·</b> MIT लाइसेंस <b>·</b> RSpec के लिए बना
+hero.title_line1: |-
+  जानें कौन से spec
+hero.title_line2: |-
+  वास्तव में flaky हैं।
+hero.lead: |-
+  कोई spec तभी flaky है जब वह <strong>दो अलग शाखाओं</strong> पर विफल हुआ हो। यह रिपोर्टर GitHub Actions रनों के बीच विफलताओं की तुलना करता है और एक ही, हमेशा अद्यतित issue रखता है — ताकि आप अभी-अभी शुरू की गई विफलता के पीछे न भागें।
+hero.get_started: |-
+  शुरू करें
+hero.view_source: |-
+  सोर्स देखें
+hero.stat_runs: |-
+  स्कैन किए गए रन
+hero.stat_branches: |-
+  योग्यता के लिए शाखाएँ
+hero.stat_issue: |-
+  एक issue, हमेशा अद्यतित
+report.aria: |-
+  Flaky Specs Report issue का उदाहरण
+report.updated: |-
+  ने यह issue अपडेट किया · अभी
+report.open: |-
+  खुला
+report.runs: |-
+  रन
+report.branches: |-
+  शाखाएँ
+report.generated: |-
+  बनाया गया
+report.row1: |-
+  समवर्तीता में ईमेल विशिष्टता सत्यापित करता है
+report.row1_aria: |-
+  60% flaky, 5 में से 3 रन विफल
+report.row2: |-
+  webhook देरी से आने पर भुगतान पूरा करता है
+report.row2_aria: |-
+  40% flaky, 5 में से 2 रन विफल
+report.row3: |-
+  सामान्यीकृत फ़ोन नंबर के साथ 201 लौटाता है
+report.row3_aria: |-
+  40% flaky, 5 में से 2 रन विफल
+report.foot: |-
+  हर merge पर फिर से बनाया जाता है — देखभाल के लिए कोई डैशबोर्ड नहीं।
+strip.works_with: |-
+  इसके साथ काम करता है
+strip.no_database: |-
+  डेटाबेस नहीं
+how.title: |-
+  तीन कदम। शून्य रखरखाव।
+how.desc: |-
+  आपके मौजूदा टेस्ट रन काम करते हैं। रिपोर्टर केवल artifacts पढ़ता है — आपके कोड या डेटाबेस को कभी नहीं छूता।
+how.step1_title: |-
+  spec सामान्य रूप से चलाएँ
+how.step1_desc: |-
+  एक RSpec फ़ॉर्मेटर प्रति रन एक JSON फ़ाइल लिखता है। flag जोड़ें और इसे artifact के रूप में अपलोड करें — और कुछ नहीं बदलता।
+how.step2_title: |-
+  अंतिम रन इकट्ठा करें
+how.step2_desc: |-
+  रिपोर्टर job हाल के workflow रनों से artifacts डाउनलोड करता है और हर विफलता को उसकी शाखा के अनुसार समूहित करता है।
+how.step3_title: |-
+  एक issue अपडेट करें
+how.step3_desc: |-
+  दो या अधिक शाखाओं पर विफल spec एक ही <em>Flaky Specs Report</em> issue में आते हैं, जिसे हर बार फिर से लिखा जाता है।
+features.title: |-
+  संकेत, शोर नहीं।
+features.desc: |-
+  flaky spec को दृश्यमान रखने के लिए आवश्यक सब कुछ — और प्रबंधन के लिए एक और उपकरण जोड़ने वाला कुछ नहीं।
+features.f1_title: |-
+  शाखाओं के पार पहचान
+features.f1_desc: |-
+  रिपोर्ट होने के लिए spec को कम से कम दो अलग शाखाओं पर विफल होना चाहिए। आपका अपना टूटा बदलाव सूची से बाहर रहता है।
+features.f2_title: |-
+  flakiness के अनुसार क्रमबद्ध
+features.f2_desc: |-
+  हर spec को विफलता दर के अनुसार विफलता/कुल गणना के साथ क्रमबद्ध किया जाता है, ताकि सबसे खराब पहले दिखें।
+features.f3_title: |-
+  एक issue, हमेशा ताज़ा
+features.f3_desc: |-
+  कोई डुप्लिकेट नहीं, कोई पुराना थ्रेड नहीं। वही रिपोर्ट issue हर रन में मिलता है और फिर से लिखा जाता है।
+features.f4_title: |-
+  artifact-मूल
+features.f4_desc: |-
+  वह JSON पढ़ता है जो आपका workflow पहले से अपलोड करता है। कोई सेवा नहीं, कोई डेटाबेस नहीं, कोई अतिरिक्त ढाँचा नहीं।
+features.f5_title: |-
+  कॉन्फ़िगर करने योग्य विंडो
+features.f5_desc: |-
+  कौन सी workflow फ़ाइल पढ़नी है और कितने हाल के रन जोड़ने हैं, चुनें। डिफ़ॉल्ट समझदार हैं।
+features.f6_title: |-
+  कहीं भी चलाएँ
+features.f6_desc: |-
+  निर्धारित, माँग पर, या token के साथ स्थानीय रूप से। वही स्क्रिप्ट CI और आपके टर्मिनल दोनों को चलाती है।
+rule.eyebrow: |-
+  नियम
+rule.title: |-
+  दो शाखाएँ क्यों?
+rule.p1: |-
+  अधिकांश flaky-test डिटेक्टर अनुमान लगाते हैं। spec एक बार विफल हुआ, तो वह flaky होगा — और रिपोर्ट उस शोर से भर जाती है जिसे सब अनदेखा करना सीख लेते हैं।
+rule.p2: |-
+  एक से अधिक शाखा पर विफलता की शर्त उस regression को छान देती है जो आपने अभी शुरू किया, और केवल वे टेस्ट छोड़ती है जो अपने आप विफल होते हैं।
+rule.naive_title: |-
+  भोला डिटेक्टर
+rule.naive_tag: |-
+  शोरगुल
+rule.naive_desc: |-
+  आपकी feature शाखा पर एक लाल रन ही flaky कहलाने के लिए पर्याप्त है।
+rule.naive_flow: |-
+  <b>1 विफलता</b><span class="compare__arrow">→</span> रिपोर्ट हुई
+rule.good_tag: |-
+  विश्वसनीय
+rule.good_desc: |-
+  flaky माने जाने से पहले विफलताएँ शाखाओं में दोहराई जानी चाहिए।
+rule.good_flow: |-
+  <b>2+ शाखाएँ</b><span class="compare__arrow">→</span> रिपोर्ट हुई
+install.title: |-
+  मिनटों में तैयार।
+install.desc: |-
+  चार छोटी फ़ाइलें, एक require, एक artifact अपलोड। यह आपके मौजूदा workflow में फिट हो जाता है।
+install.step1_title: |-
+  रिपोर्टर को अपने repo में कॉपी करें
+install.step1_desc: |-
+  requires काम करने के लिए वही लेआउट रखें।
+install.file_formatter: |-
+  RSpec फ़ॉर्मेटर · प्रति रन JSON लिखता है
+install.file_generate: |-
+  रिपोर्ट job का प्रवेश बिंदु
+install.file_builder: |-
+  रन जोड़ता है, markdown बनाता है
+install.file_github: |-
+  artifacts लाता है, issue अपडेट करता है
+install.step2_title: |-
+  फ़ॉर्मेटर लोड करें
+install.step2_desc: |-
+  <code class="inline">spec/spec_helper.rb</code> या समकक्ष support फ़ाइल में।
+install.copy_require_aria: |-
+  require पंक्ति कॉपी करें
+install.step3_title: |-
+  workflows जोड़ें
+install.step3_desc: |-
+  JSON लिखें, अपलोड करें, फिर रिपोर्टर को अपने टेस्ट workflow पर इंगित करें।
+install.tabs_aria: |-
+  workflow स्निपेट
+install.copy_workflow_aria: |-
+  workflow स्निपेट कॉपी करें
+install.copy_reporter_aria: |-
+  रिपोर्टर स्निपेट कॉपी करें
+install.note: |-
+  <code class="inline">GITHUB_WORKFLOW_FILE</code> उस workflow का <strong>फ़ाइल नाम</strong> होना चाहिए जो <code class="inline">rspec-results-*</code> artifacts अपलोड करता है।
+install.step4_title: |-
+  चलाएँ
+install.step4_desc: |-
+  Actions से रिपोर्टर ट्रिगर करें, या स्थानीय रूप से चलाएँ।
+install.run_instructions: |-
+  GitHub में: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>। job अंतिम 5 रन जोड़ता है और <em>Flaky Specs Report</em> issue अपडेट करता है।
+install.copy_local_aria: |-
+  स्थानीय कमांड कॉपी करें
+install.token_note: |-
+  token को <code class="inline">actions: read</code> और <code class="inline">issues: write</code> चाहिए।
+copy.label: |-
+  कॉपी
+copy.copied: |-
+  कॉपी हुआ
+faq.title: |-
+  अच्छे सवाल।
+faq.q1: |-
+  वास्तव में flaky किसे गिना जाता है?
+faq.a1: |-
+  कोई spec जो कम से कम <strong>दो अलग शाखाओं</strong> के workflow रनों में विफल हुआ। एकल विफलता, या एक ही शाखा पर दोहराई गई विफलताएँ, वास्तविक regression मानी जाती हैं — flakiness नहीं।
+faq.q2: |-
+  क्या इसे डेटाबेस या बाहरी सेवा चाहिए?
+faq.a2: |-
+  नहीं। यह आपके GitHub Actions रनों से JSON artifacts पढ़ता है और GitHub issue में लिखता है। होस्ट करने को कुछ नहीं, माइग्रेट करने को कुछ नहीं।
+faq.q3: |-
+  यह कितने रन देखता है?
+faq.a3: |-
+  डिफ़ॉल्ट रूप से <code>GITHUB_WORKFLOW_FILE</code> में दिए workflow के अंतिम 5 रन। हर spec की विफलता दर उन सभी रनों पर गणना की जाती है जिनमें वह दिखा।
+faq.q4: |-
+  क्या यह डुप्लिकेट issues बनाएगा?
+faq.a4: |-
+  कभी नहीं। यह <em>Flaky Specs Report</em> शीर्षक वाला खुला issue खोजता है और उसे वहीं अपडेट करता है, केवल पहली बार बनाता है।
+faq.q5: |-
+  अगर specs flaky हैं तो मेरा टेस्ट job विफल होगा?
+faq.a5: |-
+  नहीं। RSpec चरण <code>continue-on-error: true</code> उपयोग करता है, इसलिए flaky विफलताएँ build को विफल किए बिना दर्ज होती हैं। वे रिपोर्ट में दिखती हैं।
+faq.q6: |-
+  क्या मैं इसे शेड्यूल पर चला सकता हूँ?
+faq.a6: |-
+  हाँ। रिपोर्टर workflow में <code>schedule</code> ब्लॉक को अनकमेंट करके cron job चलाएँ, उदाहरण के लिए हर रात।
+faq.q7: |-
+  लाइसेंस क्या है?
+faq.a7: |-
+  MIT। इसका उपयोग करें, fork करें, और कुछ टूटे तो issue खोलें।
+cta.title: |-
+  अनुमान लगाना बंद करें। पकड़ना शुरू करें।
+cta.desc: |-
+  एक फ़ॉर्मेटर जोड़ें, एक artifact अपलोड करें, और रिपोर्टर को अपनी टीम के लिए विश्वसनीय flaky-spec सूची रखने दें।
+cta.install: |-
+  रिपोर्टर इंस्टॉल करें
+cta.browse: |-
+  सोर्स ब्राउज़ करें
+footer.built_by: |-
+  निर्माता
+footer.license: |-
+  MIT लाइसेंस
+footer.source: |-
+  सोर्स
+footer.issues: |-
+  Issues
+footer.license_link: |-
+  लाइसेंस
+footer.back_to_top: |-
+  ऊपर जाएँ ↑
+footer.aria: |-
+  फ़ुटर

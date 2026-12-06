@@ -1,0 +1,248 @@
+meta.title: |-
+  Flaky RSpec Reporter — تتبَّع الاختبارات المتذبذبة عبر الفروع
+meta.description: |-
+  يكتشف Flaky RSpec Reporter اختبارات RSpec المتذبذبة عبر مقارنة الإخفاقات بين الفروع في GitHub Actions ويحافظ على تحديث مشكلة تقرير واحدة. مجاني ومفتوح المصدر، برخصة MIT.
+meta.og_description: |-
+  يكتشف اختبارات RSpec المتذبذبة عبر مقارنة الإخفاقات بين الفروع في GitHub Actions ويحافظ على تحديث مشكلة تقرير واحدة.
+meta.twitter_description: |-
+  يكتشف اختبارات RSpec المتذبذبة بين الفروع في GitHub Actions ويحافظ على تحديث مشكلة تقرير.
+meta.image_alt: |-
+  Flaky RSpec Reporter — اعرف أي الاختبارات متذبذبة فعلاً
+meta.jsonld_description: |-
+  مُبلِّغ لـ GitHub Actions يكتشف اختبارات RSpec المتذبذبة عبر مقارنة الإخفاقات بين الفروع ويحافظ على تحديث مشكلة تقرير.
+nav.skip: |-
+  تخطَّ إلى المحتوى
+nav.home_aria: |-
+  الصفحة الرئيسية لـ Flaky RSpec Reporter
+nav.primary: |-
+  التنقل الرئيسي
+nav.how: |-
+  كيف يعمل
+nav.features: |-
+  الميزات
+nav.install: |-
+  التثبيت
+nav.faq: |-
+  الأسئلة الشائعة
+nav.view_github: |-
+  عرض على GitHub ↗
+nav.open_menu: |-
+  فتح القائمة
+nav.close_menu: |-
+  إغلاق القائمة
+nav.language: |-
+  اللغة
+hero.badge: |-
+  مفتوح المصدر <b>·</b> برخصة MIT <b>·</b> مبني لـ RSpec
+hero.title_line1: |-
+  اعرف أي الاختبارات
+hero.title_line2: |-
+  متذبذبة فعلاً.
+hero.lead: |-
+  لا يُعدّ الاختبار متذبذباً إلا إذا فشل على <strong>فرعين مختلفين</strong>. يقارن هذا المُبلِّغ الإخفاقات بين تشغيلات GitHub Actions ويحافظ على مشكلة واحدة محدّثة دائماً — فلن تطارد الإخفاق الذي أدخلته للتو.
+hero.get_started: |-
+  ابدأ
+hero.view_source: |-
+  عرض المصدر
+hero.stat_runs: |-
+  تشغيلات تم فحصها
+hero.stat_branches: |-
+  فروع للتأهيل
+hero.stat_issue: |-
+  مشكلة واحدة، محدّثة دائماً
+report.aria: |-
+  مثال على مشكلة Flaky Specs Report
+report.updated: |-
+  حدّث هذه المشكلة · الآن
+report.open: |-
+  مفتوحة
+report.runs: |-
+  تشغيلات
+report.branches: |-
+  فروع
+report.generated: |-
+  تم الإنشاء
+report.row1: |-
+  يتحقق من تفرد البريد الإلكتروني تحت التزامن
+report.row1_aria: |-
+  متذبذب بنسبة 60%، فشلت 3 من 5 تشغيلات
+report.row2: |-
+  يكمل الدفع عندما يتأخر الـ webhook
+report.row2_aria: |-
+  متذبذب بنسبة 40%، فشلت 2 من 5 تشغيلات
+report.row3: |-
+  يعيد 201 مع رقم هاتف مُطبَّع
+report.row3_aria: |-
+  متذبذب بنسبة 40%، فشلت 2 من 5 تشغيلات
+report.foot: |-
+  يُعاد بناؤه عند كل merge — لا لوحات تحكم تحتاج إلى متابعة.
+strip.works_with: |-
+  يعمل مع
+strip.no_database: |-
+  بدون قاعدة بيانات
+how.title: |-
+  ثلاث خطوات. صفر صيانة.
+how.desc: |-
+  تشغيلات الاختبار الحالية تقوم بالعمل. المُبلِّغ يقرأ الملفات المرفقة فقط — ولا يلمس الكود أو قاعدة البيانات أبداً.
+how.step1_title: |-
+  شغّل الاختبارات كالمعتاد
+how.step1_desc: |-
+  يكتب منسّق RSpec ملف JSON واحداً لكل تشغيل. أضف العَلَم وارفعه كملف مرفق — لا شيء آخر يتغير.
+how.step2_title: |-
+  اجمع آخر التشغيلات
+how.step2_desc: |-
+  تنزّل وظيفة المُبلِّغ الملفات المرفقة من تشغيلات workflow الأخيرة وتجمع كل إخفاق حسب فرعه.
+how.step3_title: |-
+  حدّث مشكلة واحدة
+how.step3_desc: |-
+  الاختبارات التي فشلت على فرعين أو أكثر تظهر في مشكلة <em>Flaky Specs Report</em> واحدة، تُعاد كتابتها في كل مرة.
+features.title: |-
+  إشارة، لا ضوضاء.
+features.desc: |-
+  كل ما تحتاجه لإبقاء الاختبارات المتذبذبة ظاهرة — ولا شيء يضيف أداة أخرى لإدارتها.
+features.f1_title: |-
+  اكتشاف عبر الفروع
+features.f1_desc: |-
+  يجب أن يفشل الاختبار على فرعين مختلفين على الأقل ليُبلَّغ عنه. تغييرك المعطوب يبقى خارج القائمة.
+features.f2_title: |-
+  مرتب حسب التذبذب
+features.f2_desc: |-
+  يُرتَّب كل اختبار حسب معدل الفشل مع عدد الإخفاقات/الإجمالي، لتظهر الأسوأ أولاً.
+features.f3_title: |-
+  مشكلة واحدة، دائماً طازجة
+features.f3_desc: |-
+  لا تكرارات ولا مواضيع قديمة. تُوجد نفس مشكلة التقرير وتُعاد كتابتها في كل تشغيل.
+features.f4_title: |-
+  أصيل بالملفات المرفقة
+features.f4_desc: |-
+  يقرأ JSON الذي يرفعه workflow بالفعل. لا خدمة، لا قاعدة بيانات، لا بنية إضافية.
+features.f5_title: |-
+  نافذة قابلة للتهيئة
+features.f5_desc: |-
+  اختر ملف workflow الذي تقرأه وعدد التشغيلات الأخيرة التي تجمعها. القيم الافتراضية معقولة.
+features.f6_title: |-
+  شغّله في أي مكان
+features.f6_desc: |-
+  مجدولاً أو عند الطلب أو محلياً باستخدام token. نفس السكربت يشغّل CI وطرفيتك.
+rule.eyebrow: |-
+  القاعدة
+rule.title: |-
+  لماذا فرعان؟
+rule.p1: |-
+  معظم كاشفات الاختبارات المتذبذبة تخمّن. فشل الاختبار مرة، فيجب أن يكون متذبذباً — فيمتلئ التقرير بضوضاء يتعلم الجميع تجاهلها.
+rule.p2: |-
+  اشتراط الفشل على أكثر من فرع يستبعد الانحدار الذي أدخلته للتو ويترك فقط الاختبارات التي تفشل من تلقاء نفسها.
+rule.naive_title: |-
+  كاشف ساذج
+rule.naive_tag: |-
+  صاخب
+rule.naive_desc: |-
+  تشغيل أحمر واحد على فرع الميزة يكفي لتسميته متذبذباً.
+rule.naive_flow: |-
+  <b>فشل واحد</b><span class="compare__arrow">←</span> مُبلَّغ عنه
+rule.good_tag: |-
+  موثوق
+rule.good_desc: |-
+  يجب أن تتكرر الإخفاقات عبر الفروع قبل أن تُصنَّف متذبذبة.
+rule.good_flow: |-
+  <b>فرعان أو أكثر</b><span class="compare__arrow">←</span> مُبلَّغ عنه
+install.title: |-
+  جاهز خلال دقائق.
+install.desc: |-
+  أربعة ملفات صغيرة، require واحد، ورفع ملف مرفق واحد. يتناسب مع workflow الذي لديك بالفعل.
+install.step1_title: |-
+  انسخ المُبلِّغ إلى مستودعك
+install.step1_desc: |-
+  حافظ على نفس البنية لتعمل الـ require.
+install.file_formatter: |-
+  منسّق RSpec · يكتب JSON لكل تشغيل
+install.file_generate: |-
+  نقطة إدخال وظيفة التقرير
+install.file_builder: |-
+  يجمع التشغيلات ويبني markdown
+install.file_github: |-
+  ينزّل الملفات المرفقة ويحدّث المشكلة
+install.step2_title: |-
+  حمّل المنسّق
+install.step2_desc: |-
+  في <code class="inline">spec/spec_helper.rb</code> أو ملف دعم مكافئ.
+install.copy_require_aria: |-
+  نسخ سطر require
+install.step3_title: |-
+  اربط الـ workflows
+install.step3_desc: |-
+  اكتب JSON وارفعه، ثم وجّه المُبلِّغ إلى workflow الاختبار.
+install.tabs_aria: |-
+  مقتطفات workflow
+install.copy_workflow_aria: |-
+  نسخ مقتطف workflow
+install.copy_reporter_aria: |-
+  نسخ مقتطف المُبلِّغ
+install.note: |-
+  يجب أن يكون <code class="inline">GITHUB_WORKFLOW_FILE</code> هو <strong>اسم الملف</strong> لـ workflow الذي يرفع ملفات <code class="inline">rspec-results-*</code> المرفقة.
+install.step4_title: |-
+  شغّله
+install.step4_desc: |-
+  أطلق المُبلِّغ من Actions، أو شغّله محلياً.
+install.run_instructions: |-
+  في GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. تجمع الوظيفة آخر 5 تشغيلات وتحدّث مشكلة <em>Flaky Specs Report</em>.
+install.copy_local_aria: |-
+  نسخ الأمر المحلي
+install.token_note: |-
+  يحتاج token إلى <code class="inline">actions: read</code> و<code class="inline">issues: write</code>.
+copy.label: |-
+  نسخ
+copy.copied: |-
+  تم النسخ
+faq.title: |-
+  أسئلة جيدة.
+faq.q1: |-
+  ما الذي يُعدّ متذبذباً بالضبط؟
+faq.a1: |-
+  اختبار فشل في تشغيلات workflow على <strong>فرعين مختلفين</strong> على الأقل. الفشل الفردي أو الإخفاقات المتكررة على فرع واحد يُعامل كانحدار حقيقي — لا كتذبذب.
+faq.q2: |-
+  هل يحتاج قاعدة بيانات أو خدمة خارجية؟
+faq.a2: |-
+  لا. يقرأ ملفات JSON المرفقة من تشغيلات GitHub Actions ويكتب في مشكلة GitHub. لا شيء لاستضافته أو ترحيله.
+faq.q3: |-
+  كم تشغيلاً ينظر إليه؟
+faq.a3: |-
+  افتراضياً آخر 5 تشغيلات للـ workflow المذكور في <code>GITHUB_WORKFLOW_FILE</code>. يُحسب معدل فشل كل اختبار عبر كل ما ظهر فيه.
+faq.q4: |-
+  هل سينشئ مشكلات مكررة؟
+faq.a4: |-
+  أبداً. يبحث عن مشكلة مفتوحة بعنوان <em>Flaky Specs Report</em> ويحدّثها في مكانها، وينشئها في المرة الأولى فقط.
+faq.q5: |-
+  هل تفشل وظيفة الاختبار إذا كانت الاختبارات متذبذبة؟
+faq.a5: |-
+  لا. تستخدم خطوة RSpec <code>continue-on-error: true</code>، لذا تُسجَّل الإخفاقات المتذبذبة دون إفشال البناء. تظهر في التقرير.
+faq.q6: |-
+  هل يمكنني تشغيله وفق جدول؟
+faq.a6: |-
+  نعم. أزل التعليق عن كتلة <code>schedule</code> في workflow المُبلِّغ لتشغيل cron job، مثلاً كل ليلة.
+faq.q7: |-
+  ما الرخصة؟
+faq.a7: |-
+  MIT. استخدمه واعمل fork وافتح مشكلة إذا انكسر شيء.
+cta.title: |-
+  توقف عن التخمين. ابدأ بالالتقاط.
+cta.desc: |-
+  أضف منسّقاً واحداً وارفع ملفاً مرفقاً واحداً، واترك المُبلِّغ يحافظ على قائمة موثوقة بالاختبارات المتذبذبة لفريقك.
+cta.install: |-
+  ثبّت المُبلِّغ
+cta.browse: |-
+  تصفح المصدر
+footer.built_by: |-
+  أنشأه
+footer.license: |-
+  برخصة MIT
+footer.source: |-
+  المصدر
+footer.issues: |-
+  المشكلات
+footer.license_link: |-
+  الرخصة
+footer.back_to_top: |-
+  العودة إلى الأعلى ↑
+footer.aria: |-
+  التذييل

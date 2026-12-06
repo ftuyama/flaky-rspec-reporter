@@ -1,9 +1,333 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/pt-br/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/es/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/de/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/it/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/nl/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/ru/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/tr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/ar/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/hi/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/id/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/ja/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/ko/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+  </url>
+  <url>
+    <loc>https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/flaky-rspec-reporter/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ftuyama.github.io/flaky-rspec-reporter/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/flaky-rspec-reporter/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ftuyama.github.io/flaky-rspec-reporter/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ftuyama.github.io/flaky-rspec-reporter/it/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/flaky-rspec-reporter/nl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/flaky-rspec-reporter/ru/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/flaky-rspec-reporter/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/flaky-rspec-reporter/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/flaky-rspec-reporter/hi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ftuyama.github.io/flaky-rspec-reporter/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/flaky-rspec-reporter/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/flaky-rspec-reporter/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
   </url>
 </urlset>
