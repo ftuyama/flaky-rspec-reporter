@@ -738,6 +738,14 @@
 
       /* Install */
       .install { display: grid; gap: 22px; }
+      .install__more {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+        color: var(--muted);
+      }
       .panel-card {
         border: 1px solid var(--line);
         border-radius: var(--radius);
@@ -1369,7 +1377,7 @@
           <div class="section-head reveal">
             <span class="eyebrow">설치</span>
             <h2>몇 분 만에 준비 완료.</h2>
-            <p>작은 파일 네 개, require 하나, 아티팩트 업로드 하나. 이미 가진 workflow에 들어맞습니다.</p>
+            <p>두 개의 스니펫과 한 번의 artifact 업로드. 나머지는 구성 가이드에 있습니다.</p>
           </div>
 
           <div class="install">
@@ -1378,28 +1386,35 @@
               <div class="panel-card__head">
                 <span class="panel-card__step">1</span>
                 <div>
-                  <h3>리포터를 저장소에 복사</h3>
-                  <p>require가 동작하도록 같은 구조를 유지하세요.</p>
+                  <h3>테스트 job에 formatter 추가</h3>
+                  <p>스텝 하나와 RSpec 플래그. JSON을 artifact로 업로드하세요.</p>
                 </div>
               </div>
               <div class="panel-card__body">
-                <div class="filelist">
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    lib/rspec/flaky/formatter.rb <span>RSpec 포매터 · 실행마다 JSON 작성</span>
+                <div class="code">
+                  <div class="code__head">
+                    <span class="code__name">.github/workflows/tests.yml</span>
+                    <button class="copy" data-copy="code-test" type="button" aria-label="workflow 스니펫 복사">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                      <span>복사</span>
+                    </button>
                   </div>
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    scripts/generate_report.rb <span>리포트 job의 진입점</span>
-                  </div>
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    scripts/report_builder.rb <span>실행을 집계하고 markdown 생성</span>
-                  </div>
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    scripts/github_integration.rb <span>아티팩트를 가져오고 이슈를 업데이트</span>
-                  </div>
+                  <pre><code id="code-test"><span class="tok-k">- name:</span> Set up flaky reporter
+  <span class="tok-k">id:</span> flaky
+  <span class="tok-k">uses:</span> ftuyama/flaky-rspec-reporter/actions/setup@v1
+
+<span class="tok-k">- name:</span> Run RSpec
+  <span class="tok-k">run:</span> |
+    bundle exec rspec \
+      --require <span class="tok-s">"${{ steps.flaky.outputs.formatter-path }}"</span> \
+      --format RSpec::Flaky::Formatter \
+      --out artifacts/rspec.json
+  <span class="tok-k">continue-on-error:</span> <span class="tok-s">true</span>
+
+<span class="tok-k">- uses:</span> actions/upload-artifact@v4
+  <span class="tok-k">with:</span>
+    <span class="tok-k">name:</span> rspec-results
+    <span class="tok-k">path:</span> artifacts/</code></pre>
                 </div>
               </div>
             </article>
@@ -1409,125 +1424,44 @@
               <div class="panel-card__head">
                 <span class="panel-card__step">2</span>
                 <div>
-                  <h3>포매터 로드</h3>
-                  <p><code class="inline">spec/spec_helper.rb</code> 또는 동등한 지원 파일에서.</p>
+                  <h3>리포트 job 추가</h3>
+                  <p>테스트 workflow의 파일명으로 재사용 가능한 workflow를 호출하세요.</p>
                 </div>
               </div>
               <div class="panel-card__body">
                 <div class="code">
                   <div class="code__head">
-                    <span class="code__name">spec/spec_helper.rb</span>
-                    <button class="copy" data-copy="code-require" type="button" aria-label="require 줄 복사">
+                    <span class="code__name">.github/workflows/flaky-specs-reporter.yml</span>
+                    <button class="copy" data-copy="code-reporter" type="button" aria-label="리포터 스니펫 복사">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
                       <span>복사</span>
                     </button>
                   </div>
-                  <pre><code id="code-require"><span class="tok-k">require_relative</span> <span class="tok-s">'../lib/rspec/flaky/formatter'</span></code></pre>
-                </div>
-              </div>
-            </article>
+                  <pre><code id="code-reporter"><span class="tok-k">name:</span> Flaky Specs Reporter
+<span class="tok-k">on:</span>
+  <span class="tok-k">schedule:</span>
+    <span class="tok-k">- cron:</span> <span class="tok-s">'0 2 * * *'</span>
+  <span class="tok-k">workflow_dispatch:</span>
 
-            <!-- Step 3 -->
-            <article class="panel-card reveal">
-              <div class="panel-card__head">
-                <span class="panel-card__step">3</span>
-                <div>
-                  <h3>workflow 연결</h3>
-                  <p>JSON을 쓰고 업로드한 다음, 리포터를 테스트 workflow로 지정하세요.</p>
-                </div>
-              </div>
-              <div class="panel-card__body">
-                <div class="tabs" role="tablist" aria-label="workflow 스니펫">
-                  <button class="tab is-active" role="tab" aria-selected="true" data-panel="panel-test" type="button">tests.yml</button>
-                  <button class="tab" role="tab" aria-selected="false" data-panel="panel-reporter" type="button">flaky-specs-reporter.yml</button>
-                </div>
-
-                <div class="panel is-active" id="panel-test" role="tabpanel">
-                  <div class="code">
-                    <div class="code__head">
-                      <span class="code__name">.github/workflows/tests.yml</span>
-                      <button class="copy" data-copy="code-test" type="button" aria-label="workflow 스니펫 복사">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-                        <span>복사</span>
-                      </button>
-                    </div>
-                    <pre><code id="code-test"><span class="tok-k">- name:</span> Run RSpec with Flaky Reporter
-  <span class="tok-k">run:</span> |
-    bundle exec rspec \
-      --format RSpec::Flaky::Formatter \
-      --out artifacts/flaky-rspec-<span class="tok-v">${{ matrix.run }}</span>.json
-  <span class="tok-k">continue-on-error:</span> <span class="tok-s">true</span>
-
-<span class="tok-k">- name:</span> Upload test artifacts
-  <span class="tok-k">uses:</span> actions/upload-artifact@v4
-  <span class="tok-k">with:</span>
-    <span class="tok-k">name:</span> rspec-results-<span class="tok-v">${{ matrix.run }}</span>
-    <span class="tok-k">path:</span> artifacts/</code></pre>
-                  </div>
-                </div>
-
-                <div class="panel" id="panel-reporter" role="tabpanel">
-                  <div class="code">
-                    <div class="code__head">
-                      <span class="code__name">.github/workflows/flaky-specs-reporter.yml</span>
-                      <button class="copy" data-copy="code-reporter" type="button" aria-label="리포터 스니펫 복사">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-                        <span>복사</span>
-                      </button>
-                    </div>
-                    <pre><code id="code-reporter"><span class="tok-k">permissions:</span>
+<span class="tok-k">permissions:</span>
   <span class="tok-k">actions:</span> read
-  <span class="tok-k">issues:</span> write
   <span class="tok-k">contents:</span> read
+  <span class="tok-k">issues:</span> write
 
-<span class="tok-c"># ... after checkout and ruby/setup-ruby ...</span>
-<span class="tok-k">- name:</span> Run Flaky Consolidation
-  <span class="tok-k">run:</span> ruby ./scripts/run.rb
-  <span class="tok-k">env:</span>
-    <span class="tok-k">GITHUB_TOKEN:</span> <span class="tok-v">${{ secrets.GITHUB_TOKEN }}</span>
-    <span class="tok-k">GITHUB_REPO_NAME:</span> <span class="tok-v">${{ github.repository }}</span>
-    <span class="tok-k">GITHUB_WORKFLOW_FILE:</span> <span class="tok-s">'tests.yml'</span></code></pre>
-                  </div>
+<span class="tok-k">jobs:</span>
+  <span class="tok-k">report:</span>
+    <span class="tok-k">uses:</span> ftuyama/flaky-rspec-reporter/.github/workflows/flaky-specs-reporter.yml@v1
+    <span class="tok-k">with:</span>
+      <span class="tok-k">workflow_file:</span> tests.yml</code></pre>
                 </div>
-
-                <p style="margin-top: 16px">
-                  <code class="inline">GITHUB_WORKFLOW_FILE</code>은 <code class="inline">rspec-results-*</code> 아티팩트를 업로드하는 workflow의 <strong>파일명</strong>이어야 합니다.
-                </p>
-              </div>
-            </article>
-
-            <!-- Step 4 -->
-            <article class="panel-card reveal">
-              <div class="panel-card__head">
-                <span class="panel-card__step">4</span>
-                <div>
-                  <h3>실행</h3>
-                  <p>Actions에서 리포터를 트리거하거나 로컬에서 실행하세요.</p>
-                </div>
-              </div>
-              <div class="panel-card__body">
-                <p>
-                  GitHub에서: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. job이 최근 5회 실행을 집계하고 <em>Flaky Specs Report</em> 이슈를 업데이트합니다.
-                </p>
-                <div class="code">
-                  <div class="code__head">
-                    <span class="code__name">terminal</span>
-                    <button class="copy" data-copy="code-local" type="button" aria-label="로컬 명령 복사">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-                      <span>복사</span>
-                    </button>
-                  </div>
-                  <pre><code id="code-local"><span class="tok-f">GITHUB_TOKEN</span>=ghp_xxx \
-<span class="tok-f">GITHUB_REPO_NAME</span>=owner/repo \
-<span class="tok-f">GITHUB_WORKFLOW_FILE</span>=tests.yml \
-ruby scripts/generate_report.rb</code></pre>
-                </div>
-                <p style="margin-top: 12px">
-                  토큰에는 <code class="inline">actions: read</code>와 <code class="inline">issues: write</code>가 필요합니다.
-                </p>
               </div>
             </article>
           </div>
+
+          <p class="install__more reveal">
+            호출자에게 <code class="inline">actions: read</code>와 <code class="inline">issues: write</code>가 필요합니다.
+            <a class="btn btn--sm" href="https://github.com/ftuyama/flaky-rspec-reporter/blob/main/INSTALL.md" target="_blank" rel="noopener">전체 구성 가이드 →</a>
+          </p>
         </div>
       </section>
 
@@ -1557,7 +1491,7 @@ ruby scripts/generate_report.rb</code></pre>
             <details>
               <summary>몇 회 실행을 보나요?</summary>
               <div class="faq__body">
-                기본적으로 <code>GITHUB_WORKFLOW_FILE</code>에 지정된 workflow의 최근 5회 실행입니다. 각 spec의 실패율은 그것이 등장한 모든 실행을 기준으로 계산됩니다.
+                기본적으로 <code>GITHUB_WORKFLOW_FILE</code>에 지정된 workflow의 최근 20회 실행이며 <code>runs_count</code>로 변경할 수 있습니다. 각 spec의 실패율은 그것이 등장한 모든 실행을 기준으로 계산됩니다.
               </div>
             </details>
 
@@ -1578,7 +1512,7 @@ ruby scripts/generate_report.rb</code></pre>
             <details>
               <summary>일정에 따라 실행할 수 있나요?</summary>
               <div class="faq__body">
-                예. 리포터 workflow의 <code>schedule</code> 블록 주석을 해제해 cron job을 실행하세요. 예를 들어 매일 밤.
+                예. 호출하는 workflow에 <code>schedule</code> 블록을 추가하세요(예: 매일 밤).
               </div>
             </details>
 

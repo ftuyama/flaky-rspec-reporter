@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   몇 분 만에 준비 완료.
 install.desc: |-
-  작은 파일 네 개, require 하나, 아티팩트 업로드 하나. 이미 가진 workflow에 들어맞습니다.
+  두 개의 스니펫과 한 번의 artifact 업로드. 나머지는 구성 가이드에 있습니다.
 install.step1_title: |-
-  리포터를 저장소에 복사
+  테스트 job에 formatter 추가
 install.step1_desc: |-
-  require가 동작하도록 같은 구조를 유지하세요.
-install.file_formatter: |-
-  RSpec 포매터 · 실행마다 JSON 작성
-install.file_generate: |-
-  리포트 job의 진입점
-install.file_builder: |-
-  실행을 집계하고 markdown 생성
-install.file_github: |-
-  아티팩트를 가져오고 이슈를 업데이트
+  스텝 하나와 RSpec 플래그. JSON을 artifact로 업로드하세요.
 install.step2_title: |-
-  포매터 로드
+  리포트 job 추가
 install.step2_desc: |-
-  <code class="inline">spec/spec_helper.rb</code> 또는 동등한 지원 파일에서.
-install.copy_require_aria: |-
-  require 줄 복사
-install.step3_title: |-
-  workflow 연결
-install.step3_desc: |-
-  JSON을 쓰고 업로드한 다음, 리포터를 테스트 workflow로 지정하세요.
-install.tabs_aria: |-
-  workflow 스니펫
+  테스트 workflow의 파일명으로 재사용 가능한 workflow를 호출하세요.
 install.copy_workflow_aria: |-
   workflow 스니펫 복사
 install.copy_reporter_aria: |-
   리포터 스니펫 복사
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code>은 <code class="inline">rspec-results-*</code> 아티팩트를 업로드하는 workflow의 <strong>파일명</strong>이어야 합니다.
-install.step4_title: |-
-  실행
-install.step4_desc: |-
-  Actions에서 리포터를 트리거하거나 로컬에서 실행하세요.
-install.run_instructions: |-
-  GitHub에서: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. job이 최근 5회 실행을 집계하고 <em>Flaky Specs Report</em> 이슈를 업데이트합니다.
-install.copy_local_aria: |-
-  로컬 명령 복사
-install.token_note: |-
-  토큰에는 <code class="inline">actions: read</code>와 <code class="inline">issues: write</code>가 필요합니다.
+  호출자에게 <code class="inline">actions: read</code>와 <code class="inline">issues: write</code>가 필요합니다.
+install.docs_link: |-
+  전체 구성 가이드 →
 copy.label: |-
   복사
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   몇 회 실행을 보나요?
 faq.a3: |-
-  기본적으로 <code>GITHUB_WORKFLOW_FILE</code>에 지정된 workflow의 최근 5회 실행입니다. 각 spec의 실패율은 그것이 등장한 모든 실행을 기준으로 계산됩니다.
+  기본적으로 <code>GITHUB_WORKFLOW_FILE</code>에 지정된 workflow의 최근 20회 실행이며 <code>runs_count</code>로 변경할 수 있습니다. 각 spec의 실패율은 그것이 등장한 모든 실행을 기준으로 계산됩니다.
 faq.q4: |-
   중복 이슈를 만들나요?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   일정에 따라 실행할 수 있나요?
 faq.a6: |-
-  예. 리포터 workflow의 <code>schedule</code> 블록 주석을 해제해 cron job을 실행하세요. 예를 들어 매일 밤.
+  예. 호출하는 workflow에 <code>schedule</code> 블록을 추가하세요(예: 매일 밤).
 faq.q7: |-
   라이선스는 무엇인가요?
 faq.a7: |-

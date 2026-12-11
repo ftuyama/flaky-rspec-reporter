@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   In Minuten einsatzbereit.
 install.desc: |-
-  Vier kleine Dateien, ein require, ein Artefakt-Upload. Es fügt sich in deinen bestehenden Workflow ein.
+  Zwei Snippets und ein Artifact-Upload. Alles Weitere steht im Konfigurationsleitfaden.
 install.step1_title: |-
-  Kopiere den Reporter in dein Repo
+  Formatter zum Test-Job hinzufügen
 install.step1_desc: |-
-  Behalte die gleiche Struktur, damit die requires aufgelöst werden.
-install.file_formatter: |-
-  RSpec-Formatter · schreibt JSON pro Lauf
-install.file_generate: |-
-  Einstiegspunkt für den Report-Job
-install.file_builder: |-
-  Aggregiert Läufe, baut das Markdown
-install.file_github: |-
-  Lädt Artefakte, aktualisiert das Issue
+  Ein Step plus die RSpec-Flags. Lade die JSON als Artifact hoch.
 install.step2_title: |-
-  Formatter laden
+  Report-Job hinzufügen
 install.step2_desc: |-
-  In <code class="inline">spec/spec_helper.rb</code> oder einer gleichwertigen Support-Datei.
-install.copy_require_aria: |-
-  require-Zeile kopieren
-install.step3_title: |-
-  Workflows einrichten
-install.step3_desc: |-
-  Schreibe das JSON, lade es hoch und richte den Reporter auf deinen Test-Workflow.
-install.tabs_aria: |-
-  Workflow-Snippets
+  Rufe den wiederverwendbaren Workflow mit dem Dateinamen deines Test-Workflows auf.
 install.copy_workflow_aria: |-
   Workflow-Snippet kopieren
 install.copy_reporter_aria: |-
   Reporter-Snippet kopieren
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> muss der <strong>Dateiname</strong> des Workflows sein, der die <code class="inline">rspec-results-*</code>-Artefakte hochlädt.
-install.step4_title: |-
-  Ausführen
-install.step4_desc: |-
-  Starte den Reporter über Actions oder führe ihn lokal aus.
-install.run_instructions: |-
-  In GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Der Job aggregiert die letzten 5 Läufe und aktualisiert das <em>Flaky Specs Report</em>-Issue.
-install.copy_local_aria: |-
-  Lokalen Befehl kopieren
-install.token_note: |-
-  Das Token braucht <code class="inline">actions: read</code> und <code class="inline">issues: write</code>.
+  Der Aufrufer braucht <code class="inline">actions: read</code> und <code class="inline">issues: write</code>.
+install.docs_link: |-
+  Vollständiger Konfigurationsleitfaden →
 copy.label: |-
   Kopieren
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Wie viele Läufe betrachtet es?
 faq.a3: |-
-  Standardmäßig die letzten 5 Läufe des in <code>GITHUB_WORKFLOW_FILE</code> genannten Workflows. Die Fehlerrate jedes Specs wird über alle Läufe berechnet, in denen er vorkam.
+  Standardmäßig die letzten 20 Läufe des in <code>GITHUB_WORKFLOW_FILE</code> genannten Workflows, einstellbar über <code>runs_count</code>. Die Fehlerrate jedes Specs wird über alle Läufe berechnet, in denen er vorkam.
 faq.q4: |-
   Werden doppelte Issues erstellt?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Kann ich es nach Zeitplan ausführen?
 faq.a6: |-
-  Ja. Entkommentiere den <code>schedule</code>-Block im Reporter-Workflow, um einen Cron-Job auszuführen, zum Beispiel jede Nacht.
+  Ja. Füge dem aufrufenden Workflow einen <code>schedule</code>-Block hinzu, zum Beispiel jede Nacht.
 faq.q7: |-
   Welche Lizenz gilt?
 faq.a7: |-

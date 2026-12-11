@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Binnen enkele minuten draaiend.
 install.desc: |-
-  Vier kleine bestanden, één require, één artefact-upload. Het past in de workflow die je al hebt.
+  Twee snippets en één artifact-upload. Al het andere staat in de configuratiegids.
 install.step1_title: |-
-  Kopieer de reporter naar je repo
+  Voeg de formatter toe aan je testjob
 install.step1_desc: |-
-  Houd dezelfde structuur aan zodat de requires werken.
-install.file_formatter: |-
-  RSpec-formatter · schrijft JSON per run
-install.file_generate: |-
-  Ingangspunt voor de report-job
-install.file_builder: |-
-  Voegt runs samen, bouwt de markdown
-install.file_github: |-
-  Haalt artefacten op, werkt de issue bij
+  Eén stap plus de RSpec-vlaggen. Upload de JSON als artifact.
 install.step2_title: |-
-  Laad de formatter
+  Voeg de reportjob toe
 install.step2_desc: |-
-  In <code class="inline">spec/spec_helper.rb</code> of een gelijkwaardig supportbestand.
-install.copy_require_aria: |-
-  Kopieer require-regel
-install.step3_title: |-
-  Stel de workflows in
-install.step3_desc: |-
-  Schrijf de JSON, upload hem en wijs de reporter naar je testworkflow.
-install.tabs_aria: |-
-  Workflowfragmenten
+  Roep de herbruikbare workflow aan met de bestandsnaam van je testworkflow.
 install.copy_workflow_aria: |-
   Kopieer workflowfragment
 install.copy_reporter_aria: |-
   Kopieer reporterfragment
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> moet de <strong>bestandsnaam</strong> zijn van de workflow die de <code class="inline">rspec-results-*</code>-artefacten uploadt.
-install.step4_title: |-
-  Voer het uit
-install.step4_desc: |-
-  Start de reporter vanuit Actions, of voer hem lokaal uit.
-install.run_instructions: |-
-  In GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. De job voegt de laatste 5 runs samen en werkt de <em>Flaky Specs Report</em>-issue bij.
-install.copy_local_aria: |-
-  Kopieer lokaal commando
-install.token_note: |-
-  Het token heeft <code class="inline">actions: read</code> en <code class="inline">issues: write</code> nodig.
+  De aanroeper heeft <code class="inline">actions: read</code> en <code class="inline">issues: write</code> nodig.
+install.docs_link: |-
+  Volledige configuratiegids →
 copy.label: |-
   Kopiëren
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Naar hoeveel runs kijkt het?
 faq.a3: |-
-  Standaard de laatste 5 runs van de workflow die in <code>GITHUB_WORKFLOW_FILE</code> staat. Het faalpercentage van elke spec wordt berekend over alles waarin hij voorkwam.
+  Standaard de laatste 20 runs van de workflow die in <code>GITHUB_WORKFLOW_FILE</code> staat, instelbaar met <code>runs_count</code>. Het faalpercentage van elke spec wordt berekend over alles waarin hij voorkwam.
 faq.q4: |-
   Maakt het dubbele issues aan?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Kan ik het volgens een schema draaien?
 faq.a6: |-
-  Ja. Haal het commentaar weg bij het <code>schedule</code>-blok in de reporter-workflow om een cron-job te draaien, bijvoorbeeld elke nacht.
+  Ja. Voeg een <code>schedule</code>-blok toe aan de aanroepende workflow, bijvoorbeeld elke nacht.
 faq.q7: |-
   Wat is de licentie?
 faq.a7: |-

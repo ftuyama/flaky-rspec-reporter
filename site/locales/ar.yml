@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   جاهز خلال دقائق.
 install.desc: |-
-  أربعة ملفات صغيرة، require واحد، ورفع ملف مرفق واحد. يتناسب مع workflow الذي لديك بالفعل.
+  مقتطفان ورفع artifact واحد. كل ما تبقى موجود في دليل الإعداد.
 install.step1_title: |-
-  انسخ المُبلِّغ إلى مستودعك
+  أضف formatter إلى job الاختبار
 install.step1_desc: |-
-  حافظ على نفس البنية لتعمل الـ require.
-install.file_formatter: |-
-  منسّق RSpec · يكتب JSON لكل تشغيل
-install.file_generate: |-
-  نقطة إدخال وظيفة التقرير
-install.file_builder: |-
-  يجمع التشغيلات ويبني markdown
-install.file_github: |-
-  ينزّل الملفات المرفقة ويحدّث المشكلة
+  خطوة واحدة مع أعلام RSpec. ارفع JSON كـ artifact.
 install.step2_title: |-
-  حمّل المنسّق
+  أضف job التقرير
 install.step2_desc: |-
-  في <code class="inline">spec/spec_helper.rb</code> أو ملف دعم مكافئ.
-install.copy_require_aria: |-
-  نسخ سطر require
-install.step3_title: |-
-  اربط الـ workflows
-install.step3_desc: |-
-  اكتب JSON وارفعه، ثم وجّه المُبلِّغ إلى workflow الاختبار.
-install.tabs_aria: |-
-  مقتطفات workflow
+  استدعِ الـ workflow القابل لإعادة الاستخدام باسم ملف workflow الاختبار.
 install.copy_workflow_aria: |-
   نسخ مقتطف workflow
 install.copy_reporter_aria: |-
   نسخ مقتطف المُبلِّغ
 install.note: |-
-  يجب أن يكون <code class="inline">GITHUB_WORKFLOW_FILE</code> هو <strong>اسم الملف</strong> لـ workflow الذي يرفع ملفات <code class="inline">rspec-results-*</code> المرفقة.
-install.step4_title: |-
-  شغّله
-install.step4_desc: |-
-  أطلق المُبلِّغ من Actions، أو شغّله محلياً.
-install.run_instructions: |-
-  في GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. تجمع الوظيفة آخر 5 تشغيلات وتحدّث مشكلة <em>Flaky Specs Report</em>.
-install.copy_local_aria: |-
-  نسخ الأمر المحلي
-install.token_note: |-
-  يحتاج token إلى <code class="inline">actions: read</code> و<code class="inline">issues: write</code>.
+  يحتاج المستدعي إلى <code class="inline">actions: read</code> و<code class="inline">issues: write</code>.
+install.docs_link: |-
+  دليل الإعداد الكامل ←
 copy.label: |-
   نسخ
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   كم تشغيلاً ينظر إليه؟
 faq.a3: |-
-  افتراضياً آخر 5 تشغيلات للـ workflow المذكور في <code>GITHUB_WORKFLOW_FILE</code>. يُحسب معدل فشل كل اختبار عبر كل ما ظهر فيه.
+  افتراضياً آخر 20 تشغيلاً للـ workflow المذكور في <code>GITHUB_WORKFLOW_FILE</code>، ويمكن ضبطه عبر <code>runs_count</code>. يُحسب معدل فشل كل اختبار عبر كل ما ظهر فيه.
 faq.q4: |-
   هل سينشئ مشكلات مكررة؟
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   هل يمكنني تشغيله وفق جدول؟
 faq.a6: |-
-  نعم. أزل التعليق عن كتلة <code>schedule</code> في workflow المُبلِّغ لتشغيل cron job، مثلاً كل ليلة.
+  نعم. أضف كتلة <code>schedule</code> إلى الـ workflow المستدعي، مثلاً كل ليلة.
 faq.q7: |-
   ما الرخصة؟
 faq.a7: |-

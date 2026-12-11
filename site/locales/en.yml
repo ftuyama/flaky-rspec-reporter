@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Up and running in minutes.
 install.desc: |-
-  Four small files, one require, one artifact upload. It slots into the workflow you already have.
+  Two snippets and one artifact upload. Everything else lives in the configuration guide.
 install.step1_title: |-
-  Copy the reporter into your repo
+  Add the formatter to your test job
 install.step1_desc: |-
-  Keep the same layout so the requires resolve.
-install.file_formatter: |-
-  RSpec formatter · writes JSON per run
-install.file_generate: |-
-  Entrypoint for the report job
-install.file_builder: |-
-  Aggregates runs, builds the markdown
-install.file_github: |-
-  Fetches artifacts, updates the issue
+  One step plus the RSpec flags. Upload the JSON as an artifact.
 install.step2_title: |-
-  Load the formatter
+  Add the report job
 install.step2_desc: |-
-  In <code class="inline">spec/spec_helper.rb</code> or an equivalent support file.
-install.copy_require_aria: |-
-  Copy require line
-install.step3_title: |-
-  Wire up the workflows
-install.step3_desc: |-
-  Write the JSON, upload it, then point the reporter at your test workflow.
-install.tabs_aria: |-
-  Workflow snippets
+  Call the reusable workflow with your test workflow's filename.
 install.copy_workflow_aria: |-
   Copy workflow snippet
 install.copy_reporter_aria: |-
   Copy reporter snippet
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> must be the <strong>filename</strong> of the workflow that uploads the <code class="inline">rspec-results-*</code> artifacts.
-install.step4_title: |-
-  Run it
-install.step4_desc: |-
-  Trigger the reporter from Actions, or run it locally.
-install.run_instructions: |-
-  In GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. The job aggregates the last 5 runs and updates the <em>Flaky Specs Report</em> issue.
-install.copy_local_aria: |-
-  Copy local command
-install.token_note: |-
-  The token needs <code class="inline">actions: read</code> and <code class="inline">issues: write</code>.
+  The caller needs <code class="inline">actions: read</code> and <code class="inline">issues: write</code>.
+install.docs_link: |-
+  Full configuration guide →
 copy.label: |-
   Copy
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   How many runs does it look at?
 faq.a3: |-
-  By default, the last 5 runs of the workflow named in <code>GITHUB_WORKFLOW_FILE</code>. Each spec's failure rate is computed across everything it was seen in.
+  By default, the last 20 runs of the workflow named in <code>GITHUB_WORKFLOW_FILE</code>, configurable with <code>runs_count</code>. Each spec's failure rate is computed across everything it was seen in.
 faq.q4: |-
   Will it create duplicate issues?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Can I run it on a schedule?
 faq.a6: |-
-  Yes. Uncomment the <code>schedule</code> block in the reporter workflow to run a cron job, for example every night.
+  Yes. Add a <code>schedule</code> block to the caller workflow, for example every night.
 faq.q7: |-
   What's the license?
 faq.a7: |-

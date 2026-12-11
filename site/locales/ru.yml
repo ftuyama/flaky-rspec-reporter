@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Готово за несколько минут.
 install.desc: |-
-  Четыре небольших файла, один require, одна загрузка артефакта. Вписывается в workflow, который у вас уже есть.
+  Два фрагмента и одна загрузка артефакта. Всё остальное — в руководстве по настройке.
 install.step1_title: |-
-  Скопируйте отчётчик в свой репозиторий
+  Добавьте formatter в job тестов
 install.step1_desc: |-
-  Сохраните ту же структуру, чтобы require работали.
-install.file_formatter: |-
-  Форматтер RSpec · пишет JSON на запуск
-install.file_generate: |-
-  Точка входа для job отчёта
-install.file_builder: |-
-  Агрегирует запуски, собирает markdown
-install.file_github: |-
-  Скачивает артефакты, обновляет issue
+  Один шаг и флаги RSpec. Загрузите JSON как артефакт.
 install.step2_title: |-
-  Подключите форматтер
+  Добавьте job отчёта
 install.step2_desc: |-
-  В <code class="inline">spec/spec_helper.rb</code> или аналогичном support-файле.
-install.copy_require_aria: |-
-  Скопировать строку require
-install.step3_title: |-
-  Настройте workflow
-install.step3_desc: |-
-  Запишите JSON, загрузите его, затем направьте отчётчик на ваш тестовый workflow.
-install.tabs_aria: |-
-  Фрагменты workflow
+  Вызовите переиспользуемый workflow с именем файла вашего workflow тестов.
 install.copy_workflow_aria: |-
   Скопировать фрагмент workflow
 install.copy_reporter_aria: |-
   Скопировать фрагмент отчётчика
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> должен быть <strong>именем файла</strong> workflow, который загружает артефакты <code class="inline">rspec-results-*</code>.
-install.step4_title: |-
-  Запустите
-install.step4_desc: |-
-  Запустите отчётчик из Actions или выполните его локально.
-install.run_instructions: |-
-  В GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Job агрегирует последние 5 запусков и обновляет issue <em>Flaky Specs Report</em>.
-install.copy_local_aria: |-
-  Скопировать локальную команду
-install.token_note: |-
-  Токену нужны <code class="inline">actions: read</code> и <code class="inline">issues: write</code>.
+  Вызывающему нужны <code class="inline">actions: read</code> и <code class="inline">issues: write</code>.
+install.docs_link: |-
+  Полное руководство по настройке →
 copy.label: |-
   Копировать
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Сколько запусков он смотрит?
 faq.a3: |-
-  По умолчанию последние 5 запусков workflow, указанного в <code>GITHUB_WORKFLOW_FILE</code>. Частота падений каждой спеки считается по всем запускам, где она встречалась.
+  По умолчанию последние 20 запусков workflow, указанного в <code>GITHUB_WORKFLOW_FILE</code>; настраивается через <code>runs_count</code>. Частота падений каждой спеки считается по всем запускам, где она встречалась.
 faq.q4: |-
   Будет ли он создавать дубликаты issue?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Можно запускать по расписанию?
 faq.a6: |-
-  Да. Раскомментируйте блок <code>schedule</code> в workflow отчётчика, чтобы запускать cron job, например каждую ночь.
+  Да. Добавьте блок <code>schedule</code> в вызывающий workflow, например каждую ночь.
 faq.q7: |-
   Какая лицензия?
 faq.a7: |-

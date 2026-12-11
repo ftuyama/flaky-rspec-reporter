@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   几分钟即可运行。
 install.desc: |-
-  四个小文件、一行 require、一次 artifact 上传，就能接入你现有的 workflow。
+  两个代码片段和一次 artifact 上传。其余内容都在配置指南中。
 install.step1_title: |-
-  把报告工具复制到你的仓库
+  将 formatter 添加到测试 job
 install.step1_desc: |-
-  保持相同的目录结构，让 require 能正确解析。
-install.file_formatter: |-
-  RSpec formatter · 每次运行写入 JSON
-install.file_generate: |-
-  报告任务的入口
-install.file_builder: |-
-  聚合运行并生成 markdown
-install.file_github: |-
-  获取 artifact 并更新 issue
+  一个步骤加上 RSpec 参数。将 JSON 作为 artifact 上传。
 install.step2_title: |-
-  加载 formatter
+  添加报告 job
 install.step2_desc: |-
-  在 <code class="inline">spec/spec_helper.rb</code> 或等效的 support 文件中。
-install.copy_require_aria: |-
-  复制 require 行
-install.step3_title: |-
-  配置 workflow
-install.step3_desc: |-
-  写入 JSON、上传 artifact，然后让报告工具指向你的测试 workflow。
-install.tabs_aria: |-
-  workflow 代码片段
+  使用测试 workflow 的文件名调用可复用工作流。
 install.copy_workflow_aria: |-
   复制 workflow 片段
 install.copy_reporter_aria: |-
   复制报告工具片段
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> 必须是上传 <code class="inline">rspec-results-*</code> artifact 的 workflow 的<strong>文件名</strong>。
-install.step4_title: |-
-  运行
-install.step4_desc: |-
-  从 Actions 触发报告工具，或在本地运行。
-install.run_instructions: |-
-  在 GitHub 中：<strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>。job 会聚合最近 5 次运行并更新 <em>Flaky Specs Report</em> issue。
-install.copy_local_aria: |-
-  复制本地命令
-install.token_note: |-
-  token 需要 <code class="inline">actions: read</code> 和 <code class="inline">issues: write</code>。
+  调用方需要 <code class="inline">actions: read</code> 和 <code class="inline">issues: write</code>。
+install.docs_link: |-
+  完整配置指南 →
 copy.label: |-
   复制
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   它会查看多少次运行？
 faq.a3: |-
-  默认查看 <code>GITHUB_WORKFLOW_FILE</code> 指定的 workflow 最近 5 次运行。每个测试的失败率会根据它出现过的所有运行来计算。
+  默认查看 <code>GITHUB_WORKFLOW_FILE</code> 指定的 workflow 最近 20 次运行，可通过 <code>runs_count</code> 配置。每个测试的失败率会根据它出现过的所有运行来计算。
 faq.q4: |-
   会创建重复的 issue 吗？
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   可以定时运行吗？
 faq.a6: |-
-  可以。取消报告 workflow 中 <code>schedule</code> 块的注释，即可运行 cron 任务，例如每晚一次。
+  可以。在调用方 workflow 中添加 <code>schedule</code> 块，例如每晚运行。
 faq.q7: |-
   许可证是什么？
 faq.a7: |-

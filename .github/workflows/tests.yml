@@ -27,6 +27,10 @@ jobs:
     - name: Prepare artifacts folder
       run: mkdir -p artifacts
 
+    - name: Set up flaky reporter
+      id: flaky
+      uses: ./actions/setup
+
     - name: Set up database
       run: |
         RAILS_ENV=test bundle exec rake db:create db:migrate
@@ -35,7 +39,10 @@ jobs:
 
     - name: Run RSpec with Flaky Reporter
       run: |
-        bundle exec rspec --format RSpec::Flaky::Formatter --out artifacts/flaky-rspec-${{ matrix.run }}.json
+        bundle exec rspec \
+          --require "${{ steps.flaky.outputs.formatter-path }}" \
+          --format RSpec::Flaky::Formatter \
+          --out artifacts/flaky-rspec-${{ matrix.run }}.json
       continue-on-error: true
 
     - name: Upload test artifacts

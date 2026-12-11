@@ -1,0 +1,33 @@
+name: Setup Flaky RSpec Reporter
+description: Copies the flaky RSpec formatter into your project so RSpec can load it with --require.
+author: ftuyama
+
+branding:
+  icon: activity
+  color: purple
+
+inputs:
+  path:
+    description: Directory (relative to the workspace) where the formatter is copied.
+    required: false
+    default: vendor/flaky-rspec-reporter
+
+outputs:
+  formatter-path:
+    description: Absolute path to the formatter file. Pass it to `rspec --require`.
+    value: ${{ steps.copy.outputs.formatter-path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Copy formatter
+      id: copy
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+      run: |
+        set -euo pipefail
+        dest="${GITHUB_WORKSPACE}/${INPUT_PATH}"
+        mkdir -p "$dest"
+        cp "${GITHUB_ACTION_PATH}/../../lib/rspec/flaky/formatter.rb" "$dest/formatter.rb"
+        echo "formatter-path=${dest}/formatter.rb" >> "$GITHUB_OUTPUT"

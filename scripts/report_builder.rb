@@ -1,5 +1,8 @@
 # frozen_string_literal: false
 
+require 'json'
+require 'time'
+
 # Builds the flaky spec report (md format)
 # Only includes specs that failed on at least two different branches.
 class ReportBuilder
