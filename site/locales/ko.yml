@@ -16,6 +16,8 @@ nav.home_aria: |-
   Flaky RSpec Reporter 홈
 nav.primary: |-
   기본 내비게이션
+nav.demo: |-
+  라이브 데모
 nav.how: |-
   작동 방식
 nav.features: |-

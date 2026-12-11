@@ -16,6 +16,8 @@ nav.home_aria: |-
   Flaky RSpec Reporter 首页
 nav.primary: |-
   主导航
+nav.demo: |-
+  在线演示
 nav.how: |-
   工作原理
 nav.features: |-

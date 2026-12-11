@@ -16,6 +16,8 @@ nav.home_aria: |-
   Startseite des Flaky RSpec Reporter
 nav.primary: |-
   Hauptnavigation
+nav.demo: |-
+  Live-Demo
 nav.how: |-
   So funktioniert's
 nav.features: |-

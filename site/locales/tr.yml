@@ -16,6 +16,8 @@ nav.home_aria: |-
   Flaky RSpec Reporter ana sayfası
 nav.primary: |-
   Ana gezinme
+nav.demo: |-
+  Canlı demo
 nav.how: |-
   Nasıl çalışır
 nav.features: |-
