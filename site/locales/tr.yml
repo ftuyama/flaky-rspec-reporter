@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Dakikalar içinde çalışır.
 install.desc: |-
-  Dört küçük dosya, bir require, bir artifact yüklemesi. Zaten sahip olduğunuz workflow'a oturur.
+  İki snippet ve bir artifact yüklemesi. Geri kalan her şey yapılandırma rehberinde.
 install.step1_title: |-
-  Raporlayıcıyı deponuza kopyalayın
+  Formatter'ı test job'ına ekleyin
 install.step1_desc: |-
-  require'ların çözülmesi için aynı düzeni koruyun.
-install.file_formatter: |-
-  RSpec formatter'ı · her çalışma için JSON yazar
-install.file_generate: |-
-  Rapor job'u için giriş noktası
-install.file_builder: |-
-  Çalışmaları toplar, markdown'u oluşturur
-install.file_github: |-
-  Artifact'ları indirir, issue'yu günceller
+  Bir adım ve RSpec bayrakları. JSON'u artifact olarak yükleyin.
 install.step2_title: |-
-  Formatter'ı yükleyin
+  Rapor job'ını ekleyin
 install.step2_desc: |-
-  <code class="inline">spec/spec_helper.rb</code> veya eşdeğer bir destek dosyasında.
-install.copy_require_aria: |-
-  require satırını kopyala
-install.step3_title: |-
-  Workflow'ları bağlayın
-install.step3_desc: |-
-  JSON'u yazın, yükleyin, ardından raporlayıcıyı test workflow'unuza yönlendirin.
-install.tabs_aria: |-
-  Workflow parçacıkları
+  Yeniden kullanılabilir workflow'u test workflow'unuzun dosya adıyla çağırın.
 install.copy_workflow_aria: |-
   Workflow parçacığını kopyala
 install.copy_reporter_aria: |-
   Raporlayıcı parçacığını kopyala
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code>, <code class="inline">rspec-results-*</code> artifact'larını yükleyen workflow'un <strong>dosya adı</strong> olmalıdır.
-install.step4_title: |-
-  Çalıştırın
-install.step4_desc: |-
-  Raporlayıcıyı Actions'tan tetikleyin veya yerel olarak çalıştırın.
-install.run_instructions: |-
-  GitHub'da: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Job son 5 çalışmayı toplar ve <em>Flaky Specs Report</em> issue'sunu günceller.
-install.copy_local_aria: |-
-  Yerel komutu kopyala
-install.token_note: |-
-  Token için <code class="inline">actions: read</code> ve <code class="inline">issues: write</code> gerekir.
+  Çağıran tarafın <code class="inline">actions: read</code> ve <code class="inline">issues: write</code> izinlerine ihtiyacı vardır.
+install.docs_link: |-
+  Tam yapılandırma rehberi →
 copy.label: |-
   Kopyala
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Kaç çalışmaya bakıyor?
 faq.a3: |-
-  Varsayılan olarak <code>GITHUB_WORKFLOW_FILE</code> içinde belirtilen workflow'un son 5 çalışmasına. Her spec'in başarısızlık oranı, göründüğü tüm çalışmalar üzerinden hesaplanır.
+  Varsayılan olarak <code>GITHUB_WORKFLOW_FILE</code> içinde belirtilen workflow'un son 20 çalışması; <code>runs_count</code> ile yapılandırılabilir. Her spec'in başarısızlık oranı, göründüğü tüm çalışmalar üzerinden hesaplanır.
 faq.q4: |-
   Kopya issue'lar oluşturur mu?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Zamanlamayla çalıştırabilir miyim?
 faq.a6: |-
-  Evet. Raporlayıcı workflow'undaki <code>schedule</code> bloğunun yorumunu kaldırarak cron job çalıştırın, örneğin her gece.
+  Evet. Çağıran workflow’a bir <code>schedule</code> bloğu ekleyin, örneğin her gece.
 faq.q7: |-
   Lisans nedir?
 faq.a7: |-

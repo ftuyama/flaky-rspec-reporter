@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/pt-br/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/es/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/fr/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/de/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -112,7 +112,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/it/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/nl/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/ru/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/tr/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/ar/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -222,7 +222,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/hi/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -244,7 +244,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/id/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/ja/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -288,7 +288,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/ko/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>
@@ -310,7 +310,7 @@
   </url>
   <url>
     <loc>https://ftuyama.github.io/flaky-rspec-reporter/zh-cn/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ftuyama.github.io/flaky-rspec-reporter/"/>

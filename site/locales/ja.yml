@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   数分で稼働。
 install.desc: |-
-  小さなファイル4つ、require 1行、artifact のアップロード1つ。既存の workflow にそのまま組み込めます。
+  2つのスニペットと artifact のアップロードだけ。残りは設定ガイドにあります。
 install.step1_title: |-
-  レポーターをリポジトリにコピー
+  テストジョブに formatter を追加
 install.step1_desc: |-
-  require が解決するように同じレイアウトを保ちます。
-install.file_formatter: |-
-  RSpec フォーマッター · 実行ごとに JSON を書き出す
-install.file_generate: |-
-  レポートジョブのエントリーポイント
-install.file_builder: |-
-  実行を集計し、markdown を組み立てる
-install.file_github: |-
-  artifact を取得し、issue を更新する
+  1つのステップと RSpec のフラグ。JSON を artifact としてアップロードします。
 install.step2_title: |-
-  フォーマッターを読み込む
+  レポートジョブを追加
 install.step2_desc: |-
-  <code class="inline">spec/spec_helper.rb</code> または同等のサポートファイル内で。
-install.copy_require_aria: |-
-  require 行をコピー
-install.step3_title: |-
-  workflow を設定
-install.step3_desc: |-
-  JSON を書き出してアップロードし、レポーターをテスト workflow に向けます。
-install.tabs_aria: |-
-  workflow スニペット
+  テスト workflow のファイル名を指定して再利用可能な workflow を呼び出します。
 install.copy_workflow_aria: |-
   workflow スニペットをコピー
 install.copy_reporter_aria: |-
   レポータースニペットをコピー
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> は、<code class="inline">rspec-results-*</code> artifact をアップロードする workflow の<strong>ファイル名</strong>である必要があります。
-install.step4_title: |-
-  実行する
-install.step4_desc: |-
-  Actions からレポーターを起動するか、ローカルで実行します。
-install.run_instructions: |-
-  GitHub で: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>。ジョブは直近5回の実行を集計し、<em>Flaky Specs Report</em> issue を更新します。
-install.copy_local_aria: |-
-  ローカルコマンドをコピー
-install.token_note: |-
-  トークンには <code class="inline">actions: read</code> と <code class="inline">issues: write</code> が必要です。
+  呼び出し側には <code class="inline">actions: read</code> と <code class="inline">issues: write</code> が必要です。
+install.docs_link: |-
+  設定ガイド全体 →
 copy.label: |-
   コピー
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   いくつの実行を参照しますか？
 faq.a3: |-
-  デフォルトでは、<code>GITHUB_WORKFLOW_FILE</code> で指定した workflow の直近5回の実行です。各スペックの失敗率は、それが現れたすべての実行を基に計算されます。
+  デフォルトでは <code>GITHUB_WORKFLOW_FILE</code> で指定した workflow の直近20回の実行です。<code>runs_count</code> で変更できます。各スペックの失敗率は、それが現れたすべての実行を基に計算されます。
 faq.q4: |-
   重複した issue が作られませんか？
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   スケジュール実行できますか？
 faq.a6: |-
-  はい。レポーター workflow の <code>schedule</code> ブロックをコメント解除すれば、たとえば毎晩の cron ジョブとして実行できます。
+  はい。呼び出し側の workflow に <code>schedule</code> ブロックを追加します（例: 毎晩）。
 faq.q7: |-
   ライセンスは何ですか？
 faq.a7: |-

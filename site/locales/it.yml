@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Operativo in pochi minuti.
 install.desc: |-
-  Quattro piccoli file, un require, un upload di artefatto. Si inserisce nel workflow che hai già.
+  Due snippet e un upload di artefatto. Tutto il resto è nella guida alla configurazione.
 install.step1_title: |-
-  Copia il reporter nel tuo repository
+  Aggiungi il formatter al job di test
 install.step1_desc: |-
-  Mantieni la stessa struttura così i require si risolvono.
-install.file_formatter: |-
-  Formatter RSpec · scrive JSON per esecuzione
-install.file_generate: |-
-  Entrypoint per il job di report
-install.file_builder: |-
-  Aggrega le esecuzioni, costruisce il markdown
-install.file_github: |-
-  Scarica gli artefatti, aggiorna la issue
+  Un passo e i flag di RSpec. Carica il JSON come artefatto.
 install.step2_title: |-
-  Carica il formatter
+  Aggiungi il job di report
 install.step2_desc: |-
-  In <code class="inline">spec/spec_helper.rb</code> o in un file di supporto equivalente.
-install.copy_require_aria: |-
-  Copia la riga require
-install.step3_title: |-
-  Configura i workflow
-install.step3_desc: |-
-  Scrivi il JSON, caricalo, poi punta il reporter al tuo workflow di test.
-install.tabs_aria: |-
-  Snippet di workflow
+  Chiama il workflow riutilizzabile con il nome del tuo workflow di test.
 install.copy_workflow_aria: |-
   Copia lo snippet del workflow
 install.copy_reporter_aria: |-
   Copia lo snippet del reporter
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> deve essere il <strong>nome del file</strong> del workflow che carica gli artefatti <code class="inline">rspec-results-*</code>.
-install.step4_title: |-
-  Eseguilo
-install.step4_desc: |-
-  Avvia il reporter da Actions, oppure eseguilo in locale.
-install.run_instructions: |-
-  In GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Il job aggrega le ultime 5 esecuzioni e aggiorna la issue <em>Flaky Specs Report</em>.
-install.copy_local_aria: |-
-  Copia il comando locale
-install.token_note: |-
-  Il token richiede <code class="inline">actions: read</code> e <code class="inline">issues: write</code>.
+  Il chiamante ha bisogno di <code class="inline">actions: read</code> e <code class="inline">issues: write</code>.
+install.docs_link: |-
+  Guida completa alla configurazione →
 copy.label: |-
   Copia
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Quante esecuzioni considera?
 faq.a3: |-
-  Per impostazione predefinita, le ultime 5 esecuzioni del workflow indicato in <code>GITHUB_WORKFLOW_FILE</code>. Il tasso di fallimento di ogni spec è calcolato su tutte le esecuzioni in cui è comparso.
+  Per impostazione predefinita, le ultime 20 esecuzioni del workflow indicato in <code>GITHUB_WORKFLOW_FILE</code>, configurabile con <code>runs_count</code>. Il tasso di fallimento di ogni spec è calcolato su tutte le esecuzioni in cui è comparso.
 faq.q4: |-
   Creerà issue duplicate?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Posso eseguirlo con una pianificazione?
 faq.a6: |-
-  Sì. Decommenta il blocco <code>schedule</code> nel workflow del reporter per eseguire un cron job, ad esempio ogni notte.
+  Sì. Aggiungi un blocco <code>schedule</code> al workflow chiamante, ad esempio ogni notte.
 faq.q7: |-
   Qual è la licenza?
 faq.a7: |-

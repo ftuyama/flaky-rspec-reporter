@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Opérationnel en quelques minutes.
 install.desc: |-
-  Quatre petits fichiers, un require, un envoi d'artefact. Il s'intègre au workflow que vous avez déjà.
+  Deux extraits et un envoi d'artefact. Tout le reste est dans le guide de configuration.
 install.step1_title: |-
-  Copiez le rapporteur dans votre dépôt
+  Ajoutez le formatter à votre job de tests
 install.step1_desc: |-
-  Gardez la même arborescence pour que les require fonctionnent.
-install.file_formatter: |-
-  Formateur RSpec · écrit du JSON par exécution
-install.file_generate: |-
-  Point d'entrée du job de rapport
-install.file_builder: |-
-  Agrège les exécutions, construit le markdown
-install.file_github: |-
-  Récupère les artefacts, met à jour l'issue
+  Une étape et les options RSpec. Envoyez le JSON comme artefact.
 install.step2_title: |-
-  Chargez le formateur
+  Ajoutez le job de rapport
 install.step2_desc: |-
-  Dans <code class="inline">spec/spec_helper.rb</code> ou un fichier de support équivalent.
-install.copy_require_aria: |-
-  Copier la ligne require
-install.step3_title: |-
-  Configurez les workflows
-install.step3_desc: |-
-  Écrivez le JSON, envoyez-le, puis pointez le rapporteur vers votre workflow de tests.
-install.tabs_aria: |-
-  Extraits de workflow
+  Appelez le workflow réutilisable avec le nom de votre workflow de tests.
 install.copy_workflow_aria: |-
   Copier l'extrait du workflow
 install.copy_reporter_aria: |-
   Copier l'extrait du rapporteur
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> doit être le <strong>nom du fichier</strong> du workflow qui envoie les artefacts <code class="inline">rspec-results-*</code>.
-install.step4_title: |-
-  Lancez-le
-install.step4_desc: |-
-  Déclenchez le rapporteur depuis Actions, ou lancez-le en local.
-install.run_instructions: |-
-  Dans GitHub : <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Le job agrège les 5 dernières exécutions et met à jour l'issue <em>Flaky Specs Report</em>.
-install.copy_local_aria: |-
-  Copier la commande locale
-install.token_note: |-
-  Le token nécessite <code class="inline">actions: read</code> et <code class="inline">issues: write</code>.
+  L'appelant a besoin de <code class="inline">actions: read</code> et <code class="inline">issues: write</code>.
+install.docs_link: |-
+  Guide de configuration complet →
 copy.label: |-
   Copier
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Combien d'exécutions consulte-t-il ?
 faq.a3: |-
-  Par défaut, les 5 dernières exécutions du workflow indiqué dans <code>GITHUB_WORKFLOW_FILE</code>. Le taux d'échec de chaque spec est calculé sur toutes les exécutions où il est apparu.
+  Par défaut, les 20 dernières exécutions du workflow indiqué dans <code>GITHUB_WORKFLOW_FILE</code>, configurable avec <code>runs_count</code>. Le taux d'échec de chaque spec est calculé sur toutes les exécutions où il est apparu.
 faq.q4: |-
   Va-t-il créer des issues en double ?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Puis-je le lancer sur une planification ?
 faq.a6: |-
-  Oui. Décommentez le bloc <code>schedule</code> dans le workflow du rapporteur pour lancer un cron job, par exemple chaque nuit.
+  Oui. Ajoutez un bloc <code>schedule</code> au workflow appelant, par exemple chaque nuit.
 faq.q7: |-
   Quelle est la licence ?
 faq.a7: |-

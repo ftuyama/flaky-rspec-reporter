@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   मिनटों में तैयार।
 install.desc: |-
-  चार छोटी फ़ाइलें, एक require, एक artifact अपलोड। यह आपके मौजूदा workflow में फिट हो जाता है।
+  दो snippets और एक artifact upload। बाकी सब कुछ configuration guide में है।
 install.step1_title: |-
-  रिपोर्टर को अपने repo में कॉपी करें
+  Formatter को अपने test job में जोड़ें
 install.step1_desc: |-
-  requires काम करने के लिए वही लेआउट रखें।
-install.file_formatter: |-
-  RSpec फ़ॉर्मेटर · प्रति रन JSON लिखता है
-install.file_generate: |-
-  रिपोर्ट job का प्रवेश बिंदु
-install.file_builder: |-
-  रन जोड़ता है, markdown बनाता है
-install.file_github: |-
-  artifacts लाता है, issue अपडेट करता है
+  एक step और RSpec flags। JSON को artifact के रूप में upload करें।
 install.step2_title: |-
-  फ़ॉर्मेटर लोड करें
+  Report job जोड़ें
 install.step2_desc: |-
-  <code class="inline">spec/spec_helper.rb</code> या समकक्ष support फ़ाइल में।
-install.copy_require_aria: |-
-  require पंक्ति कॉपी करें
-install.step3_title: |-
-  workflows जोड़ें
-install.step3_desc: |-
-  JSON लिखें, अपलोड करें, फिर रिपोर्टर को अपने टेस्ट workflow पर इंगित करें।
-install.tabs_aria: |-
-  workflow स्निपेट
+  अपने test workflow के फ़ाइल नाम के साथ reusable workflow को call करें।
 install.copy_workflow_aria: |-
   workflow स्निपेट कॉपी करें
 install.copy_reporter_aria: |-
   रिपोर्टर स्निपेट कॉपी करें
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> उस workflow का <strong>फ़ाइल नाम</strong> होना चाहिए जो <code class="inline">rspec-results-*</code> artifacts अपलोड करता है।
-install.step4_title: |-
-  चलाएँ
-install.step4_desc: |-
-  Actions से रिपोर्टर ट्रिगर करें, या स्थानीय रूप से चलाएँ।
-install.run_instructions: |-
-  GitHub में: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>। job अंतिम 5 रन जोड़ता है और <em>Flaky Specs Report</em> issue अपडेट करता है।
-install.copy_local_aria: |-
-  स्थानीय कमांड कॉपी करें
-install.token_note: |-
-  token को <code class="inline">actions: read</code> और <code class="inline">issues: write</code> चाहिए।
+  Caller को <code class="inline">actions: read</code> और <code class="inline">issues: write</code> चाहिए।
+install.docs_link: |-
+  पूरी configuration guide →
 copy.label: |-
   कॉपी
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   यह कितने रन देखता है?
 faq.a3: |-
-  डिफ़ॉल्ट रूप से <code>GITHUB_WORKFLOW_FILE</code> में दिए workflow के अंतिम 5 रन। हर spec की विफलता दर उन सभी रनों पर गणना की जाती है जिनमें वह दिखा।
+  डिफ़ॉल्ट रूप से <code>GITHUB_WORKFLOW_FILE</code> में दिए workflow के अंतिम 20 रन, जिसे <code>runs_count</code> से बदला जा सकता है। हर spec की विफलता दर उन सभी रनों पर गणना की जाती है जिनमें वह दिखा।
 faq.q4: |-
   क्या यह डुप्लिकेट issues बनाएगा?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   क्या मैं इसे शेड्यूल पर चला सकता हूँ?
 faq.a6: |-
-  हाँ। रिपोर्टर workflow में <code>schedule</code> ब्लॉक को अनकमेंट करके cron job चलाएँ, उदाहरण के लिए हर रात।
+  हाँ। caller workflow में <code>schedule</code> block जोड़ें, उदाहरण के लिए हर रात।
 faq.q7: |-
   लाइसेंस क्या है?
 faq.a7: |-

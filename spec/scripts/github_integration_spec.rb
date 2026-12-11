@@ -57,5 +57,29 @@ RSpec.describe GithubIntegration do
       expect(client).to have_received(:create_issue).with('org/repo', 'Flaky Specs Report', 'new body')
       expect(client).not_to have_received(:update_issue)
     end
+
+    it 'uses the configured issue title' do
+      custom = described_class.new(repo: 'org/repo', token: 'secret', issue_title: 'Nightly Flakes')
+      allow(client).to receive(:issues).with('org/repo', state: 'open').and_return([])
+
+      custom.create_or_update_github_issue('body')
+
+      expect(client).to have_received(:create_issue).with('org/repo', 'Nightly Flakes', 'body')
+    end
+  end
+
+  describe '#extract_json_from_zip' do
+    it 'reads every json entry and ignores other files' do
+      zip_bytes = Zip::OutputStream.write_buffer do |zip|
+        zip.put_next_entry('one.json')
+        zip.write('{"a":1}')
+        zip.put_next_entry('two.json')
+        zip.write('{"b":2}')
+        zip.put_next_entry('readme.txt')
+        zip.write('ignored')
+      end.string
+
+      expect(integration.extract_json_from_zip(zip_bytes)).to contain_exactly('{"a":1}', '{"b":2}')
+    end
   end
 end

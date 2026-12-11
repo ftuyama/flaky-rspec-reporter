@@ -738,6 +738,14 @@
 
       /* Install */
       .install { display: grid; gap: 22px; }
+      .install__more {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+        color: var(--muted);
+      }
       .panel-card {
         border: 1px solid var(--line);
         border-radius: var(--radius);
@@ -1369,7 +1377,7 @@
           <div class="section-head reveal">
             <span class="eyebrow">इंस्टॉल</span>
             <h2>मिनटों में तैयार।</h2>
-            <p>चार छोटी फ़ाइलें, एक require, एक artifact अपलोड। यह आपके मौजूदा workflow में फिट हो जाता है।</p>
+            <p>दो snippets और एक artifact upload। बाकी सब कुछ configuration guide में है।</p>
           </div>
 
           <div class="install">
@@ -1378,28 +1386,35 @@
               <div class="panel-card__head">
                 <span class="panel-card__step">1</span>
                 <div>
-                  <h3>रिपोर्टर को अपने repo में कॉपी करें</h3>
-                  <p>requires काम करने के लिए वही लेआउट रखें।</p>
+                  <h3>Formatter को अपने test job में जोड़ें</h3>
+                  <p>एक step और RSpec flags। JSON को artifact के रूप में upload करें।</p>
                 </div>
               </div>
               <div class="panel-card__body">
-                <div class="filelist">
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    lib/rspec/flaky/formatter.rb <span>RSpec फ़ॉर्मेटर · प्रति रन JSON लिखता है</span>
+                <div class="code">
+                  <div class="code__head">
+                    <span class="code__name">.github/workflows/tests.yml</span>
+                    <button class="copy" data-copy="code-test" type="button" aria-label="workflow स्निपेट कॉपी करें">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                      <span>कॉपी</span>
+                    </button>
                   </div>
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    scripts/generate_report.rb <span>रिपोर्ट job का प्रवेश बिंदु</span>
-                  </div>
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    scripts/report_builder.rb <span>रन जोड़ता है, markdown बनाता है</span>
-                  </div>
-                  <div>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
-                    scripts/github_integration.rb <span>artifacts लाता है, issue अपडेट करता है</span>
-                  </div>
+                  <pre><code id="code-test"><span class="tok-k">- name:</span> Set up flaky reporter
+  <span class="tok-k">id:</span> flaky
+  <span class="tok-k">uses:</span> ftuyama/flaky-rspec-reporter/actions/setup@v1
+
+<span class="tok-k">- name:</span> Run RSpec
+  <span class="tok-k">run:</span> |
+    bundle exec rspec \
+      --require <span class="tok-s">"${{ steps.flaky.outputs.formatter-path }}"</span> \
+      --format RSpec::Flaky::Formatter \
+      --out artifacts/rspec.json
+  <span class="tok-k">continue-on-error:</span> <span class="tok-s">true</span>
+
+<span class="tok-k">- uses:</span> actions/upload-artifact@v4
+  <span class="tok-k">with:</span>
+    <span class="tok-k">name:</span> rspec-results
+    <span class="tok-k">path:</span> artifacts/</code></pre>
                 </div>
               </div>
             </article>
@@ -1409,125 +1424,44 @@
               <div class="panel-card__head">
                 <span class="panel-card__step">2</span>
                 <div>
-                  <h3>फ़ॉर्मेटर लोड करें</h3>
-                  <p><code class="inline">spec/spec_helper.rb</code> या समकक्ष support फ़ाइल में।</p>
+                  <h3>Report job जोड़ें</h3>
+                  <p>अपने test workflow के फ़ाइल नाम के साथ reusable workflow को call करें।</p>
                 </div>
               </div>
               <div class="panel-card__body">
                 <div class="code">
                   <div class="code__head">
-                    <span class="code__name">spec/spec_helper.rb</span>
-                    <button class="copy" data-copy="code-require" type="button" aria-label="require पंक्ति कॉपी करें">
+                    <span class="code__name">.github/workflows/flaky-specs-reporter.yml</span>
+                    <button class="copy" data-copy="code-reporter" type="button" aria-label="रिपोर्टर स्निपेट कॉपी करें">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
                       <span>कॉपी</span>
                     </button>
                   </div>
-                  <pre><code id="code-require"><span class="tok-k">require_relative</span> <span class="tok-s">'../lib/rspec/flaky/formatter'</span></code></pre>
-                </div>
-              </div>
-            </article>
+                  <pre><code id="code-reporter"><span class="tok-k">name:</span> Flaky Specs Reporter
+<span class="tok-k">on:</span>
+  <span class="tok-k">schedule:</span>
+    <span class="tok-k">- cron:</span> <span class="tok-s">'0 2 * * *'</span>
+  <span class="tok-k">workflow_dispatch:</span>
 
-            <!-- Step 3 -->
-            <article class="panel-card reveal">
-              <div class="panel-card__head">
-                <span class="panel-card__step">3</span>
-                <div>
-                  <h3>workflows जोड़ें</h3>
-                  <p>JSON लिखें, अपलोड करें, फिर रिपोर्टर को अपने टेस्ट workflow पर इंगित करें।</p>
-                </div>
-              </div>
-              <div class="panel-card__body">
-                <div class="tabs" role="tablist" aria-label="workflow स्निपेट">
-                  <button class="tab is-active" role="tab" aria-selected="true" data-panel="panel-test" type="button">tests.yml</button>
-                  <button class="tab" role="tab" aria-selected="false" data-panel="panel-reporter" type="button">flaky-specs-reporter.yml</button>
-                </div>
-
-                <div class="panel is-active" id="panel-test" role="tabpanel">
-                  <div class="code">
-                    <div class="code__head">
-                      <span class="code__name">.github/workflows/tests.yml</span>
-                      <button class="copy" data-copy="code-test" type="button" aria-label="workflow स्निपेट कॉपी करें">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-                        <span>कॉपी</span>
-                      </button>
-                    </div>
-                    <pre><code id="code-test"><span class="tok-k">- name:</span> Run RSpec with Flaky Reporter
-  <span class="tok-k">run:</span> |
-    bundle exec rspec \
-      --format RSpec::Flaky::Formatter \
-      --out artifacts/flaky-rspec-<span class="tok-v">${{ matrix.run }}</span>.json
-  <span class="tok-k">continue-on-error:</span> <span class="tok-s">true</span>
-
-<span class="tok-k">- name:</span> Upload test artifacts
-  <span class="tok-k">uses:</span> actions/upload-artifact@v4
-  <span class="tok-k">with:</span>
-    <span class="tok-k">name:</span> rspec-results-<span class="tok-v">${{ matrix.run }}</span>
-    <span class="tok-k">path:</span> artifacts/</code></pre>
-                  </div>
-                </div>
-
-                <div class="panel" id="panel-reporter" role="tabpanel">
-                  <div class="code">
-                    <div class="code__head">
-                      <span class="code__name">.github/workflows/flaky-specs-reporter.yml</span>
-                      <button class="copy" data-copy="code-reporter" type="button" aria-label="रिपोर्टर स्निपेट कॉपी करें">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-                        <span>कॉपी</span>
-                      </button>
-                    </div>
-                    <pre><code id="code-reporter"><span class="tok-k">permissions:</span>
+<span class="tok-k">permissions:</span>
   <span class="tok-k">actions:</span> read
-  <span class="tok-k">issues:</span> write
   <span class="tok-k">contents:</span> read
+  <span class="tok-k">issues:</span> write
 
-<span class="tok-c"># ... after checkout and ruby/setup-ruby ...</span>
-<span class="tok-k">- name:</span> Run Flaky Consolidation
-  <span class="tok-k">run:</span> ruby ./scripts/run.rb
-  <span class="tok-k">env:</span>
-    <span class="tok-k">GITHUB_TOKEN:</span> <span class="tok-v">${{ secrets.GITHUB_TOKEN }}</span>
-    <span class="tok-k">GITHUB_REPO_NAME:</span> <span class="tok-v">${{ github.repository }}</span>
-    <span class="tok-k">GITHUB_WORKFLOW_FILE:</span> <span class="tok-s">'tests.yml'</span></code></pre>
-                  </div>
+<span class="tok-k">jobs:</span>
+  <span class="tok-k">report:</span>
+    <span class="tok-k">uses:</span> ftuyama/flaky-rspec-reporter/.github/workflows/flaky-specs-reporter.yml@v1
+    <span class="tok-k">with:</span>
+      <span class="tok-k">workflow_file:</span> tests.yml</code></pre>
                 </div>
-
-                <p style="margin-top: 16px">
-                  <code class="inline">GITHUB_WORKFLOW_FILE</code> उस workflow का <strong>फ़ाइल नाम</strong> होना चाहिए जो <code class="inline">rspec-results-*</code> artifacts अपलोड करता है।
-                </p>
-              </div>
-            </article>
-
-            <!-- Step 4 -->
-            <article class="panel-card reveal">
-              <div class="panel-card__head">
-                <span class="panel-card__step">4</span>
-                <div>
-                  <h3>चलाएँ</h3>
-                  <p>Actions से रिपोर्टर ट्रिगर करें, या स्थानीय रूप से चलाएँ।</p>
-                </div>
-              </div>
-              <div class="panel-card__body">
-                <p>
-                  GitHub में: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>। job अंतिम 5 रन जोड़ता है और <em>Flaky Specs Report</em> issue अपडेट करता है।
-                </p>
-                <div class="code">
-                  <div class="code__head">
-                    <span class="code__name">terminal</span>
-                    <button class="copy" data-copy="code-local" type="button" aria-label="स्थानीय कमांड कॉपी करें">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-                      <span>कॉपी</span>
-                    </button>
-                  </div>
-                  <pre><code id="code-local"><span class="tok-f">GITHUB_TOKEN</span>=ghp_xxx \
-<span class="tok-f">GITHUB_REPO_NAME</span>=owner/repo \
-<span class="tok-f">GITHUB_WORKFLOW_FILE</span>=tests.yml \
-ruby scripts/generate_report.rb</code></pre>
-                </div>
-                <p style="margin-top: 12px">
-                  token को <code class="inline">actions: read</code> और <code class="inline">issues: write</code> चाहिए।
-                </p>
               </div>
             </article>
           </div>
+
+          <p class="install__more reveal">
+            Caller को <code class="inline">actions: read</code> और <code class="inline">issues: write</code> चाहिए।
+            <a class="btn btn--sm" href="https://github.com/ftuyama/flaky-rspec-reporter/blob/main/INSTALL.md" target="_blank" rel="noopener">पूरी configuration guide →</a>
+          </p>
         </div>
       </section>
 
@@ -1557,7 +1491,7 @@ ruby scripts/generate_report.rb</code></pre>
             <details>
               <summary>यह कितने रन देखता है?</summary>
               <div class="faq__body">
-                डिफ़ॉल्ट रूप से <code>GITHUB_WORKFLOW_FILE</code> में दिए workflow के अंतिम 5 रन। हर spec की विफलता दर उन सभी रनों पर गणना की जाती है जिनमें वह दिखा।
+                डिफ़ॉल्ट रूप से <code>GITHUB_WORKFLOW_FILE</code> में दिए workflow के अंतिम 20 रन, जिसे <code>runs_count</code> से बदला जा सकता है। हर spec की विफलता दर उन सभी रनों पर गणना की जाती है जिनमें वह दिखा।
               </div>
             </details>
 
@@ -1578,7 +1512,7 @@ ruby scripts/generate_report.rb</code></pre>
             <details>
               <summary>क्या मैं इसे शेड्यूल पर चला सकता हूँ?</summary>
               <div class="faq__body">
-                हाँ। रिपोर्टर workflow में <code>schedule</code> ब्लॉक को अनकमेंट करके cron job चलाएँ, उदाहरण के लिए हर रात।
+                हाँ। caller workflow में <code>schedule</code> block जोड़ें, उदाहरण के लिए हर रात।
               </div>
             </details>
 

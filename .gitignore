@@ -61,6 +61,7 @@ spec/examples.txt
 
 # Ignore vendor bundle (local gem installation)
 /vendor/bundle
+/vendor/flaky-rspec-reporter
 .DS_Store
 
 .env

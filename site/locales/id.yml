@@ -149,47 +149,23 @@ rule.good_flow: |-
 install.title: |-
   Siap dalam hitungan menit.
 install.desc: |-
-  Empat file kecil, satu require, satu unggahan artefak. Cocok dengan workflow yang sudah Anda miliki.
+  Dua cuplikan dan satu unggahan artefak. Sisanya ada di panduan konfigurasi.
 install.step1_title: |-
-  Salin reporter ke repo Anda
+  Tambahkan formatter ke job pengujian
 install.step1_desc: |-
-  Pertahankan tata letak yang sama agar require berjalan.
-install.file_formatter: |-
-  Formatter RSpec · menulis JSON per run
-install.file_generate: |-
-  Titik masuk untuk job laporan
-install.file_builder: |-
-  Menggabungkan run, membangun markdown
-install.file_github: |-
-  Mengambil artefak, memperbarui issue
+  Satu langkah plus flag RSpec. Unggah JSON sebagai artefak.
 install.step2_title: |-
-  Muat formatter
+  Tambahkan job laporan
 install.step2_desc: |-
-  Di <code class="inline">spec/spec_helper.rb</code> atau file support yang setara.
-install.copy_require_aria: |-
-  Salin baris require
-install.step3_title: |-
-  Rangkai workflow
-install.step3_desc: |-
-  Tulis JSON, unggah, lalu arahkan reporter ke workflow tes Anda.
-install.tabs_aria: |-
-  Cuplikan workflow
+  Panggil workflow yang dapat digunakan ulang dengan nama file workflow pengujian Anda.
 install.copy_workflow_aria: |-
   Salin cuplikan workflow
 install.copy_reporter_aria: |-
   Salin cuplikan reporter
 install.note: |-
-  <code class="inline">GITHUB_WORKFLOW_FILE</code> harus berupa <strong>nama file</strong> workflow yang mengunggah artefak <code class="inline">rspec-results-*</code>.
-install.step4_title: |-
-  Jalankan
-install.step4_desc: |-
-  Picu reporter dari Actions, atau jalankan secara lokal.
-install.run_instructions: |-
-  Di GitHub: <strong>Actions</strong> → <strong>Flaky Specs Reporter</strong> → <strong>Run workflow</strong>. Job menggabungkan 5 run terakhir dan memperbarui issue <em>Flaky Specs Report</em>.
-install.copy_local_aria: |-
-  Salin perintah lokal
-install.token_note: |-
-  Token membutuhkan <code class="inline">actions: read</code> dan <code class="inline">issues: write</code>.
+  Pemanggil memerlukan <code class="inline">actions: read</code> dan <code class="inline">issues: write</code>.
+install.docs_link: |-
+  Panduan konfigurasi lengkap →
 copy.label: |-
   Salin
 copy.copied: |-
@@ -207,7 +183,7 @@ faq.a2: |-
 faq.q3: |-
   Berapa banyak run yang dilihatnya?
 faq.a3: |-
-  Secara default, 5 run terakhir dari workflow yang disebut di <code>GITHUB_WORKFLOW_FILE</code>. Tingkat kegagalan setiap spec dihitung dari semua run tempat ia muncul.
+  Secara default, 20 run terakhir dari workflow yang disebut di <code>GITHUB_WORKFLOW_FILE</code>, dapat diatur dengan <code>runs_count</code>. Tingkat kegagalan setiap spec dihitung dari semua run tempat ia muncul.
 faq.q4: |-
   Apakah akan membuat issue duplikat?
 faq.a4: |-
@@ -219,7 +195,7 @@ faq.a5: |-
 faq.q6: |-
   Bisakah saya menjalankannya sesuai jadwal?
 faq.a6: |-
-  Ya. Hapus komentar pada blok <code>schedule</code> di workflow reporter untuk menjalankan cron job, misalnya setiap malam.
+  Ya. Tambahkan blok <code>schedule</code> ke workflow pemanggil, misalnya setiap malam.
 faq.q7: |-
   Apa lisensinya?
 faq.a7: |-

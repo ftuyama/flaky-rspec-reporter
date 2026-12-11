@@ -1,33 +1,91 @@
 name: Flaky Specs Reporter
 
+# Usable in three ways:
+#   - schedule (daily in this repo)
+#   - manual run (workflow_dispatch)
+#   - reusable workflow (workflow_call) from another repository
 on:
-  # schedule:
-  #   - cron: '0 2 * * *'
   workflow_dispatch:
+    inputs:
+      workflow_file:
+        description: Workflow filename that uploads rspec-results-* artifacts (e.g. tests.yml).
+        required: true
+        default: tests.yml
+        type: string
+      runs_count:
+        description: How many completed workflow runs to scan.
+        required: false
+        default: '20'
+        type: string
+      issue_title:
+        description: Title of the GitHub issue used for the report.
+        required: false
+        default: Flaky Specs Report
+        type: string
+      artifact_prefix:
+        description: Prefix of the artifact names that contain the formatter JSON.
+        required: false
+        default: rspec-results
+        type: string
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_call:
+    inputs:
+      workflow_file:
+        description: Workflow filename that uploads rspec-results-* artifacts (e.g. tests.yml).
+        required: true
+        type: string
+      runs_count:
+        description: How many completed workflow runs to scan.
+        required: false
+        type: number
+        default: 20
+      issue_title:
+        description: Title of the GitHub issue used for the report.
+        required: false
+        type: string
+        default: Flaky Specs Report
+      artifact_prefix:
+        description: Prefix of the artifact names that contain the formatter JSON.
+        required: false
+        type: string
+        default: rspec-results
 
+# Callers must grant the same (or broader) permissions in their own workflow.
 permissions:
   actions: read
-  issues: write
   contents: read
+  issues: write
 
 jobs:
-  flaky-specs-reporter:
+  report:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout reporter
+        uses: actions/checkout@v4
+        with:
+          # job.workflow_* points at this reusable workflow, not at the caller.
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .flaky-reporter
 
-    - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.4'
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
 
-    - name: Install Octokit
-      run: gem install octokit rubyzip
+      - name: Install reporter dependencies
+        working-directory: .flaky-reporter
+        run: bundle install --gemfile Gemfile.reporter --quiet
 
-    - name: Run Flaky Consolidation
-      run: ruby ./scripts/run.rb
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        GITHUB_REPO_NAME: ${{ github.repository }}
-        GITHUB_WORKFLOW_FILE: 'tests.yml'
+      - name: Generate flaky specs report
+        working-directory: .flaky-reporter
+        env:
+          BUNDLE_GEMFILE: Gemfile.reporter
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPO_NAME: ${{ github.repository }}
+          GITHUB_WORKFLOW_FILE: ${{ inputs.workflow_file || 'tests.yml' }}
+          WORKFLOW_RUNS_COUNT: ${{ inputs.runs_count || 20 }}
+          FLAKY_ISSUE_TITLE: ${{ inputs.issue_title || 'Flaky Specs Report' }}
+          FLAKY_ARTIFACT_PREFIX: ${{ inputs.artifact_prefix || 'rspec-results' }}
+        run: bundle exec ruby scripts/run.rb
