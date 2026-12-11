@@ -31,7 +31,7 @@
 </p>
 
 <p>
-  <sub>No files copied into your repo · No SaaS · No dashboard to ignore · MIT licensed</sub>
+  <sub>No files committed to your repo · No SaaS · No dashboard to ignore · MIT licensed</sub>
 </p>
 
 </div>
@@ -162,6 +162,18 @@ bundle exec rspec spec/scripts
 ```
 
 The specs under `spec/models` intentionally include flaky examples used to demo the reporter.
+
+### Releasing
+
+The installation snippets point at `@v1`, so a tag must exist before publishing a
+change to the action. After merging, tag the release and move the major alias:
+
+```bash
+git tag -a v1.1.0 -m "v1.1.0"
+git tag -fa v1 -m "v1"
+git push origin v1.1.0
+git push origin v1 --force
+```
 
 ## 📄 License
 

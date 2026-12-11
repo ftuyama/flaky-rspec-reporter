@@ -1,6 +1,6 @@
 # Installation and configuration
 
-Detailed setup for the Flaky RSpec Reporter. For the short version, see the [README](../README.md).
+Detailed setup for the Flaky RSpec Reporter. For the short version, see the [README](README.md).
 
 ## Requirements
 

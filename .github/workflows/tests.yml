@@ -8,6 +8,22 @@ on:
   workflow_dispatch:
 
 jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.4'
+
+    - name: Rebuild the landing page and check it is committed
+      run: |
+        ruby scripts/build_site.rb
+        git diff --exit-code docs/
+
   test:
     runs-on: ubuntu-latest
     strategy:

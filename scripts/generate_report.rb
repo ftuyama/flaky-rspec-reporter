@@ -32,11 +32,14 @@ module FlakySpecReporter
       all_run_data = []
       runs.each do |run|
         branch = run[:head_branch] || run['head_branch']
-        github.artifacts_for_run(run[:id]).each do |artifact|
+        next if branch.to_s.empty? || skipped_conclusion?(run)
+
+        run_id = run[:id] || run['id']
+        github.artifacts_for_run(run_id).each do |artifact|
           next unless artifact[:name].start_with?(artifact_prefix)
 
           github.download_artifact(artifact).each do |json_str|
-            all_run_data << { branch: branch, json: json_str }
+            all_run_data << { branch: branch, run_id: run_id, json: json_str }
           end
         end
       end
@@ -63,6 +66,13 @@ module FlakySpecReporter
     def env_or(env, key, default)
       value = env[key].to_s
       value.empty? ? default : value
+    end
+
+    # Tag pushes have no head branch, and cancelled/timed-out runs only upload
+    # some matrices' artifacts — both would skew the branch comparison.
+    def skipped_conclusion?(run)
+      conclusion = run[:conclusion] || run['conclusion']
+      %w[cancelled timed_out stale].include?(conclusion)
     end
   end
 end

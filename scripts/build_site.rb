@@ -73,7 +73,7 @@ def validate_translations!(translations)
 end
 
 def sitemap
-  lastmod = Time.now.utc.strftime('%Y-%m-%d')
+  lastmod = last_modified_date
   lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
@@ -94,6 +94,12 @@ def sitemap
 
   lines << '</urlset>'
   lines.join("\n") + "\n"
+end
+
+# Uses the last commit date so rebuilding in CI is deterministic.
+def last_modified_date
+  date = `git -C "#{ROOT}" log -1 --format=%cs 2>/dev/null`.strip
+  date.empty? ? Time.now.utc.strftime('%Y-%m-%d') : date
 end
 
 def write(path, content)

@@ -11,6 +11,8 @@ RSpec.describe GithubIntegration do
 
   before do
     allow(Octokit::Client).to receive(:new).with(access_token: 'secret').and_return(client)
+    allow(client).to receive(:auto_paginate).and_return(false)
+    allow(client).to receive(:auto_paginate=)
     allow(client).to receive(:create_issue)
     allow(client).to receive(:update_issue)
   end
@@ -26,6 +28,31 @@ RSpec.describe GithubIntegration do
 
       expect(result.size).to eq(3)
       expect(result.map { |r| r[:id] }).to eq([1, 2, 3])
+    end
+
+    it 'retries transient network errors' do
+      allow(integration).to receive(:sleep)
+      runs = [{ id: 1 }]
+      calls = 0
+      allow(client).to receive(:workflow_runs) do
+        calls += 1
+        raise Faraday::ConnectionFailed, 'connection reset' if calls == 1
+
+        { workflow_runs: runs }
+      end
+
+      expect(integration.last_workflow_runs(workflow_file: 'ci.yml', count: 1)).to eq(runs)
+      expect(calls).to eq(2)
+      expect(integration).to have_received(:sleep).once
+    end
+
+    it 'does not retry non-transient errors' do
+      allow(integration).to receive(:sleep)
+      allow(client).to receive(:workflow_runs).and_raise(ArgumentError, 'bad request')
+
+      expect { integration.last_workflow_runs(workflow_file: 'ci.yml', count: 1) }
+        .to raise_error(ArgumentError, 'bad request')
+      expect(integration).not_to have_received(:sleep)
     end
   end
 
@@ -56,6 +83,15 @@ RSpec.describe GithubIntegration do
 
       expect(client).to have_received(:create_issue).with('org/repo', 'Flaky Specs Report', 'new body')
       expect(client).not_to have_received(:update_issue)
+    end
+
+    it 'paginates through every open issue and restores the setting' do
+      allow(client).to receive(:issues).with('org/repo', state: 'open').and_return([])
+
+      integration.create_or_update_github_issue('body')
+
+      expect(client).to have_received(:auto_paginate=).with(true)
+      expect(client).to have_received(:auto_paginate=).with(false)
     end
 
     it 'uses the configured issue title' do

@@ -9,6 +9,16 @@ require 'uri'
 class GithubIntegration
   MAX_RETRY_ATTEMPTS = 2
   MAX_REDIRECTS = 3
+  MAX_RATE_LIMIT_WAIT = 60
+  OPEN_TIMEOUT = 10
+  READ_TIMEOUT = 30
+
+  RETRYABLE_ERRORS = [
+    Octokit::ServerError,
+    Octokit::TooManyRequests,
+    Faraday::ConnectionFailed,
+    Faraday::TimeoutError
+  ].freeze
 
   attr_reader :repo, :token, :client, :issue_title
 
@@ -61,8 +71,7 @@ class GithubIntegration
   end
 
   def create_or_update_github_issue(body)
-    issues = @client.issues(@repo, state: 'open')
-    existing = issues.find { |i| i[:title] == issue_title }
+    existing = open_issues.find { |i| i[:title] == issue_title }
 
     if existing
       client.update_issue(@repo, existing[:number], body: body)
@@ -72,6 +81,16 @@ class GithubIntegration
   end
 
   private
+
+  # The issues endpoint returns 30 per page by default; without pagination a
+  # busy repository gets a duplicate report issue on every run.
+  def open_issues
+    previous = client.auto_paginate
+    client.auto_paginate = true
+    client.issues(@repo, state: 'open')
+  ensure
+    client.auto_paginate = previous
+  end
 
   # Get the signed download URL from the artifact 302 redirect (via Octokit).
   def get_artifact_download_url(artifact_id)
@@ -87,7 +106,12 @@ class GithubIntegration
   def http_get(uri, redirects: 0)
     raise("Too many redirects downloading #{uri}") if redirects > MAX_REDIRECTS
 
-    response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https') do |http|
+    response = Net::HTTP.start(
+      uri.host, uri.port,
+      use_ssl: uri.scheme == 'https',
+      open_timeout: OPEN_TIMEOUT,
+      read_timeout: READ_TIMEOUT
+    ) do |http|
       http.request(Net::HTTP::Get.new(uri))
     end
 
@@ -100,9 +124,19 @@ class GithubIntegration
 
   def with_api_retries(attempt: 0, &block)
     yield
-  rescue Octokit::Unauthorized, StandardError => ex
-    raise ex if attempt >= MAX_RETRY_ATTEMPTS
-    sleep 1
+  rescue *RETRYABLE_ERRORS => e
+    raise e if attempt >= MAX_RETRY_ATTEMPTS
+
+    sleep(retry_delay(e, attempt))
     with_api_retries(attempt: attempt + 1, &block)
+  end
+
+  def retry_delay(error, attempt)
+    if error.is_a?(Octokit::TooManyRequests)
+      resets_in = error.context&.resets_in.to_i
+      [[resets_in, 1].max, MAX_RATE_LIMIT_WAIT].min
+    else
+      attempt + 1
+    end
   end
 end

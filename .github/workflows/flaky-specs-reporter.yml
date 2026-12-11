@@ -60,6 +60,10 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
+    concurrency:
+      group: flaky-specs-report
+      cancel-in-progress: false
+    timeout-minutes: 20
     steps:
       - name: Checkout reporter
         uses: actions/checkout@v4

@@ -38,7 +38,7 @@ RSpec.describe FlakySpecReporter::GenerateReport do
       reporter.run
 
       expect(ReportBuilder).to have_received(:new).with(
-        [{ branch: 'main', json: '{"examples":[]}' }]
+        [{ branch: 'main', run_id: 99, json: '{"examples":[]}' }]
       )
       expect(output.string).to include('Flaky report:')
       expect(output.string).to include('REPORT')
@@ -68,6 +68,28 @@ RSpec.describe FlakySpecReporter::GenerateReport do
       described_class.new(env: custom_env, output:).run
 
       expect(github).to have_received(:download_artifact)
+    end
+
+    it 'skips runs without a head branch' do
+      allow(github).to receive(:last_workflow_runs).with(workflow_file: 'ci.yml', count: 5).and_return(
+        [{ id: 99 }]
+      )
+
+      reporter.run
+
+      expect(ReportBuilder).to have_received(:new).with([])
+      expect(github).not_to have_received(:artifacts_for_run)
+    end
+
+    it 'skips cancelled runs' do
+      allow(github).to receive(:last_workflow_runs).with(workflow_file: 'ci.yml', count: 5).and_return(
+        [{ head_branch: 'main', id: 99, conclusion: 'cancelled' }]
+      )
+
+      reporter.run
+
+      expect(ReportBuilder).to have_received(:new).with([])
+      expect(github).not_to have_received(:artifacts_for_run)
     end
 
     it 'falls back to GITHUB_REPOSITORY when GITHUB_REPO_NAME is absent' do

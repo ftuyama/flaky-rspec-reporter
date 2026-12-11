@@ -72,6 +72,7 @@ module RSpec
 
       def output_results
         summary = {
+          schema_version: 1,
           total_examples: @total_examples,
           run_start_time: @run_start_time.iso8601,
           run_end_time: @run_end_time.iso8601,
