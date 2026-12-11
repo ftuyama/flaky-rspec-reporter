@@ -26,7 +26,7 @@ The `setup` action copies the formatter into your workspace; RSpec loads it with
   continue-on-error: true
 
 - name: Upload results
-  uses: actions/upload-artifact@v4
+  uses: actions/upload-artifact@v7
   with:
     name: rspec-results-${{ matrix.run }}
     path: artifacts/

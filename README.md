@@ -96,7 +96,7 @@ Failures on a single branch? **Ignored** — that's a regression, not a ghost. N
       --out artifacts/rspec.json
   continue-on-error: true
 
-- uses: actions/upload-artifact@v4
+- uses: actions/upload-artifact@v7
   with:
     name: rspec-results
     path: artifacts/
