@@ -11,6 +11,7 @@
 
 <p>
   <a href="#-get-started-in-2-minutes"><b>▸ Get started</b></a> ·
+  <a href="https://github.com/ftuyama/flaky-spec-reporter-demo">Live demo</a> ·
   <a href="#-why-teams-pick-it">Why teams use it</a> ·
   <a href="INSTALL.md">All options</a> ·
   <a href="https://ftuyama.github.io/flaky-rspec-reporter/">Website</a>
@@ -136,6 +137,23 @@ jobs:
 - Only the specs that earned it — two branches or nothing.
 
 Artifacts are kept for your upload step's retention period (GitHub's default is 90 days), which is the natural limit of the lookback window.
+
+## 🔬 See it live
+
+[**flaky-spec-reporter-demo**](https://github.com/ftuyama/flaky-spec-reporter-demo) is a minimal public repository that uses both `@v1` entry points end to end: the setup action and the reusable workflow.
+
+Its `Tests` workflow runs a two-shard matrix on `main` and `demo` — one shard passes, the other fails — so the reporter sees the same spec fail on two branches and pass on others. It then creates one issue and keeps updating it in place:
+
+[**The generated report issue →**](https://github.com/ftuyama/flaky-spec-reporter-demo/issues/1)
+
+```text
+Number of runs processed: 2
+Result files processed: 4
+
+| ./spec/checkout_spec.rb:4 | 50.0 | 2/4 | Checkout applies the discount once |
+```
+
+The full setup is in [`examples/`](examples/README.md).
 
 <div align="center">
 
